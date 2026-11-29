@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.1.2 — 2026-11-29
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added support for Crews to reread their own messages in every context.
 - Added controls in Settings and the CLI to add or remove a Crew’s Discord profile banner.
