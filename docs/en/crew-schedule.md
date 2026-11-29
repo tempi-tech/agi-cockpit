@@ -4,7 +4,7 @@
 
 Learn how to set up the periodic check in which a Crew reviews its own work, how to use Autoruns to give a Crew work at set times, and when to use a Mission instead.
 
-> Verified with AGI Cockpit 4.132.0 on 2026-11-13. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
 
 There are two ways to make a Crew act on a schedule. Both are in the **Schedule** tab of the Crew's settings.
 
@@ -43,6 +43,8 @@ For example, with a 30-minute interval, if a message arrives at 10:20 and the Cr
 ### What it checks
 
 At every periodic check, the Crew checks child tasks, Asks, the Queue, Autoruns, work it has not returned yet, expired memories, and active Missions. It also looks at the items written in `HEARTBEAT.md` in its home.
+
+For open work, it also reads the **Next check** and **Evidence** fields from the work record and receives problems for missing fields, invalid times, or a check time that has arrived. The Crew is instructed to consult the source message, Issue, or file to repair the record, and to check due work before setting its next time. This does not make periodic checks run at exact times. See [Work records](https://agi-labo.com/en/tools/cockpit/docs/crew-home#work-records) for the format and limits.
 
 You can change `HEARTBEAT.md` by talking:
 

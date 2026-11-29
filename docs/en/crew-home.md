@@ -4,7 +4,7 @@
 
 Learn which files are in a Crew's home folder, who changes what, what happens when something is deleted, and how to ask a Crew to remember things.
 
-> Verified with AGI Cockpit 4.141.0 on 2026-11-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 
 Each Crew has its own home folder. Its role, memory, work records, and Missions are kept there. Even after its session starts over, the Crew reads its home and continues.
 
@@ -74,6 +74,17 @@ The Crew creates `work/<work>/README.md` for each piece of work. It writes who a
 The Crew treats work as done when it has returned the result to the person who asked. Just making something or just checking it is not done.
 
 The Crew moves finished work to `archive/`. **The Crew does not delete work. The owner does the deleting.**
+
+### Next check and evidence
+
+Work records also include `Next check` and `Evidence`. For the next check, write an absolute date and time such as `2026-11-30T10:00+09:00`. A numeric offset is supported; without one, Cockpit uses the host computer's local time. A date alone, “tomorrow,” or a timezone name such as `JST` is not a valid check time. Write `none` when there is nothing to wait for. Evidence identifies the source message (place and message IDs), Issue, or file supporting the status or promise; the Crew should read that source before recording it.
+
+```markdown
+- Next check: 2026-11-30T10:00+09:00
+- Evidence: work/report/source.md
+```
+
+`cockpit crew check` reads the first 40 lines of each open work README and returns `nextCheck`, `evidence`, and `problems`. Problems identify a missing or empty next check (`next_check_missing`), an invalid time (`next_check_invalid`), a time that has arrived (`next_check_due`), or missing, empty, or “none” evidence (`evidence_missing`). Older records without these fields are flagged too. An explicit `none` next check is accepted.
 
 ## Mission records
 

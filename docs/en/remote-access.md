@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 4.141.0 on 2026-11-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -99,6 +99,8 @@ The PWA requires authentication even on a same-owner Tailscale device or in a br
 Before authentication succeeds, Cockpit does not send task notifications, full task state, or recent folder lists to that connection, and closes an unauthenticated connection after two minutes. A PWA embedded in another page starts sign-in only after you select its sign-in button. It opens a confirmation page in the normal browser that identifies the PC and its address; continue only if you initiated the connection. A normal PWA tab goes directly through sign-in without this confirmation page.
 
 The connection is ready when the PWA header shows the target machine name and **Connected**, and you can open **Inbox**, **Tasks**, and **Autorun**. The browser tab title also starts with the target as `<machine name> - AGI Cockpit`, making several connections distinguishable even in narrow tabs. While disconnected or before a machine name is available, it falls back to `AGI Cockpit`.
+
+While the PWA checks a saved connection during reconnection, it keeps the current screen with a connecting state. The sign-in screen appears when no saved connection exists or the host refuses it. This avoids a sign-in screen flashing during a normal reconnect; it does not bypass authentication.
 
 ## Supervise work in the PWA
 
@@ -205,6 +207,10 @@ Configuration cannot change while the server is running. If you need to change i
 An alias is optional. Save one with `cockpit devices alias-set <alias> <host>` when useful, then add `--host <host-or-alias>` to supported `task`, `autorun`, `accounts`, `fleet`, and `hooks` commands or to `ask list`, `ask get`, `ask answer`, and `ask close`. Remote Ask creation remains unsupported. Browser, App Surface, display, settings, and other local-control families still operate only the local Cockpit.
 
 Remote CLI requests from a computer on the same tailnet with the same Tailscale owner need no token. Other connections need a paired bearer token in `AGI_COCKPIT_TASK_REMOTE_TOKEN` or `AGI_COCKPIT_SYNC_TOKEN`. In Tailscale-only mode, Cockpit refuses connections that are neither a Tailscale peer nor loopback, even with a token. File paths and directories refer to the target computer, and remote responses include its device identity. The remote transport does not fall back to local file IPC. Remote `cockpit ask answer` is an exception: it always requires a paired token, including on loopback and same-owner Tailscale peers. See [Ask authentication](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask).
+
+## Reconnection diagnostics
+
+The host records PWA authentication results and connection closes in `~/.agi-tools/data/cockpit/logs/pwa-connections.jsonl` (up to 1 MB, plus two older files). After a dropped connection authenticates again, the PWA can add its close code, current screen category, visibility and online state, network type, attempt count, and reconnect timings. Reports require authentication. The log excludes addresses, URLs, browser names, tokens, task names, and message contents. Offline reports are lost if the page closes before reconnecting.
 
 ## Troubleshooting
 

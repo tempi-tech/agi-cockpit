@@ -4,7 +4,7 @@
 
 Troubleshoot task state, settings, storage, agent authentication, Fleet, Remote Access, Browser Identities, and App Surface.
 
-> Verified with AGI Cockpit 4.141.0 on 2026-11-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
 
 Use this reference to read current state accurately and isolate a problem to a small boundary. First record the task, agent, target connection, operating system, and app version, then follow the relevant recovery path.
 
@@ -162,6 +162,8 @@ See [App Surface](https://agi-labo.com/en/tools/cockpit/docs/app-surface) for de
 After repeated GPU failures, Cockpit can switch to software rendering and continue. A brief notice says it switched how it draws the screen. If display problems persist, include the time and GPU-related entries from diagnostic logs when reporting the problem.
 
 ## Report a problem
+
+If Cockpit stops or becomes unresponsive, run `cockpit doctor` while the problem is happening; it can run even when Cockpit is not running. Save the output. Once Cockpit responds again or has restarted, include the relevant, reviewed output in your bug report. For repeated PWA disconnects, inspect the host's [reconnection diagnostics](https://agi-labo.com/en/tools/cockpit/docs/remote-access#reconnection-diagnostics).
 
 Collect reproduction steps, expected and actual results, AGI Cockpit version, OS and architecture, selected agent and UI mode, and error codes. Include relevant portions of `cockpit doctor`, updater logs, or a diagnostic report when needed.
 

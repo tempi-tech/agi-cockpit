@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, or Chatwork, and switch an existing Google Chat connection to the new method. Chatwork and Google Chat require membership.
 
-> Verified with AGI Cockpit 5.0.0 on 2026-11-26. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, or Google Chat to talk to it there. Chatwork and Google Chat require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all four.
 
@@ -51,6 +51,18 @@ Once the Crew joins the server, you move to the next step automatically.
 ### 3. Send the Crew a DM
 
 Last, the person who will be the owner sends a DM to the Crew from their own Discord account. Open the Crew's profile with **Open (name) in Discord**, then send it from "Message". For the rest, see [Choose an owner](#choose-an-owner).
+
+### Change the Discord profile banner
+
+In the Crew's settings, **Discord banner** appears when it has a Discord account connected. Select **Choose image** to set the cover image at the top of its Discord profile, or **Remove** to remove it. Use a PNG or JPEG up to 30 MB and 40 megapixels. The image is sent without cropping. Discord may reject an image or limit how often it can change; check the displayed reason before retrying.
+
+From the CLI, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. This requires a Discord connection. When the Crew's own session changes a banner, the file must be inside that session's own Crew home. With several changes in one update, an icon is applied first, then the banner, then the remaining settings; a later failure can leave an earlier image change in place.
+
+### Tags and closing Discord forum posts
+
+You can ask a Crew to read a forum post's available and applied tags, add or remove tags, or close (archive) and reopen the post. It can also choose tags when creating a post. These actions work only in Discord forums and within the places the Crew may use.
+
+A post can have up to five tags. In a forum that requires a tag, the last tag cannot be removed. Changing tags on a closed post reopens it; ask the Crew to close it afterwards if needed. Other tags stay as they are. Changing another person's post, using moderator-only tags, or reopening a locked post requires Discord's **Manage Threads** permission in that forum. The normal invite link does not request this permission; a server administrator must grant it when needed. Reading tags follows the same access rules as reading history. See [CLI entry points](https://agi-labo.com/en/tools/cockpit/docs/crew-cli#chat-actions) for the commands.
 
 ## Connect to Slack
 

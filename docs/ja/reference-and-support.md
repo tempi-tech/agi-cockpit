@@ -4,7 +4,7 @@
 
 タスク状態、設定、保存場所、エージェント認証、Fleet、Remote Access、Browser Identity、App Surfaceの代表的なトラブル解決手順です。
 
-> AGI Cockpit 4.141.0で2026-11-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
+> AGI Cockpit 5.1.2で2026-11-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
 
 現在の状態を正確に読み、問題を小さな境界へ切り分けるためのReferenceです。最初にタスク、エージェント、接続先、OS、アプリバージョンを確認し、その後に該当する復旧手順へ進みます。
 
@@ -162,6 +162,8 @@ command gateが失敗した場合は、Fleetパネルの失敗fileと**全量ロ
 GPUの異常終了が繰り返された場合、Cockpitはソフトウェアによる描画へ切り替えて継続できます。画面の描画を切り替えたことを短い通知で表示します。表示の問題が続く場合は、発生時刻と診断ログのGPU関連の記録を添えて報告してください。
 
 ## 問題を報告する
+
+Cockpitが止まったり応答しなくなったりした時は、その状態のまま`cockpit doctor`を実行して出力を保存します。Cockpitが起動していなくても実行できます。再び応答するか再起動した後、内容を確認したうえで必要な出力を不具合報告に含めます。PWAの切断が繰り返される時は、接続先の[再接続の診断](https://agi-labo.com/tools/cockpit/docs/remote-access#再接続の診断)も確かめます。
 
 再現手順、期待した結果、実際の結果、AGI Cockpitのバージョン、OSとアーキテクチャ、対象エージェントとUIモード、エラーコードを揃えます。必要に応じて`cockpit doctor`、アップデーターログ、診断レポートの該当部分を添付します。
 

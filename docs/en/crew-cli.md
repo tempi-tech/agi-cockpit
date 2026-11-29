@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.1.0 on 2026-11-27. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -78,9 +78,23 @@ The Crew itself uses these when it replies in chat.
 | `cockpit crew post` | Posts to a chosen place. Tables, charts, cards, and buttons can be included |
 | `cockpit crew edit` and `delete` | Corrects or deletes the Crew's posts |
 | `cockpit crew react` | Adds or removes a reaction. Not available in Chatwork |
-| `cockpit crew thread` | Creates or renames a thread. Not available in Chatwork |
+| `cockpit crew thread` | Creates or renames a thread; Discord forum posts also support reading and changing tags, closing, and reopening. Not available in Chatwork |
 | `cockpit crew history` | Reads recent messages in a place, or a linked message |
 | `cockpit crew threads` | Lists the threads it can read. Not available in Chatwork |
+
+For a Discord banner, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. See [Change the Discord profile banner](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#change-the-discord-profile-banner) for image limits and partial-update behavior.
+
+Discord forum commands use the forum's place ID for a new post and the post's place ID for existing posts:
+
+```bash
+cockpit crew post <crew> --place <forum-place-id> --tag <tag-name> --text "..."
+cockpit crew thread tags <crew> --place <post-place-id>
+cockpit crew thread tag <crew> --place <post-place-id> --add <tag-name> --remove <other-tag-name>
+cockpit crew thread archive <crew> --place <post-place-id>
+cockpit crew thread archive <crew> --place <post-place-id> --unarchive
+```
+
+Repeat `--tag`, `--add`, or `--remove` for several tags. Exact tag names or tag IDs are accepted. See [Tags and closing Discord forum posts](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#tags-and-closing-discord-forum-posts) for access, permission, and reopening constraints.
 
 ## Missions
 

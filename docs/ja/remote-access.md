@@ -4,7 +4,7 @@
 
 TailscaleとHTTPSを使って、PWAや別のDesktopからAGI Cockpitのタスクを監督し、対応CLIコマンドを操作する手順です。
 
-> AGI Cockpit 4.141.0で2026-11-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.1.2で2026-11-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
 リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。この手順では、推奨構成のTailscaleとHTTPSを使い、PWAでタスクを確認できるところまで進めます。
 
@@ -99,6 +99,8 @@ PWAは同じ所有者のTailscale端末でも、接続先PC自身のブラウザ
 認証が成功する前は、その接続へタスク通知、タスク状態全体、最近使ったフォルダの一覧を送信せず、未認証の接続は2分後に閉じます。ほかのページに埋め込まれたPWAは、サインインボタンを押したときだけ開始します。通常のブラウザーにPC名と接続先アドレスの確認画面が開くため、自分が開始した接続であることを確認して進んでください。通常のPWAタブでは、この確認画面を挟まずサインインへ進みます。
 
 接続に成功すると、PWA上部に接続先のマシン名と「接続済み」が表示され、「受信箱」「タスク」「自動実行」を開けます。ブラウザーのタブ名も`<マシン名> - AGI Cockpit`の順になり、タブ幅が狭い場合でも複数の接続先を先頭で識別できます。未接続またはマシン名を取得できない間は`AGI Cockpit`と表示します。
+
+PWAが再接続で保存済みの接続を確かめている間は、今の画面を保って接続中の状態を表示します。保存済みの接続が無い時や、接続先に拒否された時にサインイン画面を出します。通常の再接続でサインイン画面がちらつくのを避けるもので、認証を省くものではありません。
 
 ## PWAで監督する
 
@@ -205,6 +207,10 @@ cockpit remote-access enable
 aliasは必須ではありません。必要な場合は`cockpit devices alias-set <alias> <host>`で保存し、対応する`task`、`autorun`、`accounts`、`fleet`、`hooks`コマンドと、`ask list`、`ask get`、`ask answer`、`ask close`へ`--host <host-or-alias>`を追加します。Askの作成はリモートに対応しません。Browser、App Surface、display、settingsなどのローカル制御は、引き続き実行元のCockpitだけを操作します。
 
 同じtailnetで、Tailscaleの所有者が同じコンピューターからのリモートCLI要求には、tokenは不要です。それ以外の接続には、`AGI_COCKPIT_TASK_REMOTE_TOKEN`または`AGI_COCKPIT_SYNC_TOKEN`のペアリング済みBearer tokenが必要です。Tailscale限定モードでは、Tailscale peerでもloopbackでもない接続は、tokenがあっても拒否します。ファイルパスとディレクトリは接続先コンピューター上の値で、リモート応答には接続先deviceの情報が含まれます。リモートtransportはローカルfile IPCへfallbackしません。 ただし、リモートの`cockpit ask answer`はloopbackや同じ所有者のTailscale端末でもペアリング済みtokenが必須です。[Askの認証手順](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/ask)を参照してください。
+
+## 再接続の診断
+
+接続先はPWAの認証結果と切断を`~/.agi-tools/data/cockpit/logs/pwa-connections.jsonl`に記録します（1 MBまでと、古い2ファイル）。切断したPWAが再び認証されると、切断コード、表示していた画面の種類、ページの表示状態、オンライン状態、ネットワークの種類、接続を試みた回数、再接続にかかった時間も加えられます。この報告には認証が必要です。アドレス・URL・ブラウザー名・トークン・タスク名・発言の本文は記録しません。再接続の前にページを閉じると、オフラインで集めた報告は失われます。
 
 ## 接続できない場合
 

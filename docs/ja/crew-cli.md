@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.1.0で2026-11-27に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.1.2で2026-11-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -78,9 +78,23 @@
 | `cockpit crew post` | 場所を選んで投稿する。表・グラフ・カード・ボタンも付けられる |
 | `cockpit crew edit`・`delete` | クルーの投稿を直す・消す |
 | `cockpit crew react` | リアクションを付ける・外す。Chatworkでは使えない |
-| `cockpit crew thread` | スレッドを作る・名前を変える。Chatworkでは使えない |
+| `cockpit crew thread` | スレッドを作る・名前を変える。Discordのフォーラムではタグの読み取り・変更と投稿を閉じる・開き直す操作もできる。Chatworkでは使えない |
 | `cockpit crew history` | 場所の最近の発言や、リンク先の発言を読む |
 | `cockpit crew threads` | 読めるスレッドの一覧。Chatworkでは使えない |
+
+Discordのバナーは`cockpit crew update <crew> --banner <画像のパス>`、取り外す時は`--banner none`です。画像の制限と一部だけ反映する場合は[Discordのプロフィールのバナーを変える](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのプロフィールのバナーを変える)を見てください。
+
+Discordのフォーラムでは、新しい投稿にはフォーラムの場所ID、既存の投稿にはその投稿の場所IDを使います。
+
+```bash
+cockpit crew post <crew> --place <forum-place-id> --tag <tag-name> --text "..."
+cockpit crew thread tags <crew> --place <post-place-id>
+cockpit crew thread tag <crew> --place <post-place-id> --add <tag-name> --remove <other-tag-name>
+cockpit crew thread archive <crew> --place <post-place-id>
+cockpit crew thread archive <crew> --place <post-place-id> --unarchive
+```
+
+複数のタグは`--tag`・`--add`・`--remove`を繰り返して指定できます。正確なタグ名かタグIDを使えます。場所・権限・投稿の再開に関する制限は[Discordのフォーラムのタグと投稿を閉じる操作](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのフォーラムのタグと投稿を閉じる操作)を見てください。
 
 ## ミッション
 
