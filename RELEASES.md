@@ -4,6 +4,27 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.1.2 — 2026-11-29
+
+**Type:** patch · **Platforms:** macOS
+
+- Crews can now reread their own messages in every context.
+- You can now add or remove a Crew’s Discord profile banner from Settings or the CLI.
+- Crews can now read, add, and remove tags on Discord forum posts, and close or reopen posts.
+- Fixed sign-in screen flicker when the PWA reconnects on Android and other devices.
+- Crew check-ins now read the next check time and evidence in matter notes and report missing information.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- クルーが、どの場面でも自分の送った発言を読み返せるようになりました。
+- クルーの Discord のプロフィールのバナーを、設定と CLI から付け外しできるようになりました。
+- クルーが Discord のフォーラムの投稿のタグを読む・付ける・外し、投稿を閉じる・開き直せるようになりました。
+- Android などの PWA で、つなぎ直しのたびにサインインの画面がちらつかないようにしました。
+- クルーの用件のメモの「次に確かめる時刻」「根拠」を見回りで読み、欠けを知らせるようになりました。
+
+</details>
+
 ## v5.1.1 — 2026-11-28
 
 **Type:** patch · **Platforms:** macOS, Linux
