@@ -8,11 +8,11 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS
 
-- Crews can now reread their own messages in every context.
-- You can now add or remove a Crew’s Discord profile banner from Settings or the CLI.
-- Crews can now read, add, and remove tags on Discord forum posts, and close or reopen posts.
+- Added support for Crews to reread their own messages in every context.
+- Added controls in Settings and the CLI to add or remove a Crew’s Discord profile banner.
+- Added Crew commands to read, add, and remove Discord forum post tags and close or reopen posts.
 - Fixed sign-in screen flicker when the PWA reconnects on Android and other devices.
-- Crew check-ins now read the next check time and evidence in matter notes and report missing information.
+- Improved Crew check-ins to read the next check time and evidence in matter notes and report missing information.
 
 <details>
 <summary>日本語のリリースノート</summary>
