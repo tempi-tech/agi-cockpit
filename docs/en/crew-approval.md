@@ -76,6 +76,8 @@ The starting mode of a new Crew depends on its agent.
 | Claude Code, Codex, Grok Build | Auto |
 | Other agents, including Muse Code | Full access |
 
+On Windows, a new Codex Crew starts in Full access instead, because in other modes it may be unable to send chat replies (see [Differences between agents](#differences-between-agents)). A Codex Crew that is already in Auto stays in Auto.
+
 You can change it on the New Task screen when creating the Crew.
 
 ## How to choose
@@ -98,7 +100,7 @@ When the change takes effect depends on the agent.
 | Codex | From the next turn |
 | Grok | Turning Auto on or off restarts the session. You cannot change it while it is working or waiting for an approval or a question, so try again after the turn ends |
 
-When you change the agent, the current mode is kept if the new agent has it. Otherwise, the Crew uses that agent's most careful mode.
+When you change the agent, the current mode is kept if the new agent has it. Otherwise, the Crew uses that agent's most careful mode. On Windows, a Crew in Auto that changes to Codex uses Full access instead.
 
 ### Ask the Crew to change it
 
