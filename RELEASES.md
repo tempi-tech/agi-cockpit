@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.0 — 2026-11-30
 
-**Type:** minor · **Platforms:** macOS
+**Type:** minor · **Platforms:** macOS, Linux
 
 - Added Antigravity as a Crew agent, with a notice about Google’s terms when you select it.
 - Added support for Crew icons and banners in supported formats including GIF and WebP, preserving animation on Discord.
