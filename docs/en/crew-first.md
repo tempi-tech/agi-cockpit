@@ -4,7 +4,7 @@
 
 Start talking with the Assistant Crew from first-run setup, create a Crew from the New Task screen, decide its role, and turn a task into a Crew.
 
-> Verified with AGI Cockpit 4.132.0 on 2026-11-13. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-first)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-first)
 
 When you finish these steps, you will have one Crew and can talk with it inside Cockpit. There are three ways to create a Crew.
 
@@ -40,7 +40,7 @@ If the Assistant could not be set up, **Couldn't set up your Assistant** appears
 At the top of the conversation, the instructions Cockpit sent to the Assistant appear as a single **First instructions** line. Select it to read the contents.
 
 1. The Assistant briefly introduces itself, gives three examples of what you can ask, and asks what you would like it to do. Its first reply is an AI response, so it takes from a few seconds to a few tens of seconds.
-2. Write what you want in the input field and send it. The greeting and the examples are text, so you cannot select them. Quick jobs such as the example "Summarize three AI news stories from today" suit this well.
+2. Answer its Ask with what you want it to do. Quick jobs such as the example "Summarize three AI news stories from today" suit this well. Questions, choices, and confirmations to the owner in Cockpit use Ask, including during this first guidance. You can also send a request in the conversation input.
 3. The Assistant does that job first and writes the result in its reply.
 4. The Assistant asks once, with an Ask, about a drafted role and name that fit the job you asked for.
 5. Choose **Use this role** or **Keep as Assistant**, then press **Submit**.
@@ -69,6 +69,8 @@ When you also want to talk with it from a chat, go on to [Connect a chat](https:
 4. Enter a name in **Crew name (optional)**. Up to 32 characters. If you leave it empty, Cockpit creates the Crew with a temporary name and the Crew proposes a name.
 5. Choose the agent and the approval mode. For how to choose an approval mode, see [Approval modes and permissions](https://agi-labo.com/en/tools/cockpit/docs/crew-approval).
 6. In the input field **What you want this Crew to take on (optional)**, write what you want to hand over and send it. You can also create the Crew with it empty.
+
+Antigravity is also available. When you choose it, Cockpit shows a notice that Google's terms may restrict using a personal sign-in through AI or automated systems, with a link to the terms. Review it before proceeding.
 
 Once created, the Crew's conversation opens. If you did not write what you want to hand over, the Crew's settings open too.
 

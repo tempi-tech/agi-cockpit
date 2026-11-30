@@ -4,7 +4,7 @@
 
 クルーでできること、できないこと、タスクやMaster Agentとの違い、使えるエージェント、料金とクルーの数の上限を説明します。
 
-> AGI Cockpit 4.132.0で2026-11-13に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-about)
+> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-about)
 
 クルーは、AGI Cockpitに常駐するAIエージェントです。役割と記憶を持ち、頼まれた仕事を自分で進めるか、子タスクに任せて、結果を返します。チャットにつながなくても、Cockpitの中で話せます。Discord・Slack・Chatwork（Chatworkは会員）につなぐと、そこでも話せます。
 
@@ -39,6 +39,8 @@
 クルーを動かせるのは、Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Code（macOSとLinuxだけ）、Cockpitです。
 
 Terminalではクルーを動かせません。Antigravityは、Googleの規約上、個人のサインインでは、AIや自動の仕組みからの使い方が制限される場合があります（[規約](https://antigravity.google/terms)）。エージェントごとの違いは[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を見てください。
+
+クルーの設定の「ハーネス」には、セッションが報告した「実行中のモデル」が表示されます。報告がなければ、設定したモデルを実行中とみなさず「分からない」と表示します。会話の操作欄でモデルを変更することと、セッションがそのモデルを報告することは別です。
 
 ## クルーにできないこと
 

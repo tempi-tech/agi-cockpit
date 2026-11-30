@@ -4,7 +4,7 @@
 
 Learn which files are in a Crew's home folder, who changes what, what happens when something is deleted, and how to ask a Crew to remember things.
 
-> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 
 Each Crew has its own home folder. Its role, memory, work records, and Missions are kept there. Even after its session starts over, the Crew reads its home and continues.
 
@@ -22,7 +22,7 @@ If the home is missing or the task’s Crew cannot be confirmed, Cockpit shows a
 
 | Location | Contents | Who changes it | Git history |
 | --- | --- | --- | --- |
-| `AGENTS.md` | Role and rules (up to 4,000 characters) | The owner in the app. The Crew when asked | Yes |
+| `AGENTS.md` | Role and rules (up to 12,000 characters) | The owner in the app. The Crew when asked | Yes |
 | `HEARTBEAT.md` | What to check during periodic checks | The owner or the Crew | Yes |
 | `memory/` | What it has learned (decisions, feedback, preferences, deadlines) | Mainly the Crew | The Crew commits |
 | `.agents/skills/` | The Crew's skills | The owner or the Crew | The Crew commits |
@@ -45,7 +45,11 @@ When the Crew changes it, **The Crew changed its AGENTS.md** appears in the conv
 
 If the Crew changes the same file while you are editing it, the app shows the current content. Choose **Restore my changes** or **Discard my changes**.
 
-Content over 4,000 characters cannot be saved. Ask the Crew to move long procedures into a skill or memory.
+Content over 12,000 characters cannot be saved. Ask the Crew to move long procedures into a skill or memory. Above 10,000 characters, the Crew is instructed to propose a shorter version to the owner.
+
+When the owner gives a lasting rule such as “from now on,” “always,” or “never,” the Crew is instructed to record it in the relevant section of `AGENTS.md`, one rule per line, and commit it. It updates a matching rule instead of duplicating it, reports replaced rules, and says what it recorded. If unsure whether a request is a lasting rule, it asks the owner with an Ask before writing it. Facts, background, and time-limited decisions belong in memory instead.
+
+For a rule from someone other than the owner, the Crew is instructed to record the request in `work/` and ask the owner through an Ask. These are agent instructions, not a guarantee that every response follows them.
 
 ### Preventing changes requested by people who may talk to it
 
@@ -55,7 +59,7 @@ Whichever you choose, changes that loosen the approval mode or greatly widen who
 
 ## Memory
 
-The Crew writes feedback, preferences, and decisions to `memory/` as soon as it receives them. You can also ask:
+The Crew writes facts, background, preferences, time-limited decisions, and lessons from its own mistakes to `memory/`. Lasting rules from the owner go in `AGENTS.md` as described above. You can also ask:
 
 - "Remember this: invoices go out at the end of every month"
 - "Cancel the deadline I mentioned before. Fix your memory too"

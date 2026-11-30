@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.0.0 on 2026-11-26. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -265,7 +265,7 @@ The following words appear in a Crew's reports.
 | `not_connected` | Not connected right now | Start the Crew |
 | `app_in_use` | That app is used by Ask relay or another Crew | Use a different app |
 | `git_unavailable` | Git is not installed. The home uses Git | Install Git |
-| `instructions_too_long` | `AGENTS.md` exceeded 4,000 characters | Shorten it |
+| `instructions_too_long` | `AGENTS.md` exceeded 12,000 characters | Shorten it |
 | `host_unreachable` | Cockpit on the other computer does not respond | Check that the other Cockpit is running and remote access is on |
 
 The full list is in the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew). You can also have the Crew read it and explain.

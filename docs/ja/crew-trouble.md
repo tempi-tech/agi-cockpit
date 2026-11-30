@@ -4,7 +4,7 @@
 
 クルーの返事がない、入力中が消えない、承認で止まる、つながらない、利用上限やメモリガードで止まった時の確かめ方と、よくあるエラーの意味を説明します。
 
-> AGI Cockpit 5.0.0で2026-11-26に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-trouble)
+> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-trouble)
 
 まずCockpitでクルーの会話を開きます。ほとんどの理由はそこに出ています。
 
@@ -265,7 +265,7 @@ DMが届かなくても、AskはCockpitで答えられます。クルーが求�
 | `not_connected` | 今つながっていません | クルーを起動します |
 | `app_in_use` | そのアプリは、Ask転送かほかのクルーが使っています | 別のアプリを使います |
 | `git_unavailable` | Gitが入っていません。ホームにGitを使います | Gitを入れます |
-| `instructions_too_long` | `AGENTS.md`が4,000字を超えました | 短くします |
+| `instructions_too_long` | `AGENTS.md`が12,000字を超えました | 短くします |
 | `host_unreachable` | ほかのコンピューターのCockpitが答えません | 相手のCockpitが動いていて、リモートアクセスがオンか確かめます |
 
 全部の一覧は、[クルーのCLIリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)にあります。クルーに読んでもらって説明させることもできます。

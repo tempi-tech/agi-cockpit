@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, or Chatwork, and switch an existing Google Chat connection to the new method. Chatwork and Google Chat require membership.
 
-> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, or Google Chat to talk to it there. Chatwork and Google Chat require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all four.
 
@@ -52,9 +52,15 @@ Once the Crew joins the server, you move to the next step automatically.
 
 Last, the person who will be the owner sends a DM to the Crew from their own Discord account. Open the Crew's profile with **Open (name) in Discord**, then send it from "Message". For the rest, see [Choose an owner](#choose-an-owner).
 
+### Change the Discord icon
+
+Choose an icon in the Crew's settings, or use `cockpit crew update <crew> --icon <image-path>`. PNG, GIF, JPEG, and WebP files must be readable and no larger than 30 MB and 40 megapixels. A square image up to 10 MB (10,485,760 bytes) is sent to Discord with its animation frames; other images use a still square crop of the center. Cockpit and other chats use the still icon, taking the first frame of animated GIF or WebP files. Discord can reject an image or limit changes; a rejected icon leaves Cockpit and other chats unchanged.
+
+For PNG and JPEG uploads, Cockpit removes metadata where it can safely do so while preserving appearance. An icon it cannot safely strip falls back to the still crop; a banner can retain its original metadata. GIF and WebP uploads retain their metadata. Check files for private information before sending them. The original icon file is used only for the update and is not stored in Crew settings. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for validation and metadata details.
+
 ### Change the Discord profile banner
 
-In the Crew's settings, **Discord banner** appears when it has a Discord account connected. Select **Choose image** to set the cover image at the top of its Discord profile, or **Remove** to remove it. Use a PNG or JPEG up to 30 MB and 40 megapixels. The image is sent without cropping. Discord may reject an image or limit how often it can change; check the displayed reason before retrying.
+In the Crew's settings, **Discord banner** appears when it has a Discord account connected. Select **Choose image** to set the cover image at the top of its Discord profile, or **Remove** to remove it. Use a PNG, GIF, JPEG, or WebP up to 30 MB and 40 megapixels. The file is sent without cropping or changing its proportions, preserving animation frames. Cockpit shows a still preview; whether Discord accepts and animates it is controlled by Discord. Discord may reject an image or limit how often it can change; check the displayed reason before retrying.
 
 From the CLI, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. This requires a Discord connection. When the Crew's own session changes a banner, the file must be inside that session's own Crew home. With several changes in one update, an icon is applied first, then the banner, then the remaining settings; a later failure can leave an earlier image change in place.
 
@@ -84,7 +90,9 @@ Cockpit creates the app and adds it to the workspace. When "Connected to Slack."
 
 Paste the code instead of typing it. Some characters, such as I and l, are hard to tell apart.
 
-After you have signed in once on this computer, the second and later Crews may connect with just **Connect to Slack**.
+Each Crew setup requires a fresh sign-in; a completed setup does not keep its Slack CLI sign-in for the next Crew.
+
+After setup or a profile change, Cockpit removes its dedicated Slack CLI sign-in, including after failure or cancellation. Changing the name, icon, Slack handle, or profile description can therefore require signing in again on Desktop. Complete the displayed Slack line-and-code flow to save the pending change; cancelling leaves your entered values available. This removes the setup CLI sign-in, not the Crew's bot tokens or your ordinary Slack CLI sign-in. If cleanup fails, the connection settings show a warning and Cockpit retries after the next operation or startup. The PWA cannot complete this sign-in.
 
 ### Create the app by hand
 

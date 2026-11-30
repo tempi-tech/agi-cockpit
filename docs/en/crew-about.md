@@ -4,7 +4,7 @@
 
 Learn what a Crew can and cannot do, how it differs from tasks and the Master Agent, which agents can run it, and pricing and the limit on Crews.
 
-> Verified with AGI Cockpit 4.132.0 on 2026-11-13. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-about)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-about)
 
 A Crew is an AI agent that lives in AGI Cockpit. It has a role and memory, and it works on what you ask either by itself or by handing it to child tasks, then returns the result. You can talk with it inside Cockpit without connecting a chat. Connect it to Discord, Slack, or Chatwork (Chatwork is for members), and you can also talk with it there.
 
@@ -39,6 +39,8 @@ Crews appear in the task list. Child tasks a Crew creates sit under it.
 A Crew can run on Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, Muse Code (macOS and Linux only), and Cockpit.
 
 Terminal cannot run a Crew. For Antigravity, under Google's terms, using a personal sign-in through AI or automated systems may be restricted ([Terms](https://antigravity.google/terms)). For the differences between agents, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
+
+In the Crew's settings, **Harness** shows **Model in use** from the actual session report. If no model is reported, it shows **Unknown** rather than assuming the configured model is running. Changing a model in the conversation controls and the session reporting that model are separate steps.
 
 ## What a Crew cannot do
 

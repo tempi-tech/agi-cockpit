@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -77,7 +77,9 @@ Results and errors from **Get certificate** or **Renew** appear directly below t
 
 You can also open the [Tailscale DNS settings](https://login.tailscale.com/admin/dns) directly. If you cannot change them, ask an Owner, Admin, or Network admin of the target tailnet.
 
-Getting a certificate asks the installed Tailscale to print the certificate and private key, then saves that copy in Cockpit's data on this computer. Cockpit uses the copy for HTTPS and for expiry checks, and replaces it whenever the certificate is renewed. If HTTPS is already on and Cockpit does not yet have its own copy, starting Remote Access asks Tailscale for one before the server listens. The same step is used on macOS, Windows, and Linux, whether Tailscale came from the App Store, the standalone installer, or Homebrew. Cockpit does not read certificate files that Tailscale keeps inside another app's folders. If that copy is still missing, Remote Access says so and keeps **Get certificate** available while HTTPS is on, even when the server is stopped. Full Disk Access is not required.
+Getting a certificate asks the installed Tailscale to print the certificate and private key. Cockpit stores only the certificate in its data folder for expiry checks while stopped; its copy of the private key stays in memory and is never written to disk. The first HTTPS start after each Cockpit launch retrieves both from Tailscale before the server listens. Tailscale retains the original key and can return the valid certificate without a new Let's Encrypt request. Renewal replaces both in use. Cockpit removes old `.key` copies and temporary files it previously left in that folder at startup or certificate retrieval, and checks that none remain. An older Cockpit retrieves a missing key from Tailscale again.
+
+The procedure is the same on macOS, Windows, and Linux, including App Store, standalone, and Homebrew Tailscale. Cockpit does not read certificate files inside another app's folders. If the certificate is unavailable, **Get certificate** remains available while HTTPS is enabled, even if the server is stopped. Full Disk Access is not required.
 
 Enabling Tailscale HTTPS records the device name and tailnet DNS name from the certificate in the public Certificate Transparency log. Rename a device before requesting its certificate if its name contains sensitive information. See [Tailscale's HTTPS documentation](https://tailscale.com/docs/how-to/set-up-https-certificates) for details.
 

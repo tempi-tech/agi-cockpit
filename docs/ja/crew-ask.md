@@ -4,11 +4,13 @@
 
 クルーと子タスクが判断を聞くAskを、オーナーがDiscord・Slack・Chatwork（Chatworkは会員）のDMで受けて答える方法です。送り先の選び方、答えたDMの片付け、DMに出ないものも説明します。
 
-> AGI Cockpit 5.1.1で2026-11-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-ask)
+> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-ask)
 
 クルーは、判断が要る時にAskでオーナーに聞きます。クルーが振った子タスク、クルーの自動実行のタスク、クルーが動かすFleetのAskも同じです。Askの仕組みそのものは[Ask](https://agi-labo.com/tools/cockpit/docs/ask)を見てください。
 
 クルーのAskは、ほかのAskと同じく、DesktopのAskウィンドウと右サイドパネルのAskタブ、PWAの「受信箱」に出ます。クルーの会話にもカードが出ます。そのうえで、チャットにつないだクルーは、AskをオーナーのDiscord・Slack・ChatworkのDMにも送ります。外にいても、DMから答えられます。
+
+Cockpit内でオーナーに聞く・選んでもらう・確かめる時は、初回の案内も含め、クルーはAskを使うよう指示されています。外部チャットの話し相手への質問は、そのチャットで行います。Askは承認モードによるツールの承認とは別で、包括的な操作権限を与えるものではありません。
 
 ## DMでAskに答える
 

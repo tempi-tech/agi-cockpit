@@ -4,7 +4,7 @@
 
 TailscaleとHTTPSを使って、PWAや別のDesktopからAGI Cockpitのタスクを監督し、対応CLIコマンドを操作する手順です。
 
-> AGI Cockpit 5.1.2で2026-11-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
 リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。この手順では、推奨構成のTailscaleとHTTPSを使い、PWAでタスクを確認できるところまで進めます。
 
@@ -77,7 +77,9 @@ Tailscale限定は、Tailscaleに属さない接続を受け付けません。HT
 
 [TailscaleのDNS設定](https://login.tailscale.com/admin/dns)はブラウザーから直接開けます。設定を変更できない場合は、対象tailnetのOwner、Admin、またはNetwork adminへ依頼してください。
 
-証明書の取得では、インストールされているTailscaleに証明書と秘密鍵を出力させ、その複製をこのコンピュータ上のCockpitのデータへ保存します。HTTPSの提供と期限の確認にはこの複製を使い、更新のたびに書き直します。HTTPSがすでにオンで複製がまだないときは、リモートアクセスの開始時に、サーバーを待ち受ける前にTailscaleへ取りにいきます。手順はmacOS、Windows、Linuxで同じです。macOSのApp Store版、スタンドアロン版、Homebrew版のTailscaleも同じ手順です。Cockpitは、Tailscaleが他のアプリのフォルダ内に置いた証明書ファイルを読みません。複製がまだないときはその旨を表示し、HTTPSがオンならサーバーが停止していても「証明書を取得」を使えます。フルディスクアクセスは不要です。
+証明書の取得では、インストールされているTailscaleに証明書と秘密鍵を出力させます。Cockpitのデータフォルダへ保存するのは、停止中の期限確認に使う証明書だけです。秘密鍵の複製はメモリだけに保持し、ディスクには書きません。Cockpitの起動後、最初にHTTPSを開始する時は、サーバーを待ち受ける前にTailscaleから両方を取得します。元の秘密鍵はTailscaleが保持し、有効な証明書はLet's Encryptへの再要求なしで返せます。更新時には使用中の両方を置き換えます。以前の版がそのフォルダへ残した`.key`と一時ファイルは、起動時や証明書取得時に削除し、残っていないことを確認します。古いCockpitへ戻した場合は、足りない鍵をTailscaleから再取得します。
+
+手順はmacOS、Windows、Linuxで共通で、App Store版・スタンドアロン版・Homebrew版のTailscaleにも対応します。他のアプリのフォルダ内にある証明書ファイルは読みません。取得できない時は、HTTPSがオンならサーバーが停止していても「証明書を取得」を使えます。フルディスクアクセスは不要です。
 
 TailscaleのHTTPSを有効にすると、証明書に含まれる端末名とtailnetのDNS名が公開のCertificate Transparencyログへ記録されます。機密情報を含む端末名は、証明書を取得する前に変更してください。詳しくは[TailscaleのHTTPS設定](https://tailscale.com/docs/how-to/set-up-https-certificates)を参照してください。
 

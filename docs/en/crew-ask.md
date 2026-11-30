@@ -4,11 +4,13 @@
 
 How owners answer Asks from Crews and child tasks in Discord, Slack, or Chatwork (for members) DMs, choose recipients, clean up answered DMs, and what never goes to DMs.
 
-> Verified with AGI Cockpit 5.1.1 on 2026-11-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
+> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
 
 When a Crew needs a decision, it asks an owner through an Ask. The same goes for Asks from child tasks the Crew hands work to, from the Crew's Autorun tasks, and from Fleets the Crew runs. For how Ask itself works, see [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask).
 
 Like other Asks, a Crew's Asks appear in the Desktop Ask window, the Ask tab of the right side panel, and the PWA **Inbox**. A card also appears in the Crew's conversation. On top of that, a Crew connected to a chat also sends its Asks to owners' Discord, Slack, or Chatwork DMs. You can answer from the DM even when you are away.
+
+In Cockpit, the Crew is instructed to use Ask whenever it asks the owner a question, offers a choice, or seeks confirmation, including in its first guidance. Questions to someone in an external chat continue in that chat. Ask is separate from tool approvals under the approval mode; it does not grant blanket access.
 
 ## Answer an Ask in a DM
 
