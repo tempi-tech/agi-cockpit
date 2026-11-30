@@ -144,6 +144,16 @@ Chatwork events pass through AGI Backend. Cockpit uses the received notices and 
 
 Requests from Crews, bots, and webhooks absent from the people list also enter pending approval. Approval expands that sender's access to the Crew. When the Crew requests such approval itself, the change waits for its owner to confirm in Cockpit. Check the sender ID and allowed places before approving.
 
+## Credentials and new Crew permissions in 5.2.0
+
+New Crews start with Auto for Claude Code, Codex, and Grok Build, and Full access for other agents. Full access runs commands and edits without confirmation. Review the mode and who may talk to the Crew when creating it. Existing Crew modes do not change. See [Approval modes and permissions](https://agi-labo.com/en/tools/cockpit/docs/crew-approval).
+
+The owner's Google sign-in used by Google Chat and the passwords for additional Antigravity account Keychains on macOS are stored in the OS secure store. If the store cannot be read, existing credentials are preserved. Cockpit passes short-lived access tokens to gcloud, but does not automatically delete its `credentials.db`, `access_tokens.db`, or journals; plaintext credentials may remain there. Credentials held only in those databases do not enter the secure store until an explicit sign-in. Only confirmed old exports and logs are cleaned up.
+
+Additional Codex accounts use the official keyring storage and may require signing in again. Linux environments without a secure store retain file storage. Sign-in files managed by other CLIs are not universally migrated. Cockpit keeps its copy of the Tailscale HTTPS private key only in memory. The per-launch CLI connection key remains in a file with mode 0600. See the [secret reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/secret) for the storage boundaries.
+
+Cockpit removes its dedicated Slack CLI sign-in after setup or profile changes succeed, fail, or are cancelled, after waiting for the CLI to exit. A file left by a forced exit is removed on the next normal startup. Failed cleanup is shown in connection settings. Profile changes and similar operations require signing in again for that operation. Remote screens cannot perform that sign-in; use the desktop. The ordinary Slack CLI storage location is unchanged. See the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for procedures and limits.
+
 ## Store credentials
 
 Named Claude profiles can store dedicated Anthropic API keys in separate encrypted entries. They require explicit selection for Native UI, do not fall back to another key or subscription, and do not report API costs. Terminal UI still uses Claude Code sign-in. See [Accounts and Auto](https://agi-labo.com/en/tools/cockpit/docs/accounts) for authentication and billing boundaries, and [Crew safety](https://agi-labo.com/en/tools/cockpit/docs/crew-safety) for owner approval before importing or running outside files and owner-only skill changes.

@@ -69,13 +69,12 @@ Answering an Ask is separate. In every mode, a person answers an Ask.
 
 ## The starting mode for a new Crew
 
-A new Crew starts out careful.
+The starting mode of a new Crew depends on its agent.
 
 | Agent | Starting mode |
 | --- | --- |
 | Claude Code, Codex, Grok Build | Auto |
-| Muse Code | Auto-accept edits |
-| Other agents | Supervised |
+| Other agents, including Muse Code | Full access |
 
 You can change it on the New Task screen when creating the Crew.
 
@@ -154,7 +153,7 @@ With Codex on Windows, commands run inside the sandbox in every mode except Full
 
 On Windows, a Codex Crew in a mode other than **Full access** may be unable to launch the Cockpit CLI and send chat replies in some environments. Changing the Crew’s agent or approval mode shows this risk in its conversation and settings. If replies stop, check its status before changing permissions. Full access removes the sandbox and approval prompts, so review the access implications above. See [Troubleshooting](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble#windows-codex-cannot-send-replies).
 
-**Muse Code:** Only Auto-accept edits (the starting mode) and Full access. Muse Code does not confirm before editing files inside the workspace, so Cockpit does not offer Supervised.
+**Muse Code:** Only Auto-accept edits and Full access. New Crews start with Full access. Muse Code does not confirm before editing files inside the workspace, so Cockpit does not offer Supervised.
 
 **Antigravity:** Official ACP supports permission prompts. Supervised asks before tools that need approval; approval-mode Auto is distinct from account Auto selection, which Antigravity does not support.
 

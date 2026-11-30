@@ -4,6 +4,39 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.0 — 2026-11-30
+
+**Type:** minor · **Platforms:** macOS
+
+- Added Antigravity as a Crew agent, with a notice about Google’s terms when you select it.
+- Added support for Crew icons and banners in supported formats including GIF and WebP, preserving animation on Discord.
+- Changed Crews to use Ask for owner questions and confirmations, including their first introduction.
+- Changed new Crews using agents without automatic approval review to start with full access.
+- Added the actual model reported by the session to Crew settings.
+- Improved credential storage by moving Google sign-in information and selected additional-account credentials into supported OS secure stores.
+- Removed the dedicated Slack CLI sign-in after setup or profile changes. Changes now require signing in again.
+- Improved Setup descriptions in Settings to wrap and show the full text.
+- Changed Crews to record lasting rules from their owner in AGENTS.md.
+- Changed the Crew AGENTS.md instruction limit from 4,000 to 12,000 characters.
+- Fixed the onboarding backdrop to cover the task list on the left as well.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- クルーのエージェントに Antigravity を選べるようになりました。選ぶ際に Google の利用規約についての注意を表示します。
+- クルーの Discord のアイコンとバナーに、対応する GIF・WebP などの画像を使い、アニメーションを保ったまま送れるようになりました。
+- クルーがオーナーへの質問や確認を、初回の案内も含めて Ask で出すようになりました。
+- 自動審査のないエージェントで作る新しいクルーは、フルアクセスで始まるようになりました。
+- クルーの設定で、セッションが報告する実際のモデルを確認できるようになりました。
+- Google のサインイン情報や追加アカウントの資格情報などを、対応する OS の保管庫へ保存するようにしました。
+- Slack の設定やプロフィール変更が終わると、Cockpit 専用 Slack CLI のサインイン情報を削除するようにしました。変更時は再サインインします。
+- 設定のセットアップ欄で、説明を省略せず折り返して表示するようにしました。
+- クルーが、オーナーから伝えられた今後も使うルールを AGENTS.md に書き留めるようになりました。
+- クルーの AGENTS.md に書ける指示を、4,000 字から 12,000 字に増やしました。
+- 起動時の案内を表示している間、左のタスク一覧も背景の幕で覆うようにしました。
+
+</details>
+
 ## v5.1.2 — 2026-11-29
 
 **Type:** patch · **Platforms:** macOS, Linux
