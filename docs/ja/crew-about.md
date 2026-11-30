@@ -36,9 +36,9 @@
 
 ## 使えるエージェント
 
-クルーを動かせるのは、Claude Code、Codex、Cursor、Qoder、Grok Build、Muse Code（macOSとLinuxだけ）、Cockpitです。
+クルーを動かせるのは、Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Code（macOSとLinuxだけ）、Cockpitです。
 
-TerminalとAntigravityではクルーを動かせません。クルーが任せる子タスクには、Antigravityも使えます。エージェントごとの違いは[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を見てください。
+Terminalではクルーを動かせません。Antigravityは、Googleの規約上、個人のサインインでは、AIや自動の仕組みからの使い方が制限される場合があります（[規約](https://antigravity.google/terms)）。エージェントごとの違いは[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を見てください。
 
 ## クルーにできないこと
 

@@ -79,7 +79,7 @@ Once created, the Crew's conversation opens. If you did not write what you want 
 
 Some points trip people up.
 
-- **Terminal and Antigravity cannot create a Crew.** Terminal does not appear in the list. If you choose Antigravity, "Crews can't run on Antigravity. Choose another agent." appears
+- **Terminal cannot create a Crew.** Terminal does not appear in the list
 - **With a file attached, you cannot create a Crew.** Remove the attachment, create the Crew, and pass files in the conversation afterward
 - **When you reach the limit on how many you can create, you cannot create one.** The screen shows the limit and how to become a member. Delete an existing Crew to create one again
 

@@ -156,7 +156,7 @@ Windowsでは、フルアクセス以外のCodexクルーが、環境によっ�
 
 **Muse Code:** 編集自動承認（初めのモード）とフルアクセスだけです。Muse Codeはワークスペースの中のファイル編集の前に確認しないため、Cockpitは監視ありを出しません。
 
-**Antigravity（子タスクのみ）:** 公式ACPの承認要求に対応します。監視ありでは必要なツールの承認を確認します。承認モードのAutoとアカウントのAutoは別で、Antigravityのアカウントは自動で切り替えません。
+**Antigravity:** 公式ACPの承認要求に対応します。監視ありでは必要なツールの承認を確認します。承認モードのAutoとアカウントのAutoは別で、Antigravityのアカウントは自動で切り替えません。
 
 詳しくは[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を見てください。
 

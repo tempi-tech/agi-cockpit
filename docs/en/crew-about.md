@@ -36,9 +36,9 @@ Crews appear in the task list. Child tasks a Crew creates sit under it.
 
 ## Agents that can run a Crew
 
-A Crew can run on Claude Code, Codex, Cursor, Qoder, Grok Build, Muse Code (macOS and Linux only), and Cockpit.
+A Crew can run on Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, Muse Code (macOS and Linux only), and Cockpit.
 
-Terminal and Antigravity cannot run a Crew. Child tasks a Crew hands work to can also use Antigravity. For the differences between agents, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
+Terminal cannot run a Crew. For Antigravity, under Google's terms, using a personal sign-in through AI or automated systems may be restricted ([Terms](https://antigravity.google/terms)). For the differences between agents, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
 
 ## What a Crew cannot do
 

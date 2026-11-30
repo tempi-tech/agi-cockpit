@@ -56,7 +56,7 @@ PWAでは種類とエージェントの絞り込みを、接続先ホストご�
 
 クルーを新しく作る手順は、[最初のクルーを作る](https://agi-labo.com/tools/cockpit/docs/crew-first)で説明しています。
 
-対応エージェントのネイティブUIタスクとCockpit Agentタスクが対象です。実行中、ツール承認・質問への回答待ち、エージェント切替待ちは解消してから変換します。Terminal、Antigravity、Master Agent、Fleetノード、Creative Studio、すでにクルーに属するタスクは対象外です。変換は取り消せず、クルーを削除すると変換元タスクも削除します。正確な条件とセッションの扱いは[クルーのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)を参照してください。
+対応エージェントのネイティブUIタスクとCockpit Agentタスクが対象です。実行中、ツール承認・質問への回答待ち、エージェント切替待ちは解消してから変換します。Terminal、Master Agent、Fleetノード、Creative Studio、すでにクルーに属するタスクは対象外です。変換は取り消せず、クルーを削除すると変換元タスクも削除します。正確な条件とセッションの扱いは[クルーのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)を参照してください。
 
 ## 検索、並べ替え、メニュー
 

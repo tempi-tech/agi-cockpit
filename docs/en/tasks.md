@@ -56,7 +56,7 @@ Choose **Turn into a Crew** from a task’s menu, or use `cockpit crew create --
 
 To create a new Crew instead, see [Create your first Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-first).
 
-Conversion is available to supported Native UI agent tasks and Cockpit Agent tasks after work, tool approvals, questions, and pending agent switches have ended. Terminal, Antigravity, Master Agent, Fleet nodes, Creative Studio, and tasks already owned by a Crew are ineligible. Conversion cannot be undone; removing the Crew removes the converted task too. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for exact eligibility and session handling.
+Conversion is available to supported Native UI agent tasks and Cockpit Agent tasks after work, tool approvals, questions, and pending agent switches have ended. Terminal, Master Agent, Fleet nodes, Creative Studio, and tasks already owned by a Crew are ineligible. Conversion cannot be undone; removing the Crew removes the converted task too. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for exact eligibility and session handling.
 
 ## Search, sort, and use menus
 
