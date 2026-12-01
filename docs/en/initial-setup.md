@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.0.0 on 2026-11-26. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -78,6 +78,12 @@ Use `cockpit settings get app.launchAtLogin`, `cockpit settings set app.launchAt
 | Terminal UI or Terminal requires sign-in | Complete that CLI's sign-in flow in the terminal, then resume or recreate the task |
 
 After initial setup, use [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models), [Accounts and Auto](https://agi-labo.com/en/tools/cockpit/docs/accounts), and [System prompts](https://agi-labo.com/en/tools/cockpit/docs/system-prompts) to tune the runtime environment.
+
+## Limited Linux setup without a desktop
+
+Version 5.2.2 includes a limited Linux setup page, not normal headless task or Crew operation. Run the installed AppImage or its extracted `AppRun` with `--headless --setup`, or use `cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage` when the CLI is installed. Run as a non-root user with Electron sandboxing enabled. Use the same profile only when no other Cockpit process is using it.
+
+Open the printed loopback URL yourself within 30 minutes. From another computer, use a trusted SSH tunnel to that port. The URL grants setup access; do not share or log its fragment. Read and agree to the bundled terms in the page, create the machine encryption key, and complete the displayed device-code authorization yourself. There is no CLI flag to accept the terms or bypass authorization. Ctrl+C or **Close setup** ends this setup process. Saving setup does not start tasks or Crews; normal headless startup remains unavailable. See the [setup reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/setup) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
 
 ## Related pages
 

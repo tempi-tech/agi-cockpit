@@ -4,7 +4,7 @@
 
 利用するAIエージェントを確認し、Cockpit skillとcockpitコマンドを準備して、最初のタスクを作れる状態にする手順です。
 
-> AGI Cockpit 5.0.0で2026-11-26に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
+> AGI Cockpit 5.2.2で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
 
 この手順を終えると、利用するエージェントとCockpit連携が準備され、最初のタスクを作成できます。初回起動時に自動で開かなかった場合は、画面左下のアプリメニューから「セットアップ」→「初回セットアップ」を開きます。
 
@@ -78,6 +78,12 @@ CLIでは `cockpit settings get app.launchAtLogin` で確認し、`cockpit setti
 | ターミナルUIまたはTerminalでログインが必要 | ターミナル内で対象CLIのログインを完了し、タスクを再開または作り直す |
 
 初回セットアップ後は、[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)、[アカウントとAuto](https://agi-labo.com/tools/cockpit/docs/accounts)、[システムプロンプト](https://agi-labo.com/tools/cockpit/docs/system-prompts)で実行環境を調整できます。
+
+## Desktopなしで行うLinuxの限定セットアップ
+
+5.2.2にはLinux向けの限定セットアップ画面が含まれますが、通常のヘッドレスでのタスクやCrewの運用は利用できません。インストール済みのAppImageまたは展開した`AppRun`を`--headless --setup`付きで起動します。CLI導入済みなら`cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage`も使えます。root以外のユーザーで、Electronのサンドボックスを有効にして実行してください。同じプロファイルを別のCockpitプロセスが使用していないことも確認します。
+
+表示されたループバックURLを30分以内に自分で開きます。別のコンピューターから開く場合は、そのポートへ信頼できるSSHトンネルを使います。URLはセットアップへのアクセス権を持つため、フラグメントを共有したりログへ残したりしないでください。画面で同梱規約を読み同意し、マシンの暗号鍵を作成し、表示されたデバイスコードの認証を自分で完了します。CLIのフラグで規約に同意したり認証を省略したりはできません。Ctrl+Cまたは画面の終了操作でセットアップを終了します。保存してもタスクやCrewは起動せず、通常のヘッドレス起動は未提供です。[セットアップのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/setup)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
 
 ## 関連ページ
 

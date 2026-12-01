@@ -4,7 +4,7 @@
 
 FleetのYAMLで依存関係付きの複数エージェント処理を定義し、ライブグラフで監督し、停止や失敗から安全に復旧する方法を説明します。
 
-> AGI Cockpit 4.108.1で2026-10-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
+> AGI Cockpit 5.2.2で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
 
 Fleetは、複数のAIエージェント、コマンドによる検証、人の承認を依存関係グラフとしてYAMLに定義し、一つのRunとして実行する機能です。各エージェントノードは通常のCockpitタスクとして動き、Cockpitが実行順、並列数、待機、再開、履歴を管理します。
 
@@ -179,9 +179,9 @@ Fleet定義、file selector、`--directory`は接続先コンピューター上�
 
 エージェントノードには`agent`、`model`、`effort`、`account`、`browser_identity`、`service_tier`、`workspace`、`approval`を設定できます。`defaults`は多数派の設定に使い、違うノードだけ上書きします。実行時の一時的な変更には`--set '<node>.<field>=<value>'`または`--set '*.<field>=<value>'`を使います。
 
-一つのRunでClaudeに設計、Codexに実装、Grokに調査を割り当てられます。ただし、エージェントが対応しない設定をノードへ直接書くと検証に失敗します。`defaults`または`*`から広く継承された非対応設定だけは、そのノードから除外されます。
+一つのRunでClaudeに設計、Codexに実装、Grok Buildに調査を割り当てられます。ただし、エージェントが対応しない設定をノードへ直接書くと検証に失敗します。`defaults`または`*`から広く継承された非対応設定だけは、そのノードから除外されます。
 
-`approval`は`supervised`、`accept-edits`、`auto`、`full-access`を指定できます。`auto`（自動審査）はClaude、Codex、GrokのネイティブUIで利用できます。非対応エージェントのノードへ直接指定すると検証エラーになります。`defaults`や`*.approval`から継承した`auto`は、承認モードに対応する他のエージェントでは`supervised`になり、承認モード自体に非対応なら除外されます。[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)で自動審査の境界も確認してください。
+`approval`は`supervised`、`accept-edits`、`auto`、`full-access`を指定できます。`auto`（自動審査）はClaude、Codex、Grok BuildのネイティブUIで利用できます。非対応エージェントのノードへ直接指定すると検証エラーになります。`defaults`や`*.approval`から継承した`auto`は、承認モードに対応する他のエージェントでは`supervised`になり、承認モード自体に非対応なら除外されます。[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)で自動審査の境界も確認してください。
 
 `max_parallel`はグラフの幅ではなく、同時にアクティブにできるノード数です。既定値は4、範囲は1〜32です。マシンの容量と利用できるエージェントアカウント数に合わせます。
 

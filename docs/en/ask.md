@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.1.1 on 2026-11-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -89,15 +89,25 @@ On the dedicated Desktop Ask window, the side-panel Ask tab, and the PWA **Inbox
 
 Choice labels support inline emphasis and code. Block formatting and links in a label stay as text, so clicking the label selects the choice. Opening a link in a summary, question, or description neither selects a choice nor sends an answer.
 
-Formatting changes only the display. Stored text, choice values, and the answer returned to the task retain the original text, including Markdown syntax. Discord and Slack relays, Hooks, and `cockpit ask list` also receive the text unchanged. HTML written in these text fields appears as text and does not run; use an HTML explanation for richer layouts.
+Formatting changes only the display. Stored text, choice values, and the answer returned to the task retain the original text, including Markdown syntax. Hooks and `cockpit ask list` also receive the text unchanged. Chat relays replace placed-media references with readable descriptions. HTML written in these text fields appears as text and does not run; use an HTML explanation for richer layouts.
+
+### Place media and HTML in an Ask
+
+An agent can place images, video, audio, and HTML within the summary, individual questions, or choice descriptions, and attach one item to each choice. On Desktop, choices with attached items form cards that arrange themselves to fit the available width. Clicking a card or its image selects the choice; the separate enlarge button opens an image without selecting it. Media controls and links do not select a choice or submit an answer.
+
+**Known limitation in 5.2.2:** in the PWA over Remote Access, placed images, video, and audio can appear together in the top media strip instead of in the text or choice cards. Choice images may be missing, and HTML can appear clipped. Review these Asks in the Desktop Ask window or Ask side panel before answering. The fix merged after the 5.2.2 release is not included in its distributed binaries. See [issue #3287](https://github.com/tempi-tech/AGICockpit/issues/3287).
+
+For CLI authors, register a file with `--media <path> --media-ref <name>` or HTML with `--html-file <path> --html-ref <name>`. In the summary, question, or choice description, join `![description]` directly to `(ask-media:name)` or `(ask-html:name)` to place the item. Put `--choice-media <name>` or `--choice-html <name>` after the choice it belongs to. References are case-sensitive; each named item can be placed once, and choice labels cannot contain references. Unplaced media stays in the media strip and unplaced HTML follows the explanation. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for limits and validation.
+
+In Discord, Slack, Chatwork, and Google Chat, placed items are identified with numbered text references and choice labels. Supported files may be attached subject to each service's limits. Google Chat attaches no files and directs the owner to Cockpit; HTML bodies are never sent to these services. Keep essential decision information in the text too.
 
 ### Review an HTML explanation
 
-An Ask can include an HTML explanation when a comparison table, design options, or a before-and-after preview makes the choice easier to understand. The dedicated Desktop Ask window, the right-side-panel Ask tab, and the PWA **Inbox** show it in a bounded, independently scrolling area between the summary and choices. If loading fails, the question and answer controls remain available and the explanation can be retried.
+An Ask can include an HTML explanation when a comparison table, design options, or a before-and-after preview makes the choice easier to understand. The dedicated Desktop Ask window, the right-side-panel Ask tab, and the PWA **Inbox** show unplaced HTML in a bounded, independently scrolling area between the summary and choices; named HTML can also appear at its specified position. If loading fails, the question and answer controls remain available and the explanation can be retried.
 
 The explanation is not an answer surface. Scripts, forms, and `data-cockpit-action` do not run, CSS stays isolated, and only HTTP or HTTPS links open in the system browser. Submit the answer through the existing Ask choices and inputs. Discord, Slack, Hooks, and `cockpit ask list` do not receive the HTML body, so put anything essential to the decision in the summary or choice descriptions too.
 
-From the CLI, supply exactly one of `--html`, `--html-file`, or `--html-stdin`, with a 512 KiB UTF-8 limit. Cockpit copies the content when the Ask is created, keeps it with the open Ask across restarts, and deletes it when the Ask is answered or closed. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for exact input rules.
+From the CLI, use `--html`, `--html-file`, or `--html-stdin`. HTML has a combined 512 KiB UTF-8 limit per Ask; use `--html-ref` to register multiple named items. Cockpit copies the content when the Ask is created, keeps it with the open Ask across restarts, and deletes it when the Ask is answered or closed. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for exact input rules.
 
 ## Check urgency and display order
 

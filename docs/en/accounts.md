@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -80,7 +80,7 @@ For Claude’s default account, when Cockpit can verify the owner of the current
 
 ### Credential storage for additional accounts
 
-In 5.2.1, Cockpit selects storage separately for each additional Codex account. Accounts with an `auth.json` file use file storage, allowing existing ChatGPT sign-ins to continue. Where an OS keyring is supported, accounts use it after that file is gone. Linux without Secret Service or KWallet retains file storage, and the default account follows its own configuration. This does not mean a ChatGPT sign-in has automatically migrated to the keyring. Where an OS keyring is supported, Settings marks such an account on its row; signing in again moves it to the keyring. An API key in an additional account's file migrates through Codex's login command. Removing an additional account first signs it out and verifies logout; if this cannot be confirmed, Cockpit keeps the account and its folder.
+From 5.2.1, Cockpit selects storage separately for each additional Codex account. Accounts with an `auth.json` file use file storage, allowing existing ChatGPT sign-ins to continue. Where an OS keyring is supported, accounts use it after that file is gone. Linux without Secret Service or KWallet retains file storage, and the default account follows its own configuration. This does not mean a ChatGPT sign-in has automatically migrated to the keyring. In 5.2.2, where an OS keyring is supported, Settings shows **Sign in again to move it to the OS keyring.** on a signed-in additional account that still uses file storage; signing in again moves it to the keyring. An API key in an additional account's file migrates through Codex's login command. Removing an additional account first signs it out and verifies logout; if this cannot be confirmed, Cockpit keeps the account and its folder.
 
 On macOS, additional Antigravity accounts keep their Google token in separate Keychains whose passwords Cockpit stores in the OS secure store. Cockpit removes a legacy password file only after confirming the same password is stored there. A secure-store read failure preserves existing data. Downgrading to an older Cockpit can break this account's Keychain access; after downgrading, remove and add that account again. For Codex, an older version may require signing in again and store the result in a file; sign in again after returning to this version. See the [account reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/accounts) for migration details.
 

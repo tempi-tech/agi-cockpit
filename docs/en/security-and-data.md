@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.1.1 on 2026-11-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -15,6 +15,12 @@ From v5.0.0, a person must read and agree to the required Terms of Use in the ma
 `terms-acceptance.json` in Cockpit's data folder records the Terms version, agreement time, app version, and displayed language. The time comes from the PC clock, not a third-party certification. Signing out or changing settings preserves the record; a new or deleted data folder requires agreement again. An unreadable record is not silently overwritten; a damaged record is preserved under another name before saving a new agreement. Settings shows the accepted version and date and can open the full text on the web. See the [Terms status reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/terms) for status and recovery.
 
 Links in the consent text open in the system browser. A contact-only correction can preserve an earlier agreement when the required Terms explicitly list that earlier version as covered. In that case no renewed consent is requested and the original acceptance record stays unchanged; a substantive revision without such coverage requires agreement again. The consent screen displays the currently required text.
+
+## Limited Linux setup and the machine key
+
+The limited Linux setup page in 5.2.2 lets a person accept the bundled terms and authorize a device code through a loopback page; it does not enable normal headless tasks or Crews. Its setup URL expires after 30 minutes and grants setup access, so protect its fragment and use a trusted SSH tunnel for remote access. This is separate from a Remote Access client accepting terms for a desktop host. See [Initial setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup).
+
+Linux machine-key storage protects encrypted Cockpit credentials with a key readable only by the owning OS user. It does not protect them from that user or root. Keep the key separate from backups of encrypted credentials. A missing or damaged key causes an error rather than silent replacement. Existing keyring credentials migrate only after a successful read and a verified encrypted write; pending deletion stays blocked if the original keyring cannot confirm deletion. This is distinct from the additional Codex account storage described below.
 
 ## What stays local
 
