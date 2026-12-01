@@ -4,11 +4,11 @@
 
 Check and apply AGI Cockpit updates on Windows, macOS, or Linux, then inspect update state and diagnostic logs if an update fails.
 
-> Verified with AGI Cockpit 5.0.0 on 2026-11-26. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
+> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
 
 The update method depends on how AGI Cockpit is distributed. This guide identifies the method for your environment and verifies the result after updating.
 
-AGI Cockpit and the external agent CLIs are updated separately. Under **Settings → Updates**, open **Agent CLIs** to compare installed and latest versions for Claude, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code. **Check** refreshes one agent's status. When Cockpit knows an update command, **Update CLI** opens a terminal to run it on the host; it does not update the Cockpit app. The read-only equivalent is `cockpit setup agent status <agent>`.
+AGI Cockpit and the external agent CLIs are updated separately. Under **Settings → Updates**, open **Agent CLIs** to compare installed and latest versions for Claude, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code. **Check** refreshes one agent's status. When Cockpit knows an update command, **Update CLI** runs it in the background on the host; it does not update the Cockpit app. Use **View output** to inspect progress or provide input; closing the viewer leaves the job running. **Stop** cancels it. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models#check-agent-cli-versions-and-update-status) for CLI job commands and queue behavior. The read-only equivalent is `cockpit setup agent status <agent>`.
 
 ## 1. Check the update method
 
@@ -34,24 +34,24 @@ cockpit update check --wait-download
 cockpit update install --confirm
 ```
 
-A successful `cockpit update install --confirm` restarts AGI Cockpit and terminates every running task.
+A successful `cockpit update install --confirm` restarts AGI Cockpit, terminates every running task, and stops active or queued agent CLI installation/update jobs.
 
-On a packaged macOS build with a downloaded update, select **Install when idle** to start installation after no task or Fleet Run is running. The CLI equivalents are:
+On a packaged macOS build with a downloaded update, select **Install when idle** to start installation when no task or Fleet Run is running and no agent CLI installation/update job is active or queued. The CLI equivalents are:
 
 ```bash
 cockpit update install-when-idle
 cockpit update cancel-install-when-idle
 ```
 
-The schedule exists only for the current app session and is cleared by an AGI Cockpit restart. If no task or Fleet Run is already running, installation can begin immediately after arming. A task awaiting input or an Ask, and a paused Fleet Run, do not block it. When installation begins, every task ends, including waiting tasks. Inspect the count and armed state under `scheduledInstall` in `cockpit update status`; cancel it on screen or with `cancel-install-when-idle` before installation starts. This schedule is available only on packaged macOS builds that support automatic installation.
+The schedule exists only for the current app session and is cleared by an AGI Cockpit restart. If no task or Fleet Run is running and no agent CLI job is active or queued, installation can begin immediately after arming. A task awaiting input or an Ask, and a paused Fleet Run, do not block it. When installation begins, every task ends, including waiting tasks. Inspect the count and armed state under `scheduledInstall` in `cockpit update status`; cancel it on screen or with `cancel-install-when-idle` before installation starts. This schedule is available only on packaged macOS builds that support automatic installation.
 
 On Linux, open the language-matched download page from **Update manually** or the update notice, then replace the AppImage or `.deb` with the package for the current CPU architecture. For the Windows Store edition, the update-check guidance can open the Microsoft Store app. Update AGI Cockpit from the Store library.
 
 ### Update from a phone
 
-With an active AGI Lab membership and an authenticated PWA connection, open the connection target in the header and select **Host updates**. You can check the host version, release notes as a bulleted list, and download progress. Automatic installation is available for packaged macOS hosts after the download completes. **Update now** requires a separate confirmation because it restarts the host and terminates every running task.
+With an active AGI Lab membership and an authenticated PWA connection, open the connection target in the header and select **Host updates**. You can check the host version, release notes as a bulleted list, and download progress. Automatic installation is available for packaged macOS hosts after the download completes. **Update now** requires a separate confirmation because it restarts the host, terminates every running task, and stops active or queued agent CLI jobs.
 
-After the download completes, **Install when idle** arms installation for the point when no task or Fleet Run is running. The PWA shows the current blocking count and lets you cancel the schedule before installation starts. The schedule is session-only; a host restart clears it. Tasks waiting for input or an Ask and paused Fleet Runs do not block installation, and every task ends once installation begins.
+After the download completes, **Install when idle** arms installation for the point when no task or Fleet Run is running and no agent CLI installation/update job is active or queued. The PWA shows the current blocking count and lets you cancel the schedule before installation starts. The schedule is session-only; a host restart clears it. Tasks waiting for input or an Ask and paused Fleet Runs do not block installation, and every task ends once installation begins.
 
 The PWA attempts to reconnect automatically after restart. Linux hosts require manual installation on the host, and Windows Store hosts update through Microsoft Store. See [Remote access](https://agi-labo.com/en/tools/cockpit/docs/remote-access) for the full procedure and connection requirements.
 

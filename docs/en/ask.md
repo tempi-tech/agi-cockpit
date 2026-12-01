@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -95,7 +95,7 @@ Formatting changes only the display. Stored text, choice values, and the answer 
 
 An agent can place images, video, audio, and HTML within the summary, individual questions, or choice descriptions, and attach one item to each choice. On Desktop, choices with attached items form cards that arrange themselves to fit the available width. Clicking a card or its image selects the choice; the separate enlarge button opens an image without selecting it. Media controls and links do not select a choice or submit an answer.
 
-**Known limitation in 5.2.2:** in the PWA over Remote Access, placed images, video, and audio can appear together in the top media strip instead of in the text or choice cards. Choice images may be missing, and HTML can appear clipped. Review these Asks in the Desktop Ask window or Ask side panel before answering. The fix merged after the 5.2.2 release is not included in its distributed binaries. See [issue #3287](https://github.com/tempi-tech/AGICockpit/issues/3287).
+In 5.2.3, the PWA also displays named images, video, and audio at their specified positions in the text or choice cards. Unplaced media remains in the top strip. If an HTML explanation appears clipped on a phone, review it in the Desktop Ask window or Ask side panel before answering.
 
 For CLI authors, register a file with `--media <path> --media-ref <name>` or HTML with `--html-file <path> --html-ref <name>`. In the summary, question, or choice description, join `![description]` directly to `(ask-media:name)` or `(ask-html:name)` to place the item. Put `--choice-media <name>` or `--choice-html <name>` after the choice it belongs to. References are case-sensitive; each named item can be placed once, and choice labels cannot contain references. Unplaced media stays in the media strip and unplaced HTML follows the explanation. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for limits and validation.
 

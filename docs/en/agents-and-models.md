@@ -4,7 +4,7 @@
 
 Compare nine agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from nine agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -128,13 +128,19 @@ Custom prompts are stored as user-owned Markdown in the AGI Tools data area. The
 
 ### Check agent CLI versions and update status
 
-Under **Settings → Updates**, **Agent CLIs** shows the installed version, latest version Cockpit could check, and update status for Claude, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code. **Check** fetches the current status instead of reusing the saved result. When an update can be run, **Update CLI** opens a terminal that runs that CLI's update command on this device. Cockpit omits the update action when the installed CLI is already current and reports the state as unknown when it cannot obtain or compare the versions.
+Under **Settings → Updates**, **Agent CLIs** shows the installed version, latest version Cockpit could check, and update status for Claude, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code. **Check** fetches the current status instead of reusing the saved result. When an update can be run, **Update CLI** starts that CLI's update command in the background on the host computer, so you can keep using Cockpit. Cockpit omits the update action when the installed CLI is already current and reports the state as unknown when it cannot obtain or compare the versions.
 
 When you install or update Codex from Cockpit, Cockpit skips the official installer’s launch confirmation prompt. Signing in to Codex remains a separate step.
 
 Antigravity updates use its dedicated `agy update` command on macOS, Linux, and Windows. A configured custom executable is used in place of `agy`. On Windows, Cockpit runs the update through PowerShell.
 
-From the CLI, `cockpit setup agent status <agent>` reads the command, installed version, available latest version, `updateAvailable`, and changelog URL. `updateAvailable` is `true` when an update exists, `false` when the installed version is current or newer, and `null` when the versions cannot be compared. This command is read-only and never updates the agent CLI.
+From the CLI, `cockpit setup agent status <agent>` reads the command, installed version, available latest version, `updateAvailable`, and changelog URL. `updateAvailable` is `true` when an update exists, `false` when the installed version is current or newer, and `null` when the versions cannot be compared. This command is read-only and never updates the agent CLI. It also returns the current or latest installation/update `job`, including its state, versions before and after, and failure reason when available.
+
+Use `cockpit setup agent install <agent>` or `cockpit setup agent update <agent>` to start a background job; these return immediately. Only one CLI job runs at a time, with others queued in order. A second request for the same agent shares its active job. Use `cockpit setup agent cancel <agent>` or **Stop** to stop it.
+
+In the PWA **New task** dialog, expand **Install an agent CLI** to install a missing agent that is enabled for use. The installation runs on the connected host computer.
+
+On Desktop and the authenticated PWA, **View output** opens the host terminal output and lets you provide input. Closing the viewer does not stop the job. A prompt followed by 20 seconds without output can show **waiting for input**; five minutes without output shows a stall warning. Neither cancels the job. Quitting or restarting Cockpit stops active and queued jobs. Output and input are not written to logs. Agent sign-in and provider plans remain separate from CLI installation.
 
 ### Check and reload the model list
 
@@ -148,7 +154,7 @@ Contributor models are hidden from model menus by default. Enable **Settings →
 
 When discovering Grok Build models, Cockpit does not start the Grok Build CLI or open a sign-in page if discovery would require interactive authentication. While signed out, it shows built-in candidates and guidance to sign in from Settings for the current catalog. If an expired access token has a usable refresh token, model discovery also uses known or built-in candidates instead of starting a refresh. The Grok Build CLI refreshes the token when an actual task starts.
 
-If a model is missing or the CLI is outdated, review the installed and available CLI versions in the notice. Desktop offers **Update CLI**, which opens a terminal for that agent’s update command. After a successful update, reload the models. In the PWA, copy the displayed command and run it on the computer hosting Cockpit; the PWA does not run the CLI update. Except for unlisted Codex and Muse Code models, if the CLI is already current, choose another available model. If its latest version is unknown, check whether a newer CLI release adds the model.
+If a model is missing or the CLI is outdated, review the installed and available CLI versions in the notice. Desktop and the authenticated PWA offer **Update CLI**, which starts that agent’s update in the background on the host. Use **View output** to inspect progress or provide input. After a successful update, reload the models. Except for unlisted Codex and Muse Code models, if the CLI is already current, choose another available model. If its latest version is unknown, check whether a newer CLI release adds the model.
 
 When switching agents, the model-list status uses previously retrieved information for the selected agent and account when available. In the PWA task creation dialog, look below the agent and model controls for the model-list source, retrieval status, and related notices.
 

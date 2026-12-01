@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -142,13 +142,13 @@ Use the Crew conversation and settings rather than ordinary task controls. A que
 
 From version 4.72.0, **Host updates** in the PWA lets an authenticated device check for and download updates to the connected Cockpit computer. This updates the host application, not just the PWA.
 
-Installing requires a separate confirmation. **Installation restarts the host and terminates every running task.** Finish or safely pause important work before confirming. The PWA tracks the restart and attempts to reconnect automatically; if reconnection fails, check that the host application and remote access are running.
+Installing requires a separate confirmation. **Installation restarts the host, terminates every running task, and stops active or queued agent CLI installation/update jobs.** Finish or safely pause important work before confirming. The PWA tracks the restart and attempts to reconnect automatically; if reconnection fails, check that the host application and remote access are running.
 
 Automatic installation is available only on hosts that support it and after the update has downloaded. Microsoft Store installations must update through Microsoft Store; hosts requiring manual updates show the download page instead. Development builds do not support automatic installation. Only authenticated connections can request host updates.
 
 Select the connection target in the PWA header, then **Host updates**. Review the running and available versions and release notes, select **Check for updates**, and use **Download** when offered. Once **Ready to install** appears, select **Update now** and review the separate restart confirmation. After reconnection, verify the running version. If the host returns without the requested version or reports an error, inspect **Updater log summary** before retrying.
 
-On a supported packaged macOS host, **Install when idle** arms the downloaded update for the point when no task or Fleet Run is running. The screen shows the current blocking count and allows cancellation before installation starts. The schedule lasts only for the current host session. Waiting tasks and paused Fleet Runs do not block it; when installation begins, every task terminates.
+On a supported packaged macOS host, **Install when idle** arms the downloaded update for the point when no task or Fleet Run is running and no agent CLI installation/update job is active or queued. The screen shows the current blocking count and allows cancellation before installation starts. The schedule lasts only for the current host session. Waiting tasks and paused Fleet Runs do not block it; when installation begins, every task terminates.
 
 ### Choose another computer
 
