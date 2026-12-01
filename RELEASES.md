@@ -9,7 +9,7 @@ English is the primary language for these generated release notes. Download the 
 **Type:** patch · **Platforms:** macOS, Linux
 
 - Added images, video, audio and HTML within Ask text, individual questions and choices. Image choices can be clicked to select them, and choices adapt to the window width.
-- Renamed the agent display name from Grok to Grok Build.
+- Changed the agent display name from Grok to Grok Build.
 - Added guidance for moving sign-ins for additional Codex accounts to the OS credential store when they have not yet been migrated.
 - Removed the terms notice when selecting Antigravity for a Crew following an update to Google’s terms.
 
