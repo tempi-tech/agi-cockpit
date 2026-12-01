@@ -4,6 +4,29 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.1 — 2026-12-01
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed a regression in 5.2.0 that marked additional Codex accounts signed in with ChatGPT as signed out, stopping their Crews and tasks.
+- Changed conversations to fold work into one row after each turn finishes. Click the row to expand it.
+- Added the list menu to task and Crew detail screens, including rename and delete.
+- Added recent searches to desktop task search.
+- Changed new Codex Crews and Crews switched to Codex on Windows to start with Full access.
+- Added cockpit open folder so agents can open a folder in Explorer or Finder.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Codex の追加アカウントで ChatGPT にサインインしている時、5.2.0 で「未サインイン」になりクルーやタスクが止まる不具合を直しました。
+- 会話の途中の作業を、終わったターンごとに 1 行に畳んで表示するようにしました。押すと開きます。
+- タスクとクルーの詳細の画面からも、一覧と同じメニュー（名前の変更・削除など）を開けるようにしました。
+- デスクトップのタスク検索に、直近の検索履歴を表示するようにしました。
+- Windows で Codex のクルーを新しく作る・切り替える時は、フルアクセスで始まるようにしました。
+- エージェントがフォルダをエクスプローラー・Finder で開けるコマンド（cockpit open folder）を追加しました。
+
+</details>
+
 ## v5.2.0 — 2026-11-30
 
 **Type:** minor · **Platforms:** macOS, Linux

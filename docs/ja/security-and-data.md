@@ -148,11 +148,11 @@ ChatworkのイベントはAGI Backendを経由します。Cockpitは届いた通
 
 ## 5.2.0の資格情報と新しいクルーの権限
 
-新しいクルーは、Claude Code・Codex・Grok Buildでは自動審査、それ以外ではフルアクセスで始まります。フルアクセスではコマンド実行と編集が確認なしで進みます。作成時にモードと話せる人を確認してください。既存クルーのモードは変更しません。[承認モードと権限](https://agi-labo.com/tools/cockpit/docs/crew-approval)も参照してください。
+新しいクルーは、Claude Code・Grok BuildとmacOS/LinuxのCodexでは自動審査、それ以外ではフルアクセスで始まります。5.2.1ではWindowsのCodexもフルアクセスが既定です。別エージェントの自動審査のクルーをWindowsでCodexへ切り替える場合も同じですが、明示した承認モードと既存のCodexクルーのモードは維持します。フルアクセスではコマンド実行と編集が確認なしで進みます。作成時にモードと話せる人を確認してください。既存クルーのモードは変更しません。[承認モードと権限](https://agi-labo.com/tools/cockpit/docs/crew-approval)も参照してください。
 
 Google Chatで使うオーナーのGoogleサインイン情報と、macOSの追加Antigravityアカウント用Keychainの合言葉はOSの保管庫へ保存します。保管庫を読めない時は既存の資格情報を変更しません。gcloudへは短命のアクセストークンを渡しますが、gcloudの`credentials.db`・`access_tokens.db`とjournalは自動削除せず、平文の資格情報が残る場合があります。DBにしかない資格情報は明示的にサインインするまで保管庫へ移りません。確認できた旧exportとログだけを片付けます。
 
-追加Codexアカウントには公式のkeyring保存を使い、再サインインが必要になる場合があります。Linuxで保管庫がない環境ではファイル保存を維持します。ほかのCLIが自身で管理するサインインファイルは一律には移しません。TailscaleのHTTPS秘密鍵のCockpit側の写しはメモリだけに保持します。起動ごとのCLI接続鍵は引き続き権限0600のファイルです。詳しくは[秘密のリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/secret)を参照してください。
+5.2.1では、追加Codexアカウントに`auth.json`が残っていればファイル保存を使い、OSの保管庫に対応する環境でファイルがなくなればkeyringを使います。ChatGPTの既存のサインインは継続できますが、平文のファイルが自動で保管庫へ移るわけではありません。Linuxで保管庫がない環境ではファイル保存を維持します。ほかのCLIが自身で管理するサインインファイルは一律には移しません。TailscaleのHTTPS秘密鍵のCockpit側の写しはメモリだけに保持します。起動ごとのCLI接続鍵は引き続き権限0600のファイルです。詳しくは[秘密のリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/secret)を参照してください。
 
 Cockpit専用Slack CLIのサインイン情報は、設定やプロフィール変更の成功・失敗・取消後、CLIの終了を待って削除します。強制終了時に残った情報は次の通常起動で削除します。削除に失敗すると接続欄で知らせます。プロフィール変更などでは操作ごとに再サインインが必要で、リモート画面からは再サインインできません。デスクトップから操作してください。一般のSlack CLIの保存先は変更しません。[クルーのCLIリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)に詳しい手順と制限があります。
 
