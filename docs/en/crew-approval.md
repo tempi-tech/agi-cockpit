@@ -84,7 +84,7 @@ You can change it on the New Task screen when creating the Crew.
 
 **If you use a Crew from a chat while it is still Supervised, it stops often.** A Crew works when no one is watching, so its reply stops while it waits for approval.
 
-**Auto may be unavailable or may not take effect.** Auto exists only for Claude, Codex, and Grok. Depending on the model or account, it cannot be used and the Crew runs Supervised. For Claude and Codex, a notice such as "Auto is not in effect in this session, so it is running in Supervised." then appears in the conversation. It never switches to Full access on its own.
+**Auto may be unavailable or may not take effect.** Auto exists only for Claude, Codex, and Grok Build. Depending on the model or account, it cannot be used and the Crew runs Supervised. For Claude and Codex, a notice such as "Auto is not in effect in this session, so it is running in Supervised." then appears in the conversation. It never switches to Full access on its own.
 
 **Decide on Full access together with who may talk to it.** In Full access, commands and file edits on this computer run without confirmation, triggered by requests from the people who may talk to it or by text the Crew reads (chat messages, attachments, web pages). See [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
 
@@ -98,7 +98,7 @@ When the change takes effect depends on the agent.
 | --- | --- |
 | Claude | Immediately |
 | Codex | From the next turn |
-| Grok | Turning Auto on or off restarts the session. You cannot change it while it is working or waiting for an approval or a question, so try again after the turn ends |
+| Grok Build | Turning Auto on or off restarts the session. You cannot change it while it is working or waiting for an approval or a question, so try again after the turn ends |
 
 When you change the agent, the current mode is kept if the new agent has it. Otherwise, the Crew uses that agent's most careful mode. On Windows, a Crew in Auto that changes to Codex uses Full access instead.
 

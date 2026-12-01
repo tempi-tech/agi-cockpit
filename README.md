@@ -4,7 +4,7 @@
 
 **Run multiple coding agents in parallel. Keep every task, decision, and result in one cockpit.**
 
-AGI Cockpit is a cross-platform parallel coding agent manager for coordinating Claude Code, OpenAI Codex, Cursor, Grok, and other terminal-based agents. It gives each piece of work a persistent task, lets you supervise multiple agents without mixing their context, and keeps human approvals close to the work.
+AGI Cockpit is a cross-platform parallel coding agent manager for coordinating Claude Code, OpenAI Codex, Cursor, Grok Build, and other terminal-based agents. It gives each piece of work a persistent task, lets you supervise multiple agents without mixing their context, and keeps human approvals close to the work.
 
 > This repository contains generated public documentation, screenshots, and release notes. The AGI Cockpit application source code is not included.
 
@@ -15,7 +15,7 @@ AGI Cockpit is a cross-platform parallel coding agent manager for coordinating C
 ## Why AGI Cockpit
 
 - **Parallel coding agent manager** — Run isolated tasks side by side, see which agents are working or waiting, and return to any result without losing context.
-- **Multi-agent by design** — Use Claude Code, OpenAI Codex, Cursor, Grok, Antigravity, or a terminal task from the same interface.
+- **Multi-agent by design** — Use Claude Code, OpenAI Codex, Cursor, Grok Build, Antigravity, or a terminal task from the same interface.
 - **Human decisions stay explicit** — Agents can send an Ask when they need a choice or confirmation. Review and answer it from the desktop app or mobile PWA.
 - **Mobile PWA supervision** — Check progress, answer Asks, send follow-up instructions, and operate Autoruns from another device.
 - **Cross-platform** — Available for Windows, macOS, and Linux.

@@ -179,9 +179,9 @@ Fleet definitions, file selectors, and `--directory` are paths on the target com
 
 Agent nodes can select `agent`, `model`, `effort`, `account`, `browser_identity`, `service_tier`, `workspace`, and `approval`. Put the majority configuration in `defaults`, then override only the nodes that differ. For a temporary Run-level experiment, use `--set '<node>.<field>=<value>'` or `--set '*.<field>=<value>'`.
 
-One Run can assign design to Claude, implementation to Codex, and research to Grok. A setting written directly on a node fails validation when that agent does not support it. An unsupported setting inherited broadly from `defaults` or `*` is dropped only for that node.
+One Run can assign design to Claude, implementation to Codex, and research to Grok Build. A setting written directly on a node fails validation when that agent does not support it. An unsupported setting inherited broadly from `defaults` or `*` is dropped only for that node.
 
-`approval` accepts `supervised`, `accept-edits`, `auto`, or `full-access`. `auto` uses native automatic review for Claude, Codex, and Grok. Setting it directly on an unsupported agent node fails validation. Inherited `auto` from `defaults` or `*.approval` becomes `supervised` for other agents that support approval modes; it is dropped when approval modes themselves are unsupported. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for Auto's boundaries.
+`approval` accepts `supervised`, `accept-edits`, `auto`, or `full-access`. `auto` uses native automatic review for Claude, Codex, and Grok Build. Setting it directly on an unsupported agent node fails validation. Inherited `auto` from `defaults` or `*.approval` becomes `supervised` for other agents that support approval modes; it is dropped when approval modes themselves are unsupported. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for Auto's boundaries.
 
 `max_parallel` is the number of nodes that may be active at once, not the width of the graph. It defaults to 4 and accepts 1 through 32. Set it according to the machine and the number of usable agent accounts.
 
