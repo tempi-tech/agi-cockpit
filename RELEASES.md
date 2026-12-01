@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.1 — 2026-12-01
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed a regression in 5.2.0 that marked additional Codex accounts signed in with ChatGPT as signed out, stopping their Crews and tasks.
 - Changed conversations to fold work into one row after each turn finishes. Click the row to expand it.
