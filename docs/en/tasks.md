@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 4.142.0 on 2026-11-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -59,6 +59,8 @@ To create a new Crew instead, see [Create your first Crew](https://agi-labo.com/
 Conversion is available to supported Native UI agent tasks and Cockpit Agent tasks after work, tool approvals, questions, and pending agent switches have ended. Terminal, Master Agent, Fleet nodes, Creative Studio, and tasks already owned by a Crew are ineligible. Conversion cannot be undone; removing the Crew removes the converted task too. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for exact eligibility and session handling.
 
 ## Search, sort, and use menus
+
+On Desktop, focus the task-list search field to see up to five **Recent searches**. A query is saved when you press Enter or open a task from the search results. While typing, history is filtered by prefix. Select an entry to search again, or use the arrow keys and Enter. **Remove from history** deletes that entry; **Clear search** clears only the current query. History is stored in this Desktop app and is not synchronized with the PWA or other devices.
 
 For tasks on this device, task-list search partially matches displayed task and project names. A task ID becomes searchable after at least four characters. It does not inspect a local task's instruction, working directory, or internal metadata. When another device is visible, search also partially matches the task name, instruction preview, and working folder received from that device, but not its remote task ID.
 

@@ -4,9 +4,11 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 4.142.0 on 2026-11-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
+
+On Desktop, use the **…** button beside the task name in task details to open the same menu as the list: rename, pin, move to a project, complete, copy the ID, or delete. It is also available in Terminal and Terminal UI details. Available actions depend on the task, and deletion requires confirmation.
 
 ## Resume a blocked Codex Goal
 
@@ -127,6 +129,8 @@ In a supported Native UI, `/clear` keeps the task but discards its conversation 
 The reset immediately updates every Desktop and PWA view that has the task open. The view that started the reset clears its draft text and attachments; other views keep their drafts. Because the Queue is shared, ordinary messages awaiting delivery or marked as failed are removed from every view. Ask answers and items whose dispatch has started or whose delivery is unconfirmed are not removed by this operation. The conversation shows **Started a new conversation**.
 
 ## Read and quote the conversation
+
+In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, intermediate work from a completed or interrupted turn folds into one line. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Running or failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
 
 When conversation URLs are automatically linked, Japanese punctuation and brackets mark the end of a link. If the URL itself needs these characters, write an explicit Markdown link as `[name](URL)` or use `<URL>`.
 

@@ -4,13 +4,15 @@
 
 Learn which files are in a Crew's home folder, who changes what, what happens when something is deleted, and how to ask a Crew to remember things.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
+> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 
 Each Crew has its own home folder. Its role, memory, work records, and Missions are kept there. Even after its session starts over, the Crew reads its home and continues.
 
 To open the home, choose **Open home folder** in the Crew's row menu, or **Open folder** under **Home** in the Crew's settings. The home is on the computer running Cockpit.
 
 ## Browse the home inside Cockpit
+
+On Desktop, the **…** button beside the name in Crew details opens the same Crew menu as the list. It includes renaming, opening the home folder, changing projects, and deleting the Crew. Deleting a Crew is different from completing a regular task; check the target in the confirmation dialog. For folding intermediate conversation work, see [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details).
 
 On Desktop and the PWA, open the Crew panel and select **Folder** to browse its home files. The button that opens the Crew panel shows that Crew’s icon. The folder view omits the internal-ID root row and shows the home’s contents directly.
 

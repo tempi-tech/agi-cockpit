@@ -4,7 +4,7 @@
 
 会話内のコンパクトな一覧から差分、ファイル、HTML Surface、ブラウザーを開き直し、ターミナルやログまで安全に確認する方法を説明します。
 
-> AGI Cockpit 4.139.0で2026-11-21に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/results-and-tools)
+> AGI Cockpit 5.2.1で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/results-and-tools)
 
 タスクの会話だけでなく、変更されたコード、ファイル、レポート、実行中のプロセスを同じタスクから確認できます。このページでは成果確認に共通する面を整理します。Webページの操作は[cockpit browser](https://agi-labo.com/tools/cockpit/docs/browser)、接続したモバイル画面は[App Surface](https://agi-labo.com/tools/cockpit/docs/app-surface)で扱います。
 
@@ -45,6 +45,10 @@ Desktopの動画プレビューは、ファイル全体を描画処理へコピ�
 Desktopで`.html`または`.htm`ファイルをプレビューすると、「アプリ内ブラウザーで開く」から同じタスクの新しいブラウザータブへローカルファイルを開けます。編集中の場合は現在の内容を先に保存し、保存に失敗した場合はブラウザーを開きません。HTML Surfaceの内容を移す操作ではなく、作業場所にあるHTMLファイルを通常のブラウザー表示で検証するための操作です。
 
 Desktopのプロジェクトエクスプローラーでは、タスクが属するプロジェクトのフォルダを切り替え、タスクの作業フォルダを見分けられます。フォルダ一覧の端をドラッグすると幅を変更でき、一覧を折りたたむとファイルツリーを広く使えます。表示更新後も選択中のファイルを維持し、ファイルを選ぶとプレビューへ移ります。秘密情報を含む可能性があるファイルを外部へ共有する前に、選択中のプロジェクトフォルダ、ファイルのパス、内容を確認してください。
+
+## OSのファイルマネージャーでフォルダを開く
+
+エージェントや利用者は`cockpit open folder <path>`で、Cockpitを動かしているPCのFinder、エクスプローラー、またはLinuxの既定のファイルマネージャーにフォルダを開けます。相対パスはコマンドの実行場所から、先頭の`~`はホームフォルダから解決します。別端末を指定する`--host`には対応しません。存在しないパスは`folder_not_found`、通常ファイルは`not_a_directory`、OS側の失敗は`open_failed`になります。成功時の`opened: true`はOSが要求を受け付けたことを示し、ウィンドウが見えていることまでは保証しません。詳しくは[`cockpit open` Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/open)を参照してください。
 
 ## Desktopのサイドパネル内を検索する
 
