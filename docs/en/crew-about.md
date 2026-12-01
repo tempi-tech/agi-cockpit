@@ -38,7 +38,7 @@ Crews appear in the task list. Child tasks a Crew creates sit under it.
 
 A Crew can run on Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, Muse Code (macOS and Linux only), and Cockpit.
 
-Terminal cannot run a Crew. For Antigravity, under Google's terms, using a personal sign-in through AI or automated systems may be restricted ([Terms](https://antigravity.google/terms)). For the differences between agents, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
+Terminal cannot run a Crew. For the differences between agents, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
 
 In the Crew's settings, **Harness** shows **Model in use** from the actual session report. If no model is reported, it shows **Unknown** rather than assuming the configured model is running. Changing a model in the conversation controls and the session reporting that model are separate steps.
 

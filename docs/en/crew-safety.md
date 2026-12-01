@@ -129,8 +129,6 @@ All of a Crew's work, including requests from other people, runs on the owner's 
 
 Some AI services forbid letting others use an account, or using it through automated means. Check each service's terms, and the owner decides whether to add other people and which account to run on.
 
-For Antigravity, under Google's terms, using a personal sign-in through AI or automated systems may be restricted ([Terms](https://antigravity.google/terms)).
-
 ## What to tell the people in the chat
 
 A Crew sends messages to AI services. Tell the people in the places where the Crew is:
