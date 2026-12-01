@@ -4,6 +4,21 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.3 — 2026-12-01
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed an issue in Ask on mobile (PWA) where images, videos, and audio appeared together at the top instead of their specified positions in the text or choices.
+- Agent CLI installations and updates now run in the background, so you can continue using the app while they are in progress.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- スマホ（PWA）の Ask で、画像・動画・音声が本文や選択肢の指定の場所に出ず、上にまとめて出る不具合を直しました
+- エージェントの CLI のインストールと更新を、画面を止めずに裏で進めるようにしました（更新の途中もほかの操作ができます）
+
+</details>
+
 ## v5.2.2 — 2026-12-01
 
 **Type:** patch · **Platforms:** macOS, Linux
