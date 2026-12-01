@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.3 — 2026-12-01
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed an issue in Ask on mobile (PWA) where images, videos, and audio appeared together at the top instead of their specified positions in the text or choices.
 - Agent CLI installations and updates now run in the background, so you can continue using the app while they are in progress.
