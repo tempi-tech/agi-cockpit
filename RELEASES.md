@@ -4,6 +4,25 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.2 — 2026-12-01
+
+**Type:** patch · **Platforms:** macOS
+
+- Added images, video, audio and HTML within Ask text, individual questions and choices. Image choices can be clicked to select them, and choices adapt to the window width.
+- Renamed the agent display name from Grok to Grok Build.
+- Added guidance for moving sign-ins for additional Codex accounts to the OS credential store when they have not yet been migrated.
+- Removed the terms notice when selecting Antigravity for a Crew following an update to Google’s terms.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Ask の本文の途中・各問い・選択肢に、画像・動画・音声・HTML を入れられるようにしました。画像の選択肢は押して選べ、選択肢は窓の幅に合わせて並びます。
+- エージェントの表示名「Grok」を「Grok Build」に変えました。
+- Codex の追加アカウントで、OS の保管庫へ移っていないサインインに、移し方の案内を出すようにしました。
+- Google の規約更新に合わせて、Antigravity のクルーを選ぶ時の規約の注意を外しました。
+
+</details>
+
 ## v5.2.1 — 2026-12-01
 
 **Type:** patch · **Platforms:** macOS, Linux
