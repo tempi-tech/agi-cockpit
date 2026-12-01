@@ -15,10 +15,8 @@ English is the primary language for these generated release notes. Download the 
 - Added the actual model reported by the session to Crew settings.
 - Improved credential storage by moving Google sign-in information and selected additional-account credentials into supported OS secure stores.
 - Removed the dedicated Slack CLI sign-in after setup or profile changes. Changes now require signing in again.
-- Improved Setup descriptions in Settings to wrap and show the full text.
 - Changed Crews to record lasting rules from their owner in AGENTS.md.
 - Changed the Crew AGENTS.md instruction limit from 4,000 to 12,000 characters.
-- Fixed the onboarding backdrop to cover the task list on the left as well.
 
 <details>
 <summary>日本語のリリースノート</summary>
@@ -30,10 +28,8 @@ English is the primary language for these generated release notes. Download the 
 - クルーの設定で、セッションが報告する実際のモデルを確認できるようになりました。
 - Google のサインイン情報や追加アカウントの資格情報などを、対応する OS の保管庫へ保存するようにしました。
 - Slack の設定やプロフィール変更が終わると、Cockpit 専用 Slack CLI のサインイン情報を削除するようにしました。変更時は再サインインします。
-- 設定のセットアップ欄で、説明を省略せず折り返して表示するようにしました。
 - クルーが、オーナーから伝えられた今後も使うルールを AGENTS.md に書き留めるようになりました。
 - クルーの AGENTS.md に書ける指示を、4,000 字から 12,000 字に増やしました。
-- 起動時の案内を表示している間、左のタスク一覧も背景の幕で覆うようにしました。
 
 </details>
 
