@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.2 — 2026-12-01
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added images, video, audio and HTML within Ask text, individual questions and choices. Image choices can be clicked to select them, and choices adapt to the window width.
 - Renamed the agent display name from Grok to Grok Build.
