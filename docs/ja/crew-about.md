@@ -29,7 +29,7 @@
 - 依頼を受ける: Cockpitの会話か、Discord・Slack・Chatwork（Chatworkは会員）のDMやチャンネルで受けます
 - 作業する: 自分で進めるか、子タスク（Claude Code・Codexなど）に任せて、結果を受け取るまで見届けます
 - 見やすく返す: 比べる時などに、表・グラフ・カードをチャットに投稿します
-- 覚える: 役割と決まりを`AGENTS.md`に、覚えたことと作業の記録をホームに残します。詳しくは[ホームと記憶](https://agi-labo.com/tools/cockpit/docs/crew-home)を見てください
+- 覚える: 役割と決まりを`CREW.md`に、覚えたことと作業の記録をホームに残します。詳しくは[ホームと記憶](https://agi-labo.com/tools/cockpit/docs/crew-home)を見てください
 - 自分から確かめる: 決まった間隔で自分の用件を見直します。詳しくは[定期確認と自動実行](https://agi-labo.com/tools/cockpit/docs/crew-schedule)を見てください
 - 長い仕事を進める: 続く仕事を[ミッション](https://agi-labo.com/tools/cockpit/docs/crew-missions)として任せると、進み具合を「ミッション」タブで見られます
 - 判断を聞く: 判断が要る時はAskで聞きます。AskはDiscord・Slack・ChatworkのDMでも受けて答えられます。詳しくは[Askとクルー](https://agi-labo.com/tools/cockpit/docs/crew-ask)を見てください

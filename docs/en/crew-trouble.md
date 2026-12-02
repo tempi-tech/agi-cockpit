@@ -271,7 +271,7 @@ The following words appear in a Crew's reports.
 | `not_connected` | Not connected right now | Start the Crew |
 | `app_in_use` | That app is used by Ask relay or another Crew | Use a different app |
 | `git_unavailable` | Git is not installed. The home uses Git | Install Git |
-| `instructions_too_long` | `AGENTS.md` exceeded 12,000 characters | Shorten it |
+| `instructions_too_long` | The role (`CREW.md`) exceeded 12,000 characters | Shorten it |
 | `host_unreachable` | Cockpit on the other computer does not respond | Check that the other Cockpit is running and remote access is on |
 
 The full list is in the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew). You can also have the Crew read it and explain.

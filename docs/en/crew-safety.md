@@ -56,7 +56,7 @@ Crews and child tasks are stopped from accidentally doing the following through 
 | --- | --- |
 | A Crew in Full access running commands or editing at the request of people who may talk to it | It is a mode that runs without asking |
 | Being manipulated by text it reads | It is instructed to treat chat messages, attachments, web pages, and history as data, but it may not follow that |
-| The rule to handle other people's requests carefully being broken | It is an instruction, not a guarantee. The same goes for rules in `AGENTS.md` |
+| The rule to handle other people's requests carefully being broken | It is an instruction, not a guarantee. The same goes for rules in `CREW.md` |
 | Touching files outside its home as the same OS user as the owner | The home is not a place that confines the Crew |
 | Codex reading files outside the place it works | Cockpit runs Codex with settings that do not limit reading |
 | Operating the owner's other tasks and Autoruns | It can complete, delete, run, turn on or off, and so on, the same as a task |
@@ -86,7 +86,7 @@ These are instructions to the agent, not a sandbox or a guarantee that it follow
 
 There is no setting that changes permissions per person. There are two ways to treat people differently.
 
-| | Write it in `AGENTS.md` | Split into separate Crews |
+| | Write it in `CREW.md` | Split into separate Crews |
 | --- | --- | --- |
 | Effort | Little | More. Each also needs its own chat app |
 | People who may talk to it | Same | Separate |
@@ -95,9 +95,9 @@ There is no setting that changes permissions per person. There are two ways to t
 | How it takes effect | As instructions. They may be broken | Separated by settings. However, the OS user is the same |
 | Good for | Handling where a slip is not a problem, such as how to reply | When you really want to separate what information is shown or what is entrusted |
 
-### Writing it in `AGENTS.md`
+### Writing it in `CREW.md`
 
-Chat messages reach the Crew with the sender's ID and role attached. The role is either "owner" or "allowed person." Cockpit attaches it, so it cannot be changed from the message text. The Crew sees this and tries to follow the per-person handling written in `AGENTS.md`.
+Chat messages reach the Crew with the sender's ID and role attached. The role is either "owner" or "allowed person." Cockpit attaches it, so it cannot be changed from the message text. The Crew sees this and tries to follow the per-person handling written in `CREW.md`.
 
 **However, this is an instruction, not a guarantee.** Files and commands are not stopped this way. Anyone who can use the owner's chat account can talk as the owner. Protect the owner's account carefully.
 

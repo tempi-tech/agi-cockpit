@@ -29,7 +29,7 @@ Crews appear in the task list. Child tasks a Crew creates sit under it.
 - Take requests: in its Cockpit conversation, or in DMs and channels in Discord, Slack, or Chatwork (Chatwork is for members)
 - Do the work: by itself, or by handing it to child tasks (Claude Code, Codex, and others) and seeing them through until the results come back
 - Reply in a readable form: when comparing things, for example, it posts tables, charts, and cards to the chat
-- Remember: it keeps its role and rules in `AGENTS.md`, and what it has learned and a record of its work in its home folder. See [Home and memory](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
+- Remember: it keeps its role and rules in `CREW.md`, and what it has learned and a record of its work in its home folder. See [Home and memory](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 - Check on its own: it reviews its own business at a set interval. See [Periodic checks and Autoruns](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
 - Carry long jobs: hand ongoing work to it as a [Mission](https://agi-labo.com/en/tools/cockpit/docs/crew-missions), and you can follow the progress in the **Missions** tab
 - Ask for decisions: when a decision is needed, it asks with an Ask. You can also receive and answer Asks in Discord, Slack, and Chatwork DMs. See [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)

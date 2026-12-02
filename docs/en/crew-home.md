@@ -24,7 +24,8 @@ If the home is missing or the task’s Crew cannot be confirmed, Cockpit shows a
 
 | Location | Contents | Who changes it | Git history |
 | --- | --- | --- | --- |
-| `AGENTS.md` | Role and rules (up to 12,000 characters) | The owner in the app. The Crew when asked | Yes |
+| `CREW.md` | The role: role and rules (up to 12,000 characters) | The owner in the app. The Crew when asked | Yes |
+| `AGENTS.md` | A guide Cockpit writes. It points to `CREW.md` for the role. `CLAUDE.md` and `GEMINI.md` link to this guide (copies on Windows) | Cockpit | Yes |
 | `HEARTBEAT.md` | What to check during periodic checks | The owner or the Crew | Yes |
 | `memory/` | What it has learned (decisions, feedback, preferences, deadlines) | Mainly the Crew | The Crew commits |
 | `.agents/skills/` | The Crew's skills | The owner or the Crew | The Crew commits |
@@ -34,34 +35,36 @@ If the home is missing or the task’s Crew cannot be confirmed, Cockpit shows a
 
 Besides these files, Cockpit gives the Crew its "Crew standard" in every session. It is the foundation for how the Crew talks and when it confirms things. The owner cannot change it.
 
-## AGENTS.md
+## Role (CREW.md)
 
-`AGENTS.md` holds the Crew's role and rules. At first it has four headings: role, how to reply, what it may do on its own, and actions that need confirmation.
+`CREW.md` holds the Crew's role and rules. At first it has four headings: role, how to reply, what it may do on its own, and actions that need confirmation. Cockpit gives the role to the Crew's own sessions, in its home and in a project. Child tasks do not get it.
+
+The home's `AGENTS.md` is a guide that Cockpit writes, not the role. For a Crew made with an earlier Cockpit, its next session moves the role in `AGENTS.md` to `CREW.md` without changing it, commits once in the home's Git, and shows **The role moved to a new file** in the conversation. Text added to `AGENTS.md` after the move goes to the end of `CREW.md`, and the conversation says so. If the role cannot be moved, the conversation says why, and the Crew keeps working as before.
 
 **There are two ways to change it.**
 
 - **Change it by talking.** Ask, for example, "Add to your role that weekly reports are written in English." For a clearly requested change, the Crew rewrites it as asked. When it wants to change something on its own judgment, it shows the diff and the reason and asks for your agreement
-- **Change it in the app.** Edit **Instructions (AGENTS.md)** in the Crew's settings and press **Save**. After saving, **Saved and committed** appears
+- **Change it in the app.** Edit **Role (CREW.md)** in the Crew's settings and press **Save**. After saving, **Saved and committed** appears
 
-When the Crew changes it, **The Crew changed its AGENTS.md** appears in the conversation.
+When the Crew changes it, **The Crew changed its role (CREW.md)** appears in the conversation.
 
 If the Crew changes the same file while you are editing it, the app shows the current content. Choose **Restore my changes** or **Discard my changes**.
 
 Content over 12,000 characters cannot be saved. Ask the Crew to move long procedures into a skill or memory. Above 10,000 characters, the Crew is instructed to propose a shorter version to the owner.
 
-When the owner gives a lasting rule such as “from now on,” “always,” or “never,” the Crew is instructed to record it in the relevant section of `AGENTS.md`, one rule per line, and commit it. It updates a matching rule instead of duplicating it, reports replaced rules, and says what it recorded. If unsure whether a request is a lasting rule, it asks the owner with an Ask before writing it. Facts, background, and time-limited decisions belong in memory instead.
+When the owner gives a lasting rule such as “from now on,” “always,” or “never,” the Crew is instructed to record it in the relevant section of `CREW.md`, one rule per line, and commit it. It updates a matching rule instead of duplicating it, reports replaced rules, and says what it recorded. If unsure whether a request is a lasting rule, it asks the owner with an Ask before writing it. Facts, background, and time-limited decisions belong in memory instead.
 
 For a rule from someone other than the owner, the Crew is instructed to record the request in `work/` and ask the owner through an Ask. These are agent instructions, not a guarantee that every response follows them.
 
 ### Preventing changes requested by people who may talk to it
 
-`AGENTS.md` and the Crew's settings also change on requests from people who may talk to it. To limit this to the owner, set **Changes asked for in chat** in the Crew's settings to **Only the owner**. The default is **The owner and allowed people**.
+`CREW.md` and the Crew's settings also change on requests from people who may talk to it. To limit this to the owner, set **Changes asked for in chat** in the Crew's settings to **Only the owner**. The default is **The owner and allowed people**.
 
 Whichever you choose, changes that loosen the approval mode or greatly widen who may talk to it always wait for the owner's approval in Cockpit.
 
 ## Memory
 
-The Crew writes facts, background, preferences, time-limited decisions, and lessons from its own mistakes to `memory/`. Lasting rules from the owner go in `AGENTS.md` as described above. You can also ask:
+The Crew writes facts, background, preferences, time-limited decisions, and lessons from its own mistakes to `memory/`. Lasting rules from the owner go in `CREW.md` as described above. You can also ask:
 
 - "Remember this: invoices go out at the end of every month"
 - "Cancel the deadline I mentioned before. Fix your memory too"
@@ -105,7 +108,8 @@ The list of Missions (title, status, due date, now, next step, and so on) is kep
 
 | Deleted item | What happens |
 | --- | --- |
-| `AGENTS.md` | When Cockpit tidies up the home, it restores the last version from Git. If it cannot, it creates the initial template |
+| `CREW.md` | When Cockpit tidies up the home, it restores the last version from Git. If it cannot, it creates the initial template |
+| `AGENTS.md` | When Cockpit tidies up the home, it writes the guide again |
 | `HEARTBEAT.md`, `memory/MEMORY.md` | When Cockpit tidies up the home, it creates the initial template |
 | Individual memories in `memory/`, files in `missions/` | Can be restored if they remain in the Git history |
 | `work/`, `archive/` | Not in Git, so Git cannot restore them |
@@ -116,7 +120,8 @@ The list of Missions (title, status, due date, now, next step, and so on) is kep
 At first, the Crew works in its home. You can choose a project under **Works in** in the Crew's settings, or with **Change project…** in the row menu.
 
 - The Crew works in the project's folder
-- The home remains the place for `AGENTS.md` and memory, and is given to the Crew as an extra folder
+- The home remains the place for `CREW.md` and memory, and is given to the Crew as an extra folder
+- The home's skills stay available. Claude Code finds them in the home. Other agents get a list of them, in the Crew's own session only. On Codex they do not appear in Codex's own skill list, and Codex does not pick them by itself
 - Child tasks belong to that project
 - Changing it starts a new session. The conversation carries over
 

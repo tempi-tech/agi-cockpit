@@ -28,8 +28,8 @@ For `<crew>`, enter the Crew's ID or name.
 | Command | What it does |
 | --- | --- |
 | `cockpit crew update <crew> ...` | Changes the name, harness, model, approval mode, account, periodic check, active hours, place it works in, icon, profile description, chat writing, interrupting its work, and so on |
-| `cockpit crew instructions <crew> --get` | Reads `AGENTS.md` |
-| `cockpit crew instructions <crew> --set-stdin` | Rewrites `AGENTS.md` and commits it (up to 12,000 characters) |
+| `cockpit crew instructions <crew> --get` | Reads the role (`CREW.md`). For a home whose role has not been moved yet, `AGENTS.md` |
+| `cockpit crew instructions <crew> --set-stdin` | Rewrites the role (`CREW.md`) and commits it (up to 12,000 characters). For a home whose role has not been moved yet, `AGENTS.md` |
 | `cockpit crew start <crew>` and `stop <crew>` | Starts and stops it |
 | `cockpit crew stop <crew> --turn` | Stops only the current turn |
 | `cockpit crew restart [<crew>]` | Starts over with a new session |

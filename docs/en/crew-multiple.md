@@ -27,7 +27,7 @@ Each Crew has its own:
 
 - People who may talk to it and places where it responds
 - Place it works in, harness, model, and approval mode
-- Session, `AGENTS.md`, memory, and work records
+- Session, `CREW.md`, memory, and work records
 - Chat connections
 
 Some things are not separate.
@@ -53,7 +53,7 @@ There are rules for what a Crew can do with other Crews.
 | What you want to do | Possible? |
 | --- | --- |
 | Send a message to another Crew | Yes |
-| Read another Crew's settings or `AGENTS.md` | Yes. However, a Crew whose **Changes asked for in chat** is **Only the owner** cannot read them in a turn that involves people who may talk to it |
+| Read another Crew's settings or `CREW.md` | Yes. However, a Crew whose **Changes asked for in chat** is **Only the owner** cannot read them in a turn that involves people who may talk to it |
 | Change another Crew's settings | Yes, in a verified owner-request turn ([below](#having-a-crew-create-crews)) |
 | A child task reads another Crew | A child carrying the owner-request mark may read settings too. An unmarked child sees only name and status |
 
@@ -99,9 +99,9 @@ The created Crew is **under** the Crew that created it. The parent's name appear
 In a verified owner-request turn, a Crew can change other Crews, whether or not they are under it. This includes names, models, instructions, starting and stopping, approval mode, people and places, connections, accounts, owners, parent relationships and removal. Loosening approval mode or widening access proceeds without a settings-confirmation Ask. Per-action checks, such as preventing parent cycles, still apply.
 
 - "Change the accounting Crew's model"
-- "Add the month-end steps to the accounting Crew's AGENTS.md"
+- "Add the month-end steps to the accounting Crew's CREW.md"
 
-The target Crew’s conversation records who changed what. `AGENTS.md` is committed in the target’s home.
+The target Crew’s conversation records who changed what. `CREW.md` is committed in the target’s home.
 
 Children carrying the owner-request mark and messages from other Crews that Cockpit marks as owner requests have the same authority. Unmarked requests and allowed people’s requests do not. See [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
 

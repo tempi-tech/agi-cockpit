@@ -271,7 +271,7 @@ DMが届かなくても、AskはCockpitで答えられます。クルーが求�
 | `not_connected` | 今つながっていません | クルーを起動します |
 | `app_in_use` | そのアプリは、Ask転送かほかのクルーが使っています | 別のアプリを使います |
 | `git_unavailable` | Gitが入っていません。ホームにGitを使います | Gitを入れます |
-| `instructions_too_long` | `AGENTS.md`が12,000字を超えました | 短くします |
+| `instructions_too_long` | 役割の文（`CREW.md`）が12,000字を超えました | 短くします |
 | `host_unreachable` | ほかのコンピューターのCockpitが答えません | 相手のCockpitが動いていて、リモートアクセスがオンか確かめます |
 
 全部の一覧は、[クルーのCLIリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)にあります。クルーに読んでもらって説明させることもできます。
