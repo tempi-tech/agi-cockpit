@@ -15,16 +15,16 @@ English is the primary language for these generated release notes. Download the 
 - Added an option to update all outdated agent CLIs together.
 - Fixed Explorer to reflect the current project folders after they change.
 - Fixed Remote Access HTTPS settings being overwritten by older settings.
-- Allowed more time to obtain Remote Access HTTPS certificates and clarified failure reasons.
+- Improved Remote Access HTTPS certificate acquisition to allow more time and clarify failure reasons.
 - Fixed old certificate acquisition errors remaining after a successful retry.
 - Reduced PWA disconnections when responses are briefly delayed during synchronization.
 - Reduced the data synchronized to the PWA when settings or recent folders change.
 - Added counts and reasons for unreadable Google Chat messages in connection settings and Crew status.
-- Prevented Crews from sending with outdated authorization when connections or permissions change while a send is waiting.
+- Fixed Crews sending with outdated authorization when connections or permissions changed while a send was waiting.
 - Fixed cases where parts of credentials were not masked in diagnostic output.
 - Fixed device code requests failing during the limited Linux setup.
 - Added safe HTTP error details for device authorization in the limited Linux setup.
-- To apply the PWA status bar change on iPhone, remove and add its Home Screen icon again.
+- Changed the PWA status bar on iPhone. Remove and add its Home Screen icon again to apply the change.
 
 <details>
 <summary>日本語のリリースノート</summary>
