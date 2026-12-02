@@ -4,7 +4,7 @@
 
 Reopen presented diffs, files, HTML Surfaces, and browser tabs from compact conversation lists, then safely review terminals, logs, and other task results.
 
-> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/results-and-tools)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/results-and-tools)
 
 From the same task, you can inspect more than its conversation: changed code, files, reports, and running processes. This page covers shared result-review surfaces. Use [cockpit browser](https://agi-labo.com/en/tools/cockpit/docs/browser) for web operation and [App Surface](https://agi-labo.com/en/tools/cockpit/docs/app-surface) for a connected mobile screen.
 
@@ -45,6 +45,8 @@ Desktop video preview reads the needed ranges from the local file instead of cop
 When Desktop previews an `.html` or `.htm` file, **Open in the in-app browser** opens that local file in a new browser tab for the same task. If the file is being edited, Cockpit saves the current content first and does not open the browser when that save fails. This does not transfer an HTML Surface; it is a way to verify an HTML file from the working directory in a normal browser renderer.
 
 The Desktop project explorer can switch among the folders in the task's project and marks the task's working folder. Drag the edge of the folder list to resize it, or collapse the list to give the file tree more room. The explorer preserves the selected file across refreshes and opens files in preview. Inspect both the selected project folder and file path before sharing anything that could contain secrets.
+
+When project folders change, the explorer uses the current folder set on Desktop and in the PWA. If the folder being viewed was removed, Cockpit shows that state and lets you select a current folder rather than silently showing the old tree. This does not change a running agent's working folder.
 
 ## Open a folder in the OS file manager
 

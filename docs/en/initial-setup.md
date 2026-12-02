@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -84,6 +84,8 @@ After initial setup, use [Agents and models](https://agi-labo.com/en/tools/cockp
 Version 5.2.2 includes a limited Linux setup page, not normal headless task or Crew operation. Run the installed AppImage or its extracted `AppRun` with `--headless --setup`, or use `cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage` when the CLI is installed. Run as a non-root user with Electron sandboxing enabled. Use the same profile only when no other Cockpit process is using it.
 
 Open the printed loopback URL yourself within 30 minutes. From another computer, use a trusted SSH tunnel to that port. The URL grants setup access; do not share or log its fragment. Read and agree to the bundled terms in the page, create the machine encryption key, and complete the displayed device-code authorization yourself. There is no CLI flag to accept the terms or bypass authorization. Ctrl+C or **Close setup** ends this setup process. Saving setup does not start tasks or Crews; normal headless startup remains unavailable. See the [setup reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/setup) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
+
+If an older limited setup cannot issue a device code, update to 5.2.4 and retry. If device authorization fails, the limited setup page shows the HTTP status and a recognized backend error code when available, or unknown for an unrecognized response. Use these diagnostics when reporting the failure; the diagnostic entry in `auth-session.jsonl` excludes raw response bodies, device codes, and tokens.
 
 ## Related pages
 

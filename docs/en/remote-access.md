@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -128,6 +128,8 @@ A message sent while a task is running enters the queue without stopping the cur
 
 Before adding AGI Cockpit to the home screen, turn on **HTTPS** in Desktop and open the `https://...` URL shown in **Connection info**. An HTTP URL is not a supported configuration for using AGI Cockpit as a PWA. After opening the HTTPS page, select **Add to Home Screen** from Safari's Share menu on iPhone or iPad. In Chrome on Android, open the browser menu and select **Install app** or **Add to Home screen**.
 
+On iPhone, the updated status-bar appearance for the Home Screen PWA takes effect after you remove its existing Home Screen icon and add it again from Safari. Reloading the installed PWA alone does not apply this change.
+
 ## Operate a Crew from the PWA
 
 Select a Crew in the task list to read its conversation, queue a request, inspect child tasks, and answer approvals or questions. Its settings support the role instructions, agent settings, Discord connection, allowed people and places, periodic checks, and scheduled requests. As on Desktop, changing access can require owner confirmation in Cockpit.
@@ -213,6 +215,10 @@ Remote CLI requests from a computer on the same tailnet with the same Tailscale 
 ## Reconnection diagnostics
 
 The host records PWA authentication results and connection closes in `~/.agi-tools/data/cockpit/logs/pwa-connections.jsonl` (up to 1 MB, plus two older files). After a dropped connection authenticates again, the PWA can add its close code, current screen category, visibility and online state, network type, attempt count, and reconnect timings. Reports require authentication. The log excludes addresses, URLs, browser names, tokens, task names, and message contents. Offline reports are lost if the page closes before reconnecting.
+
+HTTPS certificate retrieval can take up to three minutes. Wait for the result; a timeout is a failure, not a running HTTPS server. Inspect the readable reason and retry after correcting it. Manual and automatic retrieval failures record a safe reason in `remote-access.jsonl`, without command output or key material. A successful manual retrieval or healthy check clears the previous renewal failure when no TLS reload remains pending. General settings saves preserve the current Remote Access HTTPS configuration.
+
+The host tolerates three consecutive unanswered heartbeat pings, sent ten seconds apart, before closing the PWA connection. A heartbeat close records `bufferedBytes` for data still waiting to be sent. Settings and recent-folder changes use smaller synchronization messages; these improvements do not remove authentication or network requirements.
 
 ## Troubleshooting
 

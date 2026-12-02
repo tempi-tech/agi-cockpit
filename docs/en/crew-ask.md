@@ -4,7 +4,7 @@
 
 How owners answer Asks from Crews and child tasks in Discord, Slack, or Chatwork (for members) DMs, choose recipients, clean up answered DMs, and what never goes to DMs.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
 
 When a Crew needs a decision, it asks an owner through an Ask. The same goes for Asks from child tasks the Crew hands work to, from the Crew's Autorun tasks, and from Fleets the Crew runs. For how Ask itself works, see [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask).
 
@@ -160,6 +160,12 @@ An answer that is being sent or has been sent cannot be fixed. For how the queue
 When a DM shows "⏹️ This DM no longer takes answers. Answer in Cockpit.", Ask DMs were turned off, or that owner was removed from the recipients. Answer in Cockpit.
 
 When you press a button in a DM and see "Only this Crew's owners can answer this Ask by DM.", the person who pressed it is not an owner.
+
+## Updated questions and deadlines
+
+An unanswered Ask can be updated while keeping its ID. Review the new content before answering; Desktop and the PWA preserve draft text and attachments and remove selections that no longer exist. Discord and Slack update compatible DMs in place or send a new copy; Chatwork and Google Chat send a new copy. Earlier buttons and forms cannot answer the new content.
+
+A deadline closes the Ask without an answer and notifies the asking task or Crew with `cockpit.ask.expired`. It grants no approval. A late reply cannot answer it. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for deadline and draft rules.
 
 ## Common pitfalls
 

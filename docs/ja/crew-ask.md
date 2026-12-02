@@ -4,7 +4,7 @@
 
 クルーと子タスクが判断を聞くAskを、オーナーがDiscord・Slack・Chatwork（Chatworkは会員）のDMで受けて答える方法です。送り先の選び方、答えたDMの片付け、DMに出ないものも説明します。
 
-> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-ask)
+> AGI Cockpit 5.2.4で2026-12-02に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-ask)
 
 クルーは、判断が要る時にAskでオーナーに聞きます。クルーが振った子タスク、クルーの自動実行のタスク、クルーが動かすFleetのAskも同じです。Askの仕組みそのものは[Ask](https://agi-labo.com/tools/cockpit/docs/ask)を見てください。
 
@@ -160,6 +160,12 @@ Macでメモリガードがクルーを止めると、いつ、何がメモリ�
 DMに「⏹️ この DM では答えられなくなりました。Cockpit で答えてください。」と出た時は、AskのDMがオフになったか、そのオーナーが送り先から外れました。Cockpitで答えます。
 
 DMのボタンを押して「この Ask に DM で答えられるのは、このクルーのオーナーだけです。」と出た時は、押した人がオーナーではありません。
+
+## 質問の更新と期限
+
+未回答のAskはIDを保ったまま更新できます。新しい内容を確認してから回答してください。DesktopとPWAでは入力中の本文・添付を保ち、なくなった選択肢の選択を外します。DiscordとSlackのDMは対応できる場合に更新し、それ以外は投稿し直します。ChatworkとGoogle Chatは投稿し直します。古いボタンやフォームでは更新後の内容に回答できません。
+
+期限を過ぎると回答なしで閉じ、元のタスクやクルーへ`cockpit.ask.expired`を通知します。承認を与えるものではなく、遅れた返信も回答にはなりません。期限と下書きの扱いは[Ask](https://agi-labo.com/tools/cockpit/docs/ask)を参照してください。
 
 ## つまずきやすい点
 

@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -15,7 +15,7 @@ Ask lets an AI agent pause its work and hand a confirmation or decision to a per
 - A person needs to inspect an image, listen to audio, or watch a video before deciding.
 - Several related decisions should be reviewed together.
 
-Ask is more than a notification. The question remains available until it is answered, and a person can respond in the dedicated Desktop Ask window or the right-side-panel Ask tab, from **Inbox** in the PWA, or through a configured Discord or Slack relay.
+Ask is more than a notification. The question remains available until it is answered, closed, or reaches its deadline, and a person can respond in the dedicated Desktop Ask window or the right-side-panel Ask tab, from **Inbox** in the PWA, or through a configured Discord or Slack relay.
 
 The PWA **Inbox** combines Asks, read-only Display notices, and one-time password input requests. An Ask returns an answer to its original task and resumes that task. Closing a Display notice sends nothing and resumes no task. A secure input request is not an Ask; it delivers a password once to the specified browser field, HTTP authentication challenge, or managed task terminal, or saves a Crew connection token through the dedicated Crew flow. All three let you open the originating task while that task is still available.
 
@@ -137,6 +137,32 @@ Turn off **Ask windows on this device** under **Settings → Notifications** to 
 Selections, free-form input, a whole-Ask reply, and attachments are shared between the dedicated window and the side panel before submission. Editing either view updates the latest draft for that Ask in the other. This sharing is limited to an unanswered Ask inside the same Desktop app; it does not synchronize an unsent draft to the PWA, CLI, Discord, Slack, or another device. Answering or closing the Ask discards the draft, and it does not persist after the app exits.
 
 **Open in a separate window** in the side panel selects that Ask in the shared window. Priority itself does not move keyboard focus. It changes window visibility only when a new `high` or `xhigh` Ask arrives while the window is hidden: the window shows again and is no longer hidden.
+
+### Find an Ask in the Desktop right sidebar
+
+The Ask tab starts with a compact list, newest first. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. **View** switches between a compact list and showing each Ask in full; Desktop remembers this choice.
+
+**Search Asks** matches the sender name, title, summary, questions, choices, and choice descriptions as one phrase, ignoring case. It does not search HTML explanations, attachments, drafts, or secure input requests. Combine search with **Sender** and **Priority** filters. Search and filters last until Cockpit restarts and do not hide secure input requests or Display notices.
+
+**Show in conversation** opens the conversation containing that Ask's card and scrolls to it, loading older history as needed. For a Crew's child task, this is the Crew conversation. If the card or conversation is unavailable, Cockpit explains why instead of opening a different card.
+
+These list, search, filter, and **Show in conversation** controls are available only in the Desktop right sidebar. The PWA Inbox continues to show one Ask at a time with previous/next controls and a position indicator.
+
+## Update an unanswered Ask
+
+The creating task, or another task of the same Crew, can use `cockpit ask update <askId>` to replace an unanswered Ask's content. Supply the full summary, questions, choices, media, and HTML to keep: omitted content is removed. Its ID, creation time, priority, title, and folder stay the same. Cockpit's own approval Asks cannot be updated this way. Updating does not allow an agent to answer its own Ask.
+
+Desktop and the PWA update the Ask in place and show **Updated** with the time. Draft text and attachments remain; a removed choice is unselected and a removed question's draft is not sent. If the Ask changes while an answer is being submitted, review the new content and send again. An update makes no new chime and does not reopen a hidden window. Answered, closed, or expired Asks cannot be updated.
+
+Discord and Slack edit compatible messages in place; otherwise the updated Ask is posted again and old controls stop working. Chatwork and Google Chat always post a new copy. See the [Ask CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for authentication and replacement rules.
+
+## Set an Ask deadline
+
+Use `--expires-in 90m` (a positive whole number with `m`, `h`, or `d`) or `--expires-at 2026-12-03T18:00+09:00` (ISO 8601 with a time zone). Choose one; the deadline must be in the future and within 30 days. Without a deadline, the Ask waits until answered or closed. Explain in the summary what should happen if no answer arrives.
+
+The Ask window, sidebar, and PWA show the deadline in the device's time zone. At expiry, the Ask closes without an answer and its task or Crew receives `cockpit.ask.expired` through the queue. **Expiry grants no approval or consent.** Late answers are refused. A deadline passed while Cockpit was quit or the computer asleep is handled when Cockpit next runs or wakes.
+
+An update can replace the deadline with either expiry option or remove it with `--clear-expiry`; omitting these preserves it. A deadline already passed cannot be extended or cleared. An answer accepted before expiry remains valid, but cannot be withdrawn from the queue to edit after the deadline. `cockpit ask get <askId>` reports `expired` and the expiry event's delivery state.
 
 ## Clean up Crew Ask DMs
 

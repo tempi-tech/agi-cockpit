@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -73,6 +73,8 @@ In the PWA, select a project heading to collapse or expand that project's tasks.
 In Desktop and PWA task lists, a yellow **?** marker labelled **Waiting for an Ask answer** appears while that task has an unanswered Ask. It follows the actual open Ask rather than inferring from `waitingReason: question`, so it clears after the Ask is answered or closed. Selecting the row opens the task; answer the Ask directly in its chat or from **Inbox**. A session-unrecoverable warning or usage-limit warning takes display priority over the Ask marker because it identifies a separate recovery blocker.
 
 On Desktop, Command/Ctrl+K opens a search palette across projects. In addition to task names, first instruction lines, and project names, it searches app destinations such as **New task**, **Settings**, **Agent settings**, **Ask notifications**, **Hooks**, **Display**, **Remote access**, **Autorun tasks**, **History**, **Fleet list**, **Official documentation**, and **Updates**. Results include completed tasks. Use the arrow keys to select, Enter to open, and Escape to close. With an empty query, the palette shows recent tasks and primary destinations. The default key can be changed in Shortcut settings.
+
+The palette also searches Crews. Choose **All**, **Unread**, **Crews**, or **Tasks** to narrow its results. Only **All** includes app destinations; the other filters show matching task or Crew entries. Closing and reopening the palette resets the filter to **All**.
 
 The **…** menu on Desktop task rows and child-task entries, and on PWA task rows, supports rename, pin or unpin, move to another project, complete, copy task ID, and delete. A long press on a PWA task row opens the same menu. Moving a task also moves its child tasks. Master Agent and Creative Studio tasks cannot be moved into projects. A child can also be detached from its parent. Confirm a name with Enter or **Save**, and cancel with Escape or **Cancel**. An empty name is not saved, and the limit is 50 characters. While the PWA list refreshes, an open dialog keeps its draft.
 

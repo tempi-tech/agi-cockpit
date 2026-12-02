@@ -4,7 +4,7 @@
 
 Compare nine agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from nine agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -141,6 +141,10 @@ Use `cockpit setup agent install <agent>` or `cockpit setup agent update <agent>
 In the PWA **New task** dialog, expand **Install an agent CLI** to install a missing agent that is enabled for use. The installation runs on the connected host computer.
 
 On Desktop and the authenticated PWA, **View output** opens the host terminal output and lets you provide input. Closing the viewer does not stop the job. A prompt followed by 20 seconds without output can show **waiting for input**; five minutes without output shows a stall warning. Neither cancels the job. Quitting or restarting Cockpit stops active and queued jobs. Output and input are not written to logs. Agent sign-in and provider plans remain separate from CLI installation.
+
+In **Settings → Updates → Agent CLIs**, **Update all** queues every installed CLI with a confirmed newer version. Missing, current, and unknown-version CLIs are skipped. Jobs run one at a time; a failed update does not stop the rest. A job waiting for input holds the queue: choose **Answer** to open its output, or **Stop and continue** to stop it and start the next job. **Stop all** stops the running job and removes queued jobs. Results count updated, failed, and stopped jobs.
+
+The matching CLI commands are `cockpit setup agent update --all` and `cockpit setup agent cancel --all`. Both return immediately with `jobs`; inspect each agent with `cockpit setup agent status <agent>`. Cancelling one agent lets the next job run.
 
 ### Check and reload the model list
 

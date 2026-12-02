@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -13,6 +13,12 @@ First, open the Crew's conversation in Cockpit. Most reasons appear there.
 Update to v5.0.0 and retry setup if it keeps showing **Could not verify the Crew's Google Cloud project**. When a previous attempt saved only a proposed project ID and Google gives the specific “no permission or it may not exist” response, Cockpit can create a new project instead of repeatedly checking that proposal. It does not discard an already confirmed project or treat other permission errors as a missing project. This fix still awaits real-service verification.
 
 Google Chat self-registration remains unavailable/off; this fix does not open it. See [Connect to a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#google-chat-switch-an-existing-connection) for the current boundary.
+
+## Google Chat messages could not be read
+
+Even while Google Chat shows **Connected**, Google may refuse access to an incoming message or its space with HTTP 403 or 404. Those messages do not reach the Crew and are not automatically retried. Under the connection state in the Crew's **Connection** settings, check the count from the last 24 hours, the last occurrence, and the reasons grouped by message or space, HTTP status, and Google's status code. Each message is counted once and leaves the count after 24 hours; there is no reset button.
+
+`cockpit crew status <crew>` reports this as `unavailable`, and `cockpit crew get <crew>` includes it in the Google Chat connection status. Older records without a reason appear as unknown. Check Google Chat access and connection permissions, then ask the sender to resend the message. The diagnostic records do not contain Google's raw response, message text, or credentials.
 
 ## No reply
 

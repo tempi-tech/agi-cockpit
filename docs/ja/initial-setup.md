@@ -4,7 +4,7 @@
 
 利用するAIエージェントを確認し、Cockpit skillとcockpitコマンドを準備して、最初のタスクを作れる状態にする手順です。
 
-> AGI Cockpit 5.2.3で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
+> AGI Cockpit 5.2.4で2026-12-02に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
 
 この手順を終えると、利用するエージェントとCockpit連携が準備され、最初のタスクを作成できます。初回起動時に自動で開かなかった場合は、画面左下のアプリメニューから「セットアップ」→「初回セットアップ」を開きます。
 
@@ -84,6 +84,8 @@ CLIでは `cockpit settings get app.launchAtLogin` で確認し、`cockpit setti
 5.2.2にはLinux向けの限定セットアップ画面が含まれますが、通常のヘッドレスでのタスクやCrewの運用は利用できません。インストール済みのAppImageまたは展開した`AppRun`を`--headless --setup`付きで起動します。CLI導入済みなら`cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage`も使えます。root以外のユーザーで、Electronのサンドボックスを有効にして実行してください。同じプロファイルを別のCockpitプロセスが使用していないことも確認します。
 
 表示されたループバックURLを30分以内に自分で開きます。別のコンピューターから開く場合は、そのポートへ信頼できるSSHトンネルを使います。URLはセットアップへのアクセス権を持つため、フラグメントを共有したりログへ残したりしないでください。画面で同梱規約を読み同意し、マシンの暗号鍵を作成し、表示されたデバイスコードの認証を自分で完了します。CLIのフラグで規約に同意したり認証を省略したりはできません。Ctrl+Cまたは画面の終了操作でセットアップを終了します。保存してもタスクやCrewは起動せず、通常のヘッドレス起動は未提供です。[セットアップのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/setup)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
+
+古い限定セットアップでデバイスコードを発行できない場合は、5.2.4へ更新して再試行してください。デバイス認証に失敗すると、限定セットアップ画面で取得できたHTTPステータスと既知のバックエンドエラーコードを確認できます。未対応の応答は不明として扱います。問い合わせにはこれらの診断情報を使ってください。`auth-session.jsonl`の診断記録には、生の応答本文、デバイスコード、トークンは含めません。
 
 ## 関連ページ
 
