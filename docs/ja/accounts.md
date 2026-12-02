@@ -192,7 +192,7 @@ cockpit accounts logout work --agent-type antigravity --confirm
 
 既存のAntigravityプロファイルから自動でログアウトすることはありません。旧Cockpitのログインで作成したプロファイルには再ログインを案内します。macOSで `cockpit accounts logout <profile> --agent-type antigravity` の対象を確認し、`--confirm` で実行した後に `cockpit accounts login <profile> --agent-type antigravity` を使ってください。既定アカウントの移行は不要です。
 
-Cockpitのplaceholder識別用fingerprintがない既存プロファイルのKeychain項目は、ログインを確認できない状態として扱います。metadataだけでは未ログインのplaceholderと区別できないため、項目を残したまま、ログインの根拠には使いません。上記の明示的なプロファイルlogoutと再ログインの手順を使ってください。資格情報の内容は読み取りません。
+Cockpitのplaceholder識別用fingerprintがない既存プロファイルのKeychain項目は、ログインを確認できない状態として扱います。metadataだけでは未ログインのplaceholderと区別できないため、項目を残したまま、ログインの根拠には使いません。Cockpitからそのプロファイルにログインすると、Agyを起動する直前に項目の今のmetadataを基準として記録するため、ログインに成功すれば認識されます。キャンセルや失敗で終わったログインでは、ログアウト中のままです。上記の明示的なプロファイルlogoutと再ログインの手順も使えます。資格情報の内容は読み取りません。
 
 ログアウトのプレビューには、未確認・未ログインの既存プロファイル項目も表示します。明示的に確認するとplaceholderの識別情報を作り直します。キャンセルすれば書き込みは行いません。プロファイルのログアウト対象にホストの項目が追加されることはありません。
 

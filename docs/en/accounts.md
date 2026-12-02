@@ -190,7 +190,7 @@ Logging out a named profile targets only that profile's storage and does not cha
 
 Existing Antigravity profiles are never signed out automatically. Profiles created through the earlier Cockpit sign-in show a notice: review `cockpit accounts logout <profile> --agent-type antigravity`, repeat with `--confirm`, then use `cockpit accounts login <profile> --agent-type antigravity` on macOS. The default account needs no migration.
 
-An existing profile Keychain item without Cockpit's placeholder fingerprint is unconfirmed. Its metadata alone cannot distinguish a signed-out placeholder from a login, so Cockpit keeps it without treating it as sign-in evidence. Use the explicit profile logout and sign-in procedure above; Cockpit does not inspect credential contents.
+An existing profile Keychain item without Cockpit's placeholder fingerprint is unconfirmed. Its metadata alone cannot distinguish a signed-out placeholder from a login, so Cockpit keeps it without treating it as sign-in evidence. Signing in to that profile from Cockpit records the item's current metadata as the baseline just before Agy starts, so a successful sign-in is recognized; a cancelled or failed sign-in leaves the profile signed out. The explicit profile logout and sign-in procedure above also works. Cockpit does not inspect credential contents.
 
 The logout preview includes an existing unconfirmed or signed-out profile item. Explicit confirmation resets its placeholder baseline; cancelling writes nothing. A profile logout never adds the host item to its removal targets.
 
