@@ -4,6 +4,51 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.4 — 2026-12-02
+
+**Type:** patch · **Platforms:** macOS
+
+- Added a searchable, filterable Ask list in the desktop right side panel, with links to each Ask in its original conversation.
+- Added updates to unanswered Asks while preserving draft answers.
+- Added optional Ask deadlines. Expired Asks close and notify the task or Crew.
+- Added Crews to the ⌘K search, with filters for unread items, Crews, and tasks.
+- Added an option to update all outdated agent CLIs together.
+- Fixed Explorer to reflect the current project folders after they change.
+- Fixed Remote Access HTTPS settings being overwritten by older settings.
+- Allowed more time to obtain Remote Access HTTPS certificates and clarified failure reasons.
+- Fixed old certificate acquisition errors remaining after a successful retry.
+- Reduced PWA disconnections when responses are briefly delayed during synchronization.
+- Reduced the data synchronized to the PWA when settings or recent folders change.
+- Added counts and reasons for unreadable Google Chat messages in connection settings and Crew status.
+- Prevented Crews from sending with outdated authorization when connections or permissions change while a send is waiting.
+- Fixed cases where parts of credentials were not masked in diagnostic output.
+- Fixed device code requests failing during the limited Linux setup.
+- Added safe HTTP error details for device authorization in the limited Linux setup.
+- To apply the PWA status bar change on iPhone, remove and add its Home Screen icon again.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- デスクトップの右サイドパネルで、Ask を一覧・検索・絞り込みで探し、元の会話の位置へ移動できるようにしました。
+- 未回答の Ask の内容を、途中の入力を保ったまま更新できるようにしました。
+- Ask に期限を設定できるようにしました。期限を過ぎると閉じ、タスクやクルーへ期限切れを通知します。
+- ⌘K の検索でクルーを探し、未読・クルー・タスクで絞り込めるようにしました。
+- 更新のあるエージェントの CLI を、まとめて更新できるようにしました。
+- プロジェクトのフォルダを変更した時に、エクスプローラーにも現在のフォルダが反映されるようにしました。
+- リモートアクセスの HTTPS 設定が、古い設定の保存で戻ってしまう不具合を直しました。
+- リモートアクセスの HTTPS 証明書の取得に時間がかかる場合に対応し、失敗の理由を分かりやすくしました。
+- HTTPS 証明書の取得に成功した後も、前の取得エラーが残る不具合を直しました。
+- スマホ（PWA）の同期中に応答が一時的に遅れても、接続が切れにくくしました。
+- 設定や最近のフォルダの変更時に、スマホ（PWA）へ送る同期データを減らしました。
+- Google Chat で読み取れなかったメッセージの件数と理由を、接続設定やクルーの状態から確認できるようにしました。
+- クルーが送信を待つ間に接続や権限が変わった場合、古い許可のまま送信しないようにしました。
+- 診断ログなどで、認証情報の一部が伏せられずに残るケースを修正しました。
+- Linux の限定セットアップで、デバイスコードの発行が失敗する不具合を直しました。
+- Linux の限定セットアップで、デバイス認証の通信エラーの詳細を秘密情報を含めずに確認できるようにしました。
+- iPhone のホーム画面から開く PWA のステータスバーの変更は、ホーム画面のアイコンを追加し直すと効きます。
+
+</details>
+
 ## v5.2.3 — 2026-12-01
 
 **Type:** patch · **Platforms:** macOS, Linux
