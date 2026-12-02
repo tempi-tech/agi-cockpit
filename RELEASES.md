@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.4 — 2026-12-02
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added a searchable, filterable Ask list in the desktop right side panel, with links to each Ask in its original conversation.
 - Added updates to unanswered Asks while preserving draft answers.
