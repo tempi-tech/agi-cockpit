@@ -4,6 +4,61 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.5 — 2026-12-04
+
+**Type:** patch · **Platforms:** macOS
+
+- Added settings search to ⌘K / Ctrl+K, with direct navigation to each setting.
+- Added shared Crew defaults with individual overrides for each Crew.
+- Changed Crew role storage to CREW.md so child tasks do not inherit the parent Crew’s role. Existing roles migrate automatically.
+- Changed child tasks to start in their parent task’s or Crew’s folder when no folder is specified.
+- Removed Crew creation from Settings; use New Crew to create one.
+- Added priority, newest-first, and oldest-first sorting for Asks, saved per device.
+- Added support for opening multiple Asks in the list and collapsing each by selecting its heading.
+- Removed Show in conversation from the Ask list.
+- Improved Ask startup to continue past saved items that cannot be restored and retry server startup failures automatically.
+- Changed running turns to start collapsed to one row, with details available on demand.
+- Changed non-image attachments to appear as files instead of inserting internal metadata into the message field.
+- Fixed task attachment images failing to display in the PWA.
+- Fixed scroll jumps and duplicated text when long Crew conversations refresh.
+- Added owner notifications when Crew chat connections need attention, such as signing in again.
+- Fixed Send now being refused after Crew auto-compaction ends, and added explanations when sending is unavailable.
+- Fixed Autorun tasks completing during Send now and losing the queued message.
+- Added support for authentication, usage, and model lists in Grok Build CLI 2.x.
+- Added an explanation when no displayable replies can be loaded from Grok’s external history.
+- Fixed Antigravity startup to use its current default model when a saved model is no longer available.
+- Fixed additional Antigravity accounts remaining signed out in Cockpit after a successful sign-in.
+- Fixed Cockpit CLI connections to the local app when a proxy is configured.
+- Added Windows restart registration so the Store app can restart after an update.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- ⌘K / Ctrl+K から設定項目を検索し、該当する設定へ移動できるようにしました。
+- クルー共通の既定設定をまとめて変更し、クルーごとに個別の値も設定できるようにしました。
+- クルーの役割を CREW.md に移し、子タスクに親クルーの役割が混ざらないようにしました。既存の役割は自動で移行します。
+- 子タスクの作業フォルダを指定しない場合、親のタスクやクルーと同じフォルダで始まるようにしました。
+- クルーの作成入口を「新しいクルー」にまとめ、設定画面からの作成をなくしました。
+- Ask を重要度順・新しい順・古い順で並べ替え、端末ごとに選択を保存できるようにしました。
+- Ask の一覧で複数の Ask を同時に開き、見出しを押して折りたためるようにしました。
+- Ask の一覧から「会話で見る」をなくしました。
+- 保存された Ask の一部を復元できなくても起動を続け、Ask サーバーの起動失敗を自動で再試行するようにしました。
+- 作業中のターンも最初から1行に折りたたみ、必要な時に詳細を開けるようにしました。
+- 画像以外の添付ファイルも、入力欄に内部情報を入れずファイルとして表示するようにしました。
+- スマホやブラウザーの PWA で、タスクに添付した画像が表示されない不具合を直しました。
+- 長いクルーの会話で、履歴の更新時に表示位置が飛んだり本文が重複したりする不具合を直しました。
+- クルーのチャット接続で再認証などの対応が必要になった時、オーナーへ知らせるようにしました。
+- クルーの自動圧縮が終わった後も「今すぐ送信」が拒否される不具合を直し、送れない理由を表示するようにしました。
+- 自動実行の「今すぐ送る」の途中でタスクが完了し、送信内容が失われる不具合を直しました。
+- Grok Build CLI 2.x の認証・使用量・モデル一覧に対応しました。
+- Grok の外部履歴から表示できる回答を読み込めない時に、その状態を案内するようにしました。
+- Antigravity に保存されたモデルが使えなくなっていても、現在の既定モデルで起動できるようにしました。
+- 追加の Antigravity アカウントで、ログイン成功後もログアウト中と表示される不具合を直しました。
+- プロキシを設定した環境でも、Cockpit CLI がこの端末の Cockpit に接続できるようにしました。
+- Windows Store 版で、更新後にアプリを起動し直せるよう Windows へ再起動を登録するようにしました。
+
+</details>
+
 ## v5.2.4 — 2026-12-02
 
 **Type:** patch · **Platforms:** macOS, Linux

@@ -140,13 +140,11 @@ Selections, free-form input, a whole-Ask reply, and attachments are shared betwe
 
 ### Find an Ask in the Desktop right sidebar
 
-The Ask tab starts with a compact list, newest first. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. **View** switches between a compact list and showing each Ask in full; Desktop remembers this choice.
+The Ask tab starts with a compact list ordered by priority, newest first within each priority. Choose priority, newest-first, or oldest-first order; the choice is saved per device. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. Multiple Asks can stay open at once; select an open Ask’s heading to collapse it. **View** switches between a compact list and showing each Ask in full; Desktop remembers this choice.
 
 **Search Asks** matches the sender name, title, summary, questions, choices, and choice descriptions as one phrase, ignoring case. It does not search HTML explanations, attachments, drafts, or secure input requests. Combine search with **Sender** and **Priority** filters. Search and filters last until Cockpit restarts and do not hide secure input requests or Display notices.
 
-**Show in conversation** opens the conversation containing that Ask's card and scrolls to it, loading older history as needed. For a Crew's child task, this is the Crew conversation. If the card or conversation is unavailable, Cockpit explains why instead of opening a different card.
-
-These list, search, filter, and **Show in conversation** controls are available only in the Desktop right sidebar. The PWA Inbox continues to show one Ask at a time with previous/next controls and a position indicator.
+The list, search, and filter controls are available only in the Desktop right sidebar. The PWA Inbox continues to show one Ask at a time with previous/next controls and a position indicator. The PWA also lets you choose and save the sort order on that device.
 
 ## Update an unanswered Ask
 
