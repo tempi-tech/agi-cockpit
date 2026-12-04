@@ -4,7 +4,7 @@
 
 Windows、macOS、LinuxでAGI Cockpitの更新を確認・適用し、失敗した場合に更新状態と診断ログを確認する手順です。
 
-> AGI Cockpit 5.2.3で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/updates)
+> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/updates)
 
 AGI Cockpitの更新方法は配布形式によって異なります。この手順では、現在の環境に合う更新方法を確認し、更新後の状態を確かめます。
 
@@ -46,6 +46,8 @@ cockpit update cancel-install-when-idle
 予約は現在のアプリセッションだけに保持され、AGI Cockpitを再起動すると解除されます。タスクとFleet Runが実行中でなく、CLI処理も実行中・順番待ちでなければ、予約後すぐにインストールへ進む場合があります。確認待ち、Ask待ち、または一時停止中のFleet Runは開始を妨げません。インストールが始まると、待機中を含むすべてのタスクが終了します。実行中件数と予約状態は`cockpit update status`の`scheduledInstall`で確認し、開始前なら画面または`cancel-install-when-idle`で取り消せます。この予約は自動インストールに対応するmacOSパッケージ版だけで利用できます。
 
 Linuxでは「手動で更新」または更新通知から表示言語に合うダウンロードページを開き、現在のCPUアーキテクチャに合うAppImageまたは`.deb`へ更新します。Windows Store版では更新確認の案内からMicrosoft Storeアプリを開けます。StoreのライブラリからAGI Cockpitを更新してください。
+
+Windows Store版は、更新後に起動し直せるようWindowsへ再起動を登録します。再起動はWindowsが制御します。開き直されない場合はスタートメニューから起動し、バージョンを確認してください。実行中の全タスクのプロセスが復元されるわけではありません。
 
 ### スマートフォンから更新する
 

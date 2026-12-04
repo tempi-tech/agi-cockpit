@@ -4,7 +4,7 @@
 
 プロジェクト、作業フォルダ、エージェントを選び、最初のタスクを安全に実行して、結果を確認し完了にする手順です。
 
-> AGI Cockpit 4.125.0で2026-11-07に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/first-task)
+> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/first-task)
 
 この手順では、既存ファイルを変更しない短い依頼を実行し、タスクの作成から結果確認、完了までを一度通します。まだ準備が終わっていない場合は、先に[AGI Cockpitのインストール](https://agi-labo.com/tools/cockpit/docs/getting-started)と[初回セットアップ](https://agi-labo.com/tools/cockpit/docs/initial-setup)を進めてください。
 
@@ -72,7 +72,7 @@ cat instruction.md | cockpit task create --stdin --project Example
 cockpit task create --instruction-file instruction.md --project Example --directory /path/to/project/folder
 ```
 
-複数行や、バッククォート、引用符、`$`、コードフェンスを含む指示は、`--stdin`または`--instruction-file`で渡します。`--project`にはIDまたは完全一致する名前を指定し、`--directory`を省略するとプライマリフォルダを使います。両方を省略すると、OSの一時フォルダで開始します。
+複数行や、バッククォート、引用符、`$`、コードフェンスを含む指示は、`--stdin`または`--instruction-file`で渡します。`--project`にはIDまたは完全一致する名前を指定し、`--directory`を省略するとプライマリフォルダを使います。どちらも指定しない場合、通常のタスクやクルーからCLIで作る子タスクは親の作業フォルダを引き継ぎ、単独の呼び出しはOSの一時フォルダで開始します。例外と継承できない場合は[タスク管理](https://agi-labo.com/tools/cockpit/docs/task-management#プロジェクト作業フォルダ実行設定を決める)を参照してください。
 
 ## 次に読む
 

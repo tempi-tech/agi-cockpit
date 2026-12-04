@@ -4,9 +4,15 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
+
+## A chat connection needs attention
+
+When a running Crew's chat connection needs a new sign-in, valid credentials, permissions, or another configuration change, Cockpit notifies the owner and shows a notice naming the Crew, service, and reason. Select **Check connection** to open that connection's settings. Dismissing the notice does not repair the connection. Check the sign-in and service settings before asking the sender to retry.
+
+If **Send now** cannot deliver a queued Crew message, Cockpit displays the reason and keeps it queued. Wait for any context compaction, approval, or question to finish, then retry. Finishing automatic compaction makes sending available again when no other blocker remains.
 
 ## Google Chat setup cannot verify the project
 

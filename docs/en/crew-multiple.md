@@ -4,7 +4,7 @@
 
 Learn the limit on how many Crews you can have, how to split them, how Crews talk to each other, Crews a Crew creates, mentions from tasks, and Crews on other computers.
 
-> Verified with AGI Cockpit 5.1.0 on 2026-11-27. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
 
 You can split Crews by role. Crews can talk to each other both inside Cockpit and in chat.
 
@@ -36,6 +36,22 @@ Some things are not separate.
 - **The owner's responsibility.** You can choose a different AI account for each Crew, but the owner is the one who checks the terms
 
 If you connect chats, **each Crew needs its own app.** One Discord or Slack app can be used by only one Crew. An app used for Ask relay cannot be used either. Chatwork also needs a dedicated account for each Crew.
+
+## Set shared defaults
+
+Open **Settings → Crews → Crew defaults** to change Ask DMs and their cleanup, periodic checks, limits on replies between Crews, chat writing, and whose messages interrupt current work. Each corresponding setting in a Crew offers **Follow default** or **This Crew only**. New Crews follow the defaults; changes apply immediately to those following them, while individual values remain. Agent, approval mode, people, and Ask DM recipients stay with each Crew.
+
+Defaults belong to the computer running Cockpit and do not sync to other computers. On migration, an existing value equal to the starting default follows it; a different value stays individual, preserving the effective behavior. Review the scope before changing a default: for example, turning off Ask DMs closes them for every Crew following it.
+
+From the CLI, read or change defaults, set an individual value, or return to the default:
+
+```bash
+cockpit crew defaults
+cockpit crew update <crew> --chat-style concise
+cockpit crew update <crew> --reset chat-style
+```
+
+Reading defaults is available to all callers; changing them from a Crew or child requires a verified owner request. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#crew-defaults) for all options and permission checks.
 
 ## Talking inside Cockpit
 

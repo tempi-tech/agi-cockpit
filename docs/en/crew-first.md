@@ -4,7 +4,7 @@
 
 Start talking with the Assistant Crew from first-run setup, create a Crew from the New Task screen, decide its role, and turn a task into a Crew.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-first)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-first)
 
 When you finish these steps, you will have one Crew and can talk with it inside Cockpit. There are three ways to create a Crew.
 
@@ -85,7 +85,7 @@ Some points trip people up.
 - **With a file attached, you cannot create a Crew.** Remove the attachment, create the Crew, and pass files in the conversation afterward
 - **When you reach the limit on how many you can create, you cannot create one.** The screen shows the limit and how to become a member. Delete an existing Crew to create one again
 
-Pressing the **New Crew** button next to **Create new** opens the screen with **Crew** already chosen.
+Pressing the **New Crew** button next to **Create new** opens the screen with **Crew** already chosen. Use this entry to create a Crew; the Crews page in Settings manages defaults and existing Crews and has no creation form.
 
 ## Describe its role
 

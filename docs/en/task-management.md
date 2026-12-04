@@ -4,7 +4,7 @@
 
 Learn how to create and delegate Cockpit tasks, inspect state and reports, send follow-ups, resume work, and finish tasks safely through the CLI.
 
-> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
 
 `cockpit task` lets an AI agent or person create Cockpit tasks, read their state, send the next instruction, and collect results. Use this flow to delegate one job to another task. Use [Fleet](https://agi-labo.com/en/tools/cockpit/docs/fleet) when a reusable YAML workflow needs dependency order.
 
@@ -71,7 +71,9 @@ cockpit task create \
 
 ## Set the project, working folder, and runtime
 
-Use `--project <id|name>` to assign the task to a project. Without `--directory`, it starts in that project's primary folder; with `--directory`, the folder must belong to the project. If `--project` is omitted, Cockpit assigns the task from its working folder according to the project rules. If both are omitted, the task starts in an operating-system temporary folder outside every project. Use `--worktree` when the task needs an isolated Git Worktree.
+Use `--project <id|name>` to assign the task to a project. Without `--directory`, it starts in that project's primary folder; with `--directory`, the folder must belong to the project. If `--project` is omitted, Cockpit assigns the task from its working folder according to the project rules. If neither is supplied for a CLI child of an ordinary task or Crew, it inherits the parent’s working folder and, when still available, its project. No separate copy is made. An explicit directory, project, Worktree, or temporary workspace selects its own location. Master Agent and Creative Studio parents do not use this inheritance. With no applicable parent, Cockpit creates an operating-system temporary folder outside every project.
+
+Inheritance refuses with `parent_workplace_unavailable` if the caller cannot be verified, the parent folder is missing or is a linked Worktree (or cannot be checked), or a Crew home still contains its role in `AGENTS.md` or cannot be read. Choose an explicit folder or `--worktree` instead; it does not silently choose a different folder.
 
 The agent, UI mode, model, reasoning effort, account, approval mode, and Browser Identity are task runtime settings. For Claude Code, Codex, Antigravity, Cursor, Qoder, and Grok Build, choose the creation-time display with `--ui-mode visual` or `--ui-mode terminal`. Cockpit Agent and Terminal do not switch UI modes. Unsupported combinations fail instead of silently selecting a different setting. For work on an external site, explicitly assign the Browser Identity that holds the required sign-in state.
 

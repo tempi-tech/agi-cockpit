@@ -4,7 +4,7 @@
 
 Check and apply AGI Cockpit updates on Windows, macOS, or Linux, then inspect update state and diagnostic logs if an update fails.
 
-> Verified with AGI Cockpit 5.2.3 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
 
 The update method depends on how AGI Cockpit is distributed. This guide identifies the method for your environment and verifies the result after updating.
 
@@ -46,6 +46,8 @@ cockpit update cancel-install-when-idle
 The schedule exists only for the current app session and is cleared by an AGI Cockpit restart. If no task or Fleet Run is running and no agent CLI job is active or queued, installation can begin immediately after arming. A task awaiting input or an Ask, and a paused Fleet Run, do not block it. When installation begins, every task ends, including waiting tasks. Inspect the count and armed state under `scheduledInstall` in `cockpit update status`; cancel it on screen or with `cancel-install-when-idle` before installation starts. This schedule is available only on packaged macOS builds that support automatic installation.
 
 On Linux, open the language-matched download page from **Update manually** or the update notice, then replace the AppImage or `.deb` with the package for the current CPU architecture. For the Windows Store edition, the update-check guidance can open the Microsoft Store app. Update AGI Cockpit from the Store library.
+
+The Windows Store edition registers with Windows so it can be restarted after an update. Windows controls the relaunch; if Cockpit does not reopen, start it from the Start menu and check the installed version. This does not restore every running task process.
 
 ### Update from a phone
 

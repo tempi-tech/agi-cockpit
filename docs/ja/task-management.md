@@ -4,7 +4,7 @@
 
 cockpit taskでタスクを作成・委任し、状態とレポートを確認して、追加指示、再開、完了まで安全に管理する方法を説明します。
 
-> AGI Cockpit 5.2.2で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
+> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
 
 `cockpit task`は、AIエージェントや利用者がCockpitのタスクを作成し、状態を読み、次の指示を送り、結果を回収するためのCLIです。一件の仕事を別タスクへ委任する場合は、このページの流れを使います。依存関係付きの処理をYAMLで再利用する場合は[Fleet](https://agi-labo.com/tools/cockpit/docs/fleet)を選びます。
 
@@ -71,7 +71,9 @@ cockpit task create \
 
 ## プロジェクト、作業フォルダ、実行設定を決める
 
-`--project <id|name>`でタスクをプロジェクトへ割り当てます。`--directory`を省略すると、そのプロジェクトのプライマリフォルダから開始します。`--directory`も指定する場合は、そのプロジェクトに登録済みのフォルダでなければなりません。`--project`を省略した場合は、作業フォルダに基づくプロジェクト規則で自動的に割り当てます。両方を省略すると、どのプロジェクトにも属さないOSの一時フォルダで始まります。Git Worktreeを分離する場合は`--worktree`を使います。
+`--project <id|name>`でタスクをプロジェクトへ割り当てます。`--directory`を省略すると、そのプロジェクトのプライマリフォルダから開始します。`--directory`も指定する場合は、そのプロジェクトに登録済みのフォルダでなければなりません。`--project`を省略した場合は、作業フォルダに基づくプロジェクト規則で自動的に割り当てます。通常のタスクやクルーからCLIで子タスクを作り、作業場所を指定しない場合は、親と同じ作業フォルダと、まだ存在する親のプロジェクトを引き継ぎます。別のコピーは作りません。明示的なフォルダ、プロジェクト、Worktree、一時ワークスペースの指定があれば、その作業場所を使います。Master AgentとCreative Studioの親からは、この継承を行いません。継承する親がなければ、どのプロジェクトにも属さないOSの一時フォルダで始まります。
+
+呼び出し元を確認できない、親フォルダがない、リンクされたWorktreeであるかその確認ができない、クルーのホームに役割の`AGENTS.md`が残っている、ホームを読めない場合は、`parent_workplace_unavailable`で継承を拒否します。別の場所へ自動で切り替えず、明示的なフォルダか`--worktree`を指定するよう案内します。
 
 エージェント、UIモード、モデル、推論レベル、アカウント、承認モード、Browser Identityはタスクごとの実行条件です。Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Buildでは、`--ui-mode visual`または`--ui-mode terminal`で作成時の表示モードを指定できます。Cockpit AgentとTerminalはUIモードを切り替えられません。対応しない組み合わせはエラーになり、無言で別設定へ切り替わりません。特に外部サイトを扱うタスクでは、必要なログイン状態を持つBrowser Identityを明示します。
 

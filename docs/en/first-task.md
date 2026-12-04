@@ -4,7 +4,7 @@
 
 Choose a project, working folder, and agent, safely run your first task, review its result, and mark the task complete.
 
-> Verified with AGI Cockpit 4.125.0 on 2026-11-07. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/first-task)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/first-task)
 
 This guide runs one short read-only request from task creation through result review and completion. If preparation is not finished, complete [Install AGI Cockpit](https://agi-labo.com/en/tools/cockpit/docs/getting-started) and [Initial setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup) first.
 
@@ -72,7 +72,7 @@ cat instruction.md | cockpit task create --stdin --project Example
 cockpit task create --instruction-file instruction.md --project Example --directory /path/to/project/folder
 ```
 
-Use `--stdin` or `--instruction-file` for multiline content or text containing backticks, quotes, `$`, or code fences. `--project` accepts an ID or exact name and uses the primary folder unless `--directory` selects another folder in that project. If both are omitted, the task starts in an operating-system temporary folder.
+Use `--stdin` or `--instruction-file` for multiline content or text containing backticks, quotes, `$`, or code fences. `--project` accepts an ID or exact name and uses the primary folder unless `--directory` selects another folder in that project. Without either option, a CLI child of an ordinary task or Crew inherits its parent’s working folder; a standalone invocation starts in an operating-system temporary folder. See [Task management](https://agi-labo.com/en/tools/cockpit/docs/task-management#set-the-project-working-folder-and-runtime) for exceptions and inheritance errors.
 
 ## Read next
 

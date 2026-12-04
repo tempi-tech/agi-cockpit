@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -130,7 +130,7 @@ The reset immediately updates every Desktop and PWA view that has the task open.
 
 ## Read and quote the conversation
 
-In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, intermediate work from a completed or interrupted turn folds into one line. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Running or failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
+In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, intermediate work folds into one line as it appears, including during a running turn. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
 
 When conversation URLs are automatically linked, Japanese punctuation and brackets mark the end of a link. If the URL itself needs these characters, write an explicit Markdown link as `[name](URL)` or use `<URL>`.
 
@@ -194,7 +194,13 @@ A task's file action opens the target in the right side panel. A writable regula
 
 See [Results and tools](https://agi-labo.com/en/tools/cockpit/docs/results-and-tools) for diffs, HTML Surfaces, the browser, App Surface, and terminals. Use [cockpit browser](https://agi-labo.com/en/tools/cockpit/docs/browser) for web operation and [App Surface](https://agi-labo.com/en/tools/cockpit/docs/app-surface) for connected mobile screens.
 
+## Check Grok Build external history
+
+If a Grok Build external conversation has no replies Cockpit can display, a notice explains that the history may still exist in Grok Build. Open Grok Build to inspect earlier conversations; an empty Cockpit view does not prove the history is gone.
+
 ## Attach files
+
+Images and other attachments appear as files beside the message input rather than inserting internal attachment metadata into the text. Images attached to tasks can also be viewed in the PWA.
 
 Desktop and PWA can attach images, text, source code, JSON, CSV, PDFs, audio, video, and Office documents. When a selected agent cannot receive the format directly, Cockpit provides its local path and metadata for name, MIME type, and size.
 
