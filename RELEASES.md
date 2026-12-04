@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.5 — 2026-12-04
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added settings search to ⌘K / Ctrl+K, with direct navigation to each setting.
 - Added shared Crew defaults with individual overrides for each Crew.
