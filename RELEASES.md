@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.2.6 — 2026-12-05
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Changed progress to a single Working row from the moment a message is sent, replacing the Thinking indicator.
 - Added small preview cards for Markdown (.md) and PDF attachments. PDFs on Linux continue to show the filename.
