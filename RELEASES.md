@@ -8,9 +8,9 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS
 
-- Progress now appears in a single Working row as soon as you send a message, replacing the Thinking indicator.
-- Markdown (.md) and PDF attachments now show small preview cards with a glimpse of their contents. PDFs on Linux continue to show the filename.
-- Settings search in ⌘K now finds settings by screen names such as Shortcuts and Crews.
+- Changed progress to a single Working row from the moment a message is sent, replacing the Thinking indicator.
+- Added small preview cards for Markdown (.md) and PDF attachments. PDFs on Linux continue to show the filename.
+- Improved settings search in ⌘K to find settings by screen names such as Shortcuts and Crews.
 - Fixed a conversation loading failure after requests between Crews on Windows.
 
 <details>
