@@ -4,6 +4,25 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.2.6 — 2026-12-05
+
+**Type:** patch · **Platforms:** macOS
+
+- Progress now appears in a single Working row as soon as you send a message, replacing the Thinking indicator.
+- Markdown (.md) and PDF attachments now show small preview cards with a glimpse of their contents. PDFs on Linux continue to show the filename.
+- Settings search in ⌘K now finds settings by screen names such as Shortcuts and Crews.
+- Fixed a conversation loading failure after requests between Crews on Windows.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- メッセージを送った直後から進行状況を「作業中」の1行にまとめ、「思考中」の表示をなくしました。
+- Markdown（.md）とPDFの添付を、中身の一部が見える小さなカードで表示します（LinuxのPDFは従来のファイル名表示）。
+- ⌘Kの設定検索で「ショートカット」「クルー」などの画面名からも設定を探せるようになりました。
+- Windowsでクルー間の依頼後に会話の読み込みが失敗する不具合を修正しました。
+
+</details>
+
 ## v5.2.5 — 2026-12-04
 
 **Type:** patch · **Platforms:** macOS, Linux
