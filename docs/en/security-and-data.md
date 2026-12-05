@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -241,6 +241,8 @@ See [Browser Identity](https://agi-labo.com/en/tools/cockpit/docs/browser-identi
 Importing a browser sign-in copies the source browser’s session; it does not sign in with a different account. Check the source account before importing it into an Identity.
 
 ## Handle attachments and Ask media
+
+Markdown and PDF attachment cards are generated on the host without sending files to an external preview service. Cards do not execute Markdown HTML or scripts, or fetch external images. Over an authenticated connection, the PWA requests a task ID and attachment ID and can retrieve only managed uploads already assigned to that task. It cannot request arbitrary local paths or uploads not yet assigned to the task. Sending an attachment to an agent still follows that agent’s data path.
 
 An HTML explanation attached to an Ask is stored with the unanswered Ask and deleted when it is answered or closed. Desktop and the PWA render it in an isolated, display-only area without scripts, forms, or Cockpit actions. HTTP/HTTPS links open in the system browser. Discord and Slack relays do not include the HTML body, so information needed to decide must also appear in the summary or choices.
 

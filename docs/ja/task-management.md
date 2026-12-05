@@ -4,7 +4,7 @@
 
 cockpit taskでタスクを作成・委任し、状態とレポートを確認して、追加指示、再開、完了まで安全に管理する方法を説明します。
 
-> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
+> AGI Cockpit 5.2.6で2026-12-05に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
 
 `cockpit task`は、AIエージェントや利用者がCockpitのタスクを作成し、状態を読み、次の指示を送り、結果を回収するためのCLIです。一件の仕事を別タスクへ委任する場合は、このページの流れを使います。依存関係付きの処理をYAMLで再利用する場合は[Fleet](https://agi-labo.com/tools/cockpit/docs/fleet)を選びます。
 
@@ -182,6 +182,8 @@ cockpit task retry-start <task-id> --directory /path/to/folder
 `retry-start`は起動失敗専用です。停止済みのタスクには`resume`、既存のビジュアルセッションへ再接続する場合は`reconnect`を使います。完了済み、実行中、または起動失敗以外のタスクは再試行できません。
 
 ## 保留中の承認と質問に応答する
+
+Cockpit Agentで承認一覧の取得に失敗すると、`task get`に`permissionsWarning`が付きます。その場合、`permissions`と`turnRequests`内の承認情報は受け取り済みのものに限られ、空でも承認待ちがないとは判断できません。`readyForNextPrompt`は`false`のままです。表示された承認へ回答するか、`task cancel`でターンを停止します。一部しか確認できない場合、`approve`・`deny`・`answer`の成功結果は`remaining`の代わりに`warning`を返します。
 
 `task get`の`turnRequests`には、実行環境が現在保持しているツール承認と構造化質問だけが表示されます。判断前に`requestId`、`kind`、`requestType`、操作内容を示す`detail`を確認します。質問にはID、選択肢、複数選択と自由入力の可否も含まれます。
 

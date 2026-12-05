@@ -4,7 +4,7 @@
 
 Learn how to create and delegate Cockpit tasks, inspect state and reports, send follow-ups, resume work, and finish tasks safely through the CLI.
 
-> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
+> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
 
 `cockpit task` lets an AI agent or person create Cockpit tasks, read their state, send the next instruction, and collect results. Use this flow to delegate one job to another task. Use [Fleet](https://agi-labo.com/en/tools/cockpit/docs/fleet) when a reusable YAML workflow needs dependency order.
 
@@ -182,6 +182,8 @@ cockpit task retry-start <task-id> --directory /path/to/folder
 `retry-start` is only for startup failures. Use `resume` for a stopped task and `reconnect` to reconnect an existing visual session. Completed, running, and other non-startup-failure states cannot be retried.
 
 ## Respond to pending approvals and questions
+
+If Cockpit Agent cannot read the approval list, `task get` includes `permissionsWarning`. In that case, approval entries in `permissions` and `turnRequests` are limited to those already received; an empty list does not prove that none are waiting. `readyForNextPrompt` stays `false`. Answer the listed approvals or stop the turn with `task cancel`. When the list is only partially known, successful `approve`, `deny`, and `answer` results return `warning` instead of `remaining`.
 
 `turnRequests` in `task get` contains only the tool approvals and structured questions that the runtime still holds. Before deciding, inspect the `requestId`, `kind`, `requestType`, and the operation in `detail`. Questions also include their IDs, choices, and whether they accept multiple selections or custom input.
 

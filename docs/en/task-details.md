@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -130,7 +130,7 @@ The reset immediately updates every Desktop and PWA view that has the task open.
 
 ## Read and quote the conversation
 
-In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, intermediate work folds into one line as it appears, including during a running turn. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
+In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, progress appears in a single **Working** row as soon as you send a message. There is no separate **Thinking** indicator. Elapsed time starts when the message is sent, including the wait for the first response. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
 
 When conversation URLs are automatically linked, Japanese punctuation and brackets mark the end of a link. If the URL itself needs these characters, write an explicit Markdown link as `[name](URL)` or use `<URL>`.
 
@@ -166,6 +166,8 @@ Select **Find in content**, or press Cmd+F on macOS / Ctrl+F on Windows and Linu
 
 ## Inspect errors and tool runs
 
+When Cockpit Agent cannot load pending approvals from OpenCode, Desktop and the PWA show a warning. You can still answer approvals already received, but other approvals may be waiting. An empty list does not mean the task is ready for another prompt. If the turn does not continue, stop it and try again.
+
 Native UI displays the agent's error reason in the conversation, including a failed turn that returned no reply. Inspect that reason before retrying. Recognized credential patterns are redacted from these displayed errors.
 
 When a supported stopped Native UI task reports an unavailable model, choose **Switch to Codex default** (or the corresponding agent default) or **Choose another model**. Switching to the default also clears the fixed model on the Crew or Autorun that owns the task and retries the failed message when it can be identified safely. Codex uses its reported default; other agents use their Settings default. If the message had attachments, cannot be identified after a restart, or another turn has started, Cockpit does not resend it automatically; check the conversation and resend as needed. Terminal tasks and Cockpit Agent tasks do not offer the default-model action. The CLI equivalent is `cockpit task switch-to-default-model <id>`; see the [task reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/task#switch-to-the-default-model).
@@ -199,6 +201,10 @@ See [Results and tools](https://agi-labo.com/en/tools/cockpit/docs/results-and-t
 If a Grok Build external conversation has no replies Cockpit can display, a notice explains that the history may still exist in Grok Build. Open Grok Build to inspect earlier conversations; an empty Cockpit view does not prove the history is gone.
 
 ## Attach files
+
+On Desktop, Markdown (`.md` and `.markdown`) and PDF attachments appear as small preview cards in the composer and conversation, including Crew conversations. Markdown shows part of the beginning; PDFs show a thumbnail and page count. Select a card to open the preview. In the PWA, conversation cards are available for attachments saved by the connected host in that task’s managed upload storage. PDF cards require a macOS or Windows host; a Linux host continues to show the filename.
+
+Attachments keep their filename display when a preview cannot be generated. This includes PDFs larger than 8 MiB, encrypted PDFs, and PDFs whose page count or thumbnail cannot be read. A missing card does not mean the attachment failed.
 
 Images and other attachments appear as files beside the message input rather than inserting internal attachment metadata into the text. Images attached to tasks can also be viewed in the PWA.
 
