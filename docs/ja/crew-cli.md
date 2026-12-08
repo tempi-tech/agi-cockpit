@@ -32,7 +32,7 @@
 | `cockpit crew instructions <crew> --set-stdin` | 役割の文（`CREW.md`）を書き換えて、commitする（12,000字まで）。役割を移す前のホームでは`AGENTS.md` |
 | `cockpit crew start <crew>`・`stop <crew>` | 起動・停止 |
 | `cockpit crew stop <crew> --turn` | 今のターンだけを止める |
-| `cockpit crew restart [<crew>]` | 新しいセッションで始め直す |
+| `cockpit crew restart [<crew>]` | メインのセッションだけ新しく始め直す（場所ごとの会話は残る） |
 | `cockpit crew check [<crew>]` | 定期確認で見るものを、まとめて読む |
 | `cockpit crew open-home <crew>` | ホームのフォルダを開く |
 | `cockpit crew send <crew> --text "..."` | Cockpitの中で、クルーに文を送る |

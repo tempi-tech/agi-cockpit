@@ -179,7 +179,7 @@ There are four ways to stop. They differ in what they keep.
 | --- | --- | --- | --- |
 | **Stop** in the message box | The Crew's conversation | Only the current turn | The connection, the session, and the Queue. The next message arrives as usual |
 | **Stop** | The Crew's settings | The connection to the chat and the session | The conversation record and context, and the Queue. **Start** picks up where it left off |
-| **Start a new session** (**Start over** in the row menu) | The Crew's settings | Ends the current session and starts a new one | The conversation record, the home, and the Queue |
+| **Start a new session** (**Start over** in the row menu) | The Crew's settings | Ends only the main session and starts a new one | The conversation record, the home, the Queue, and the conversations of the place sessions |
 | **Delete Crew** | The Crew's settings | Everything | The home moves to the Trash. The Discord or Slack app and the Crew's Chatwork account stay. Delete the Chatwork webhook in Chatwork |
 
 - **Use Stop in the message box for a turn that does not end.** Starting over waits for the current turn to end before it begins

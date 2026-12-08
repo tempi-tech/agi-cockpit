@@ -255,7 +255,7 @@ If you can talk to the Crew, first ask it.
 - "Did your earlier reply arrive? Check the history"
 - "Check your status"
 
-If the Crew seems off, try **Start a new session** or **Start over** in the Crew's row menu. The conversation record and the home are kept.
+If the Crew seems off, try **Start a new session** or **Start over** in the Crew's row menu. Only the main session starts over; the place sessions' conversations, the conversation record, and the home are kept.
 
 ## What the errors a Crew reports mean
 

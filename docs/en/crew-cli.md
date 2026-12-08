@@ -32,7 +32,7 @@ For `<crew>`, enter the Crew's ID or name.
 | `cockpit crew instructions <crew> --set-stdin` | Rewrites the role (`CREW.md`) and commits it (up to 12,000 characters). For a home whose role has not been moved yet, `AGENTS.md` |
 | `cockpit crew start <crew>` and `stop <crew>` | Starts and stops it |
 | `cockpit crew stop <crew> --turn` | Stops only the current turn |
-| `cockpit crew restart [<crew>]` | Starts over with a new session |
+| `cockpit crew restart [<crew>]` | Starts only the main session over (place sessions keep their conversations) |
 | `cockpit crew check [<crew>]` | Reads everything a periodic check looks at, all at once |
 | `cockpit crew open-home <crew>` | Opens the home folder |
 | `cockpit crew send <crew> --text "..."` | Sends a message to a Crew inside Cockpit |
