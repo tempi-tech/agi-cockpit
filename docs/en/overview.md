@@ -86,7 +86,7 @@ On Discord, mentions whose mass notifications were suppressed appear as ordinary
 
 In the Crew's settings, choose **Chat writing → Readable** (the default) or **Concise**. Readable puts the conclusion first and uses bullets, bold key words, and blank lines; Concise asks for only a brief conclusion. A change applies from the next session. The CLI equivalent is `cockpit crew update <crew> --chat-style readable` or `--chat-style concise`. Only the owner can change this setting.
 
-On Desktop and the PWA, the conversation's place filter includes the names of DM participants when available, so you can distinguish direct conversations. Discord forwards provide the Crew with the forwarded text, source link when available, and attachments. Forwarding does not bypass the existing people and place permissions.
+Discord forwards provide the Crew with the forwarded text, source link when available, and attachments. Forwarding does not bypass the existing people and place permissions.
 
 Crew instructions now ask it to reply to its original post when correcting or adding information, and to consider what it can do itself before asking a person to do work. These are agent instructions, so the result still depends on the agent.
 
