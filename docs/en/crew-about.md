@@ -6,7 +6,7 @@ Learn what a Crew can and cannot do, how it differs from tasks and the Master Ag
 
 > Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-about)
 
-A Crew is an AI agent that lives in AGI Cockpit. It has a role and memory, and it works on what you ask either by itself or by handing it to child tasks, then returns the result. You can talk with it inside Cockpit without connecting a chat. Connect it to Discord, Slack, or Chatwork (Chatwork is for members), and you can also talk with it there.
+A Crew is an AI agent that lives in AGI Cockpit. It has a role and memory, and it works on what you ask either by itself or by handing it to child tasks, then returns the result. You can talk with it inside Cockpit without connecting a chat. Connect it to Discord, Slack, Chatwork, or Google Chat (Chatwork and Google Chat are for members), and you can also talk with it there.
 
 Crews are in beta. How they work and their settings may change.
 
@@ -26,13 +26,13 @@ Crews appear in the task list. Child tasks a Crew creates sit under it.
 
 ## What a Crew can do
 
-- Take requests: in its Cockpit conversation, or in DMs and channels in Discord, Slack, or Chatwork (Chatwork is for members)
+- Take requests: in its Cockpit conversation, or in DMs and channels in Discord, Slack, Chatwork, or Google Chat (Chatwork and Google Chat are for members)
 - Do the work: by itself, or by handing it to child tasks (Claude Code, Codex, and others) and seeing them through until the results come back
 - Reply in a readable form: when comparing things, for example, it posts tables, charts, and cards to the chat
 - Remember: it keeps its role and rules in `CREW.md`, and what it has learned and a record of its work in its home folder. See [Home and memory](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 - Check on its own: it reviews its own business at a set interval. See [Periodic checks and Autoruns](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
 - Carry long jobs: hand ongoing work to it as a [Mission](https://agi-labo.com/en/tools/cockpit/docs/crew-missions), and you can follow the progress in the **Missions** tab
-- Ask for decisions: when a decision is needed, it asks with an Ask. You can also receive and answer Asks in Discord, Slack, and Chatwork DMs. See [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
+- Ask for decisions: when a decision is needed, it asks with an Ask. You can also receive and answer Asks in Discord, Slack, Chatwork, and Google Chat DMs. See [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
 
 ## Agents that can run a Crew
 
@@ -49,7 +49,7 @@ In the Crew's settings, **Harness** shows **Model in use** from the actual sessi
 | It replies at any time | A Crew runs on the owner's computer. It replies only while that computer is on and Cockpit is running. It stops while the computer sleeps or is turned off. On macOS and Linux, Cockpit can start automatically when you log in |
 | It reads messages sent while it was stopped later | It does not go back for messages sent while the Crew was stopped or Cockpit was closed. Only in Chatwork do messages sent while Cockpit was closed arrive later |
 | It runs fully on its own | Depending on the approval mode, it stops at each operation. When a decision is needed, it asks with an Ask |
-| It connects to any chat | It connects only to these three: Discord, Slack, and Chatwork (Chatwork is for members). For how to connect, see [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat) |
+| It connects to any chat | It connects only to these four: Discord, Slack, Chatwork, and Google Chat (Chatwork and Google Chat are for members). For how to connect, see [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat) |
 | People who may talk to it use it with their own accounts | Requests from other people also all run on the owner's AI account |
 | Writing rules makes it safe | A Crew's rules are there to prevent mistakes; they are not a security boundary. See [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety) |
 
@@ -67,6 +67,7 @@ The following Crew-related features are also for AGI Lab members.
 - [Autorun](https://agi-labo.com/en/tools/cockpit/docs/autorun): asks a Crew to do work at a set time
 - [Remote access](https://agi-labo.com/en/tools/cockpit/docs/remote-access): use a Crew from a smartphone or another device. Also used to communicate with Crews on other computers
 - [Connect to Chatwork](https://agi-labo.com/en/tools/cockpit/docs/crew-chat): lets a Crew talk in Chatwork
+- [Connect to Google Chat](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#on-google-chat): lets a Crew talk in Google Chat
 
 ## How to ask
 

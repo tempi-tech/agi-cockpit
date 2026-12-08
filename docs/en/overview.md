@@ -18,7 +18,7 @@ A project groups one or more folders under one name. Tasks are organized by proj
 4. Open task details to review the conversation, confirmation requests, diffs, files, web pages, connected app screens, and other results.
 5. Send another instruction, answer an Ask, resume the task, or complete it.
 
-Cockpit does not move the work itself into the cloud. Agent processes and working files remain on the computer running Cockpit. Network access by an agent or another service follows that product's own configuration.
+Cockpit does not move the work itself into the cloud. Agent processes and working files remain on the computer running Cockpit. Network access by an agent or another service follows that product's own configuration. Some information also goes to AGI Lab, such as AGI Lab sign-in and membership checks, smart routing requests, feedback you send, and organization charts. See [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data) for what is sent.
 
 The in-app browser stores sign-in state and site data in the local persistent area owned by the Browser Identity assigned to a task or Autorun. Each Identity has a separate area. Tasks and Autoruns without an explicit assignment use the Default Identity, which preserves the existing browser sign-ins.
 
@@ -31,7 +31,7 @@ The in-app browser stores sign-in state and site data in the local persistent ar
 | PWA | Reviews and operates tasks, Asks, and Autoruns from another device | People |
 | `cockpit` CLI | Operates tasks, Asks, Autoruns, the browser, App Surface, and other Cockpit surfaces | AI agents and people |
 
-Local features such as parallel task management, every supported agent, and the deprecated Master Agent are free with a free AGI Lab account, with no task cap. One Crew is free; additional Crews require an AGI Lab membership. Claude Code, Codex, and other agents require their own plans. An AGI Lab membership ($20/month or $200/year, with a 7-day free trial) adds three Cockpit features: Autorun, remote access through the PWA, and smart routing. It also removes the limit on Crews.
+Local features such as parallel task management, every supported agent, and the deprecated Master Agent are free with a free AGI Lab account, with no task cap. One Crew is free; additional Crews require an AGI Lab membership. Claude Code, Codex, and other agents require their own plans. An AGI Lab membership ($20/month or $200/year, with a 7-day free trial) adds Autorun, remote access through the PWA, smart routing, Chatwork and Google Chat connections for Crews, and organization charts. It also removes the limit on Crews.
 
 ## Crews (beta)
 
@@ -41,7 +41,7 @@ The [Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-about) chapter expla
 
 1. Open the creation screen and choose **Crew** instead of **Task**. Choose a project or the Crew's own folder and a supported agent. Terminal cannot run a Crew.
 2. Describe its role, or let it ask you. Review the proposed name and role (`CREW.md`) before agreeing to save them.
-3. Talk to it inside Cockpit. Discord, Slack, and Chatwork are optional, and one Crew can connect to all three; open the Crew's settings to connect it. For Discord, create an application, enter its bot token in Cockpit’s dedicated input screen, invite it to a server, and send it a DM to identify the owner. Cockpit tries to enable **Message Content Intent** automatically; if it cannot, enable it in the Developer Portal, save, and verify again. An agent can request this screen with `cockpit crew connect <crew> --platform discord --secure-input` and receives only the result. Verify the user ID before confirming ownership.
+3. Talk to it inside Cockpit. Discord, Slack, Chatwork, and Google Chat are optional, and one Crew can connect to all four (Chatwork and Google Chat are for members); open the Crew's settings to connect it. For Discord, create an application, enter its bot token in Cockpit’s dedicated input screen, invite it to a server, and send it a DM to identify the owner. Cockpit tries to enable **Message Content Intent** automatically; if it cannot, enable it in the Developer Portal, save, and verify again. An agent can request this screen with `cockpit crew connect <crew> --platform discord --secure-input` and receives only the result. Verify the user ID before confirming ownership.
 4. Review the allowed people and places before accepting requests. A new person’s DM or mention waits for approval, with ⏳ on the first request. Approval delivers that request after rechecking permissions, place, and attachment availability; other messages sent while waiting are not delivered. If it cannot be delivered, for example because the Crew is stopped, ask the person to send it again after approval. Use the channel's mention, all-message, or off setting to choose where it listens.
 
 Each turn uses the owner's AI account, including requests from other allowed people. Check that service's terms and tell participants how their messages are used. A careful approval mode can pause replies until the owner answers in Cockpit; **Full access** permits commands and edits without asking. The home folder and Crew CLI restrictions are not a sandbox. Read [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#crews-access-and-retained-data) before connecting other people.
@@ -54,7 +54,7 @@ The Crew list’s **…** menu supports renaming and opening settings, and the l
 
 A Crew's own session can inspect other Crews' settings, instructions, people, pending requests, and missions during automatic turns too. Strict mode refuses this in turns involving a member. Other Crews' chat history and credentials remain unavailable.
 
-Crew settings use separate **Discord**, **Slack**, and **Chatwork** tabs under the connection tab; choose the chat before changing its connection or allowed people and places. The last selected chat is remembered. The **Who gets Ask DMs** choices show each owner's destination chat so you can distinguish recipients on Discord, Slack, and Chatwork.
+Crew settings use separate **Discord**, **Slack**, **Chatwork**, and **Google Chat** tabs under the connection tab; choose the chat before changing its connection or allowed people and places. The last selected chat is remembered. The **Who gets Ask DMs** choices show each owner's destination chat so you can distinguish recipients on Discord, Slack, Chatwork, and Google Chat.
 
 ### Connect to Slack
 
@@ -165,7 +165,7 @@ Stopping preserves the Queue; starting delivers its messages. Removing a Crew de
 | Access | Scope covered by these docs |
 | --- | --- |
 | Free access | Create a task in Desktop, run an agent, and review the result and history dashboard. Local features are free with no task cap, including one Crew |
-| AGI Lab membership | Everything in free access, plus Autorun, PWA remote access, smart routing, Chatwork connections, and no limit on Crews |
+| AGI Lab membership | Everything in free access, plus Autorun, PWA remote access, smart routing, Chatwork and Google Chat connections for Crews, organization charts, and no limit on Crews |
 
 A lock on a feature means that feature requires an active AGI Lab membership. Authentication for Claude Code, Codex, or another task agent is managed separately from your AGI Lab sign-in.
 
