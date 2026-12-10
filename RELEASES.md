@@ -9,14 +9,14 @@ English is the primary language for these generated release notes. Download the 
 **Type:** minor · **Platforms:** macOS
 
 - Free AGI Lab accounts can now have up to three Crews (previously one). AGI Lab members still have no limit.
-- You can now choose a harness and model for each Crew session, from the model menu in the input area or when creating a new session.
-- Cockpit Recap 2026 is now available in Settings → Stats, with Special Thanks at the end. You can also open it from the sidebar from December 15 through January 15.
-- Paused turns now resume automatically once when usage capacity returns. You can turn this off in Settings.
-- You can now open answered Ask cards to review the questions and answers.
-- The Mac application menu now includes Settings… and is named AGI Cockpit.
+- Added a harness and model choice for each Crew session, in the input area’s model menu and when creating a new session.
+- Added Cockpit Recap 2026 in Settings → Stats, with Special Thanks at the end. It is also available from the sidebar from December 15 through January 15.
+- Added automatic continuation once for paused turns when usage capacity returns. You can turn this off in Settings.
+- Added the ability to open answered Ask cards to review the questions and answers.
+- Added Settings… to the Mac application menu and named the menu AGI Cockpit.
 - Fixed help and open failing without arguments in the Windows cockpit CLI (PowerShell).
-- Hovering over a Crew row now shows its session list alongside the row.
-- Crew session lists now show the actual profile pictures of DM contacts.
+- Added a session list beside Crew rows when you hover over them.
+- Added actual profile pictures of DM contacts to Crew session lists.
 
 <details>
 <summary>日本語のリリースノート</summary>
