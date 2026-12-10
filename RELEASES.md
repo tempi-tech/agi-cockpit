@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.0 — 2026-12-10
 
-**Type:** minor · **Platforms:** macOS
+**Type:** minor · **Platforms:** macOS, Linux
 
 - Free AGI Lab accounts can now have up to three Crews (previously one). AGI Lab members still have no limit.
 - Added a harness and model choice for each Crew session, in the input area’s model menu and when creating a new session.
