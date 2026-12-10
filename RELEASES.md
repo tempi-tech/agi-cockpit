@@ -4,6 +4,35 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.0 — 2026-12-10
+
+**Type:** minor · **Platforms:** macOS
+
+- Free AGI Lab accounts can now have up to three Crews (previously one). AGI Lab members still have no limit.
+- You can now choose a harness and model for each Crew session, from the model menu in the input area or when creating a new session.
+- Cockpit Recap 2026 is now available in Settings → Stats, with Special Thanks at the end. You can also open it from the sidebar from December 15 through January 15.
+- Paused turns now resume automatically once when usage capacity returns. You can turn this off in Settings.
+- You can now open answered Ask cards to review the questions and answers.
+- The Mac application menu now includes Settings… and is named AGI Cockpit.
+- Fixed help and open failing without arguments in the Windows cockpit CLI (PowerShell).
+- Hovering over a Crew row now shows its session list alongside the row.
+- Crew session lists now show the actual profile pictures of DM contacts.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- 無料の AGIラボのアカウントで持てるクルーを、1 体から 3 体に増やしました。AGIラボ会員は今までどおり上限がありません。
+- クルーの会話（セッション）ごとに、入力欄のモデルメニューや新しいセッションを作る時に、ハーネスとモデルを選べるようになりました。
+- Cockpit Recap 2026 を設定の「統計」から開けるようになりました。12 月 15 日〜1 月 15 日はサイドバーからも開けます。最後には Special Thanks を掲載しています。
+- 利用の上限が戻ったら、止まったターンを 1 回だけ自動で続けるようになりました。設定でオフにできます。
+- 答えた Ask のカードから、問いの内容と答えを開けるようになりました。
+- Mac のアプリメニューに「設定…」を追加し、メニューの名前を AGI Cockpit に揃えました。
+- Windows の cockpit CLI（PowerShell）で、引数なしの help・open が失敗する不具合を修正しました。
+- クルーの行にポインターを乗せると、そのクルーのセッションの一覧が横に出るようになりました。
+- クルーのセッションの一覧で、DM の相手のプロフィール画像を表示するようになりました。
+
+</details>
+
 ## v5.3.0 — 2026-12-09
 
 **Type:** minor · **Platforms:** macOS, Linux
