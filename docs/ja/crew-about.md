@@ -4,7 +4,7 @@
 
 クルーでできること、できないこと、タスクやMaster Agentとの違い、使えるエージェント、料金とクルーの数の上限を説明します。
 
-> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-about)
+> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-about)
 
 クルーは、AGI Cockpitに常駐するAIエージェントです。役割と記憶を持ち、頼まれた仕事を自分で進めるか、子タスクに任せて、結果を返します。チャットにつながなくても、Cockpitの中で話せます。Discord・Slack・Chatwork・Google Chat（ChatworkとGoogle Chatは会員）につなぐと、そこでも話せます。
 

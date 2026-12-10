@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -134,7 +134,7 @@ For Claude, Codex, Grok Build, Cursor, and Qoder, new tasks, Autoruns, and Fleet
 
 Auto first requires remaining capacity in every applicable window, including shorter limits. It then compares accounts by the window with the latest reset and favors the account with the most remaining percentage per minute until that reset. This helps consume an underused weekly or other long-term quota that expires sooner. Shorter windows remain an immediate availability gate; they do not override the long-term ranking.
 
-If an Auto task reaches a supported usage or plan limit, Cockpit selects another available account, transfers the saved session, and continues. Exhausted Claude usage credits and Codex workspace credits are included in this recovery. When no alternative is available, usage cannot be confirmed, or switching or resuming fails, the task reports the reason and waits for a person. After a recorded reset time passes, Cockpit re-evaluates that usage limit and resumes the same task when capacity has recovered. An expired credential cannot recover through a quota reset and must sign in again.
+If an Auto task reaches a supported usage or plan limit, Cockpit selects another available account, transfers the saved session, and continues. Exhausted Claude usage credits and Codex workspace credits are included in this recovery. When no alternative is available, usage cannot be confirmed, or switching or resuming fails, the task reports the reason and waits for a person. After a recorded reset time passes, Cockpit re-evaluates that usage limit. Continuation follows the setting and one-attempt limit described below. An expired credential cannot recover through a quota reset and must sign in again.
 
 An Autorun resolves Auto again on every execution. Fleet can spread parallel nodes across available accounts instead of concentrating all work on one profile. Actual concurrency still depends on provider plans, usage limits, and machine resources.
 
@@ -205,3 +205,9 @@ cockpit accounts remove work --agent-type codex --confirm
 The default account cannot be removed. Removing a named profile requires confirmation and is rejected while a task or Autorun uses it. Change those consumers to Auto, default, or another profile first. Removal makes that profile's isolated authentication and saved data unavailable, so verify both the provider and name.
 
 See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for capability differences, [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for stopped-task handling, the [`cockpit accounts` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/accounts) for the exact command contract, and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data) for credential boundaries.
+
+## Continue after usage recovers
+
+**Settings → Harnesses → Common → Continue when usage becomes available** is on by default. When usage becomes available again, Cockpit continues a stopped turn once with the same agent and account. Queued messages go first. If it hits the limit again, it waits for a new message, even after restarting Cockpit. Turn the setting off to continue manually; normal queue delivery remains enabled.
+
+This does not resume approval waits, pending Asks, paused queues, stopped Crews, or subscription plan restrictions. Read or change it with `cockpit settings get agents.usageLimitAutoResumeEnabled` and `cockpit settings set agents.usageLimitAutoResumeEnabled false`.

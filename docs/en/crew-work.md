@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -207,6 +207,14 @@ In multi-session mode, choose a conversation in the Crew screen's session list. 
 In the multi-session list, **New session** starts a conversation only in Cockpit, without an external chat place. Sending its first message creates it; text in that conversation is not automatically posted outside Cockpit. It uses memory and shared notes like a place session.
 
 **Close this session** keeps the conversation and folds it away in the list. Its next message, Ask answer, or child-task report opens it again. **Start this session over** drops the conversation and starts a new one at the next message, keeping work records, shared notes, and memory. Both stop its current turn immediately. The main session cannot be closed. Starting the whole Crew over replaces only its main conversation and keeps place conversations.
+
+## Choose a session’s harness and model
+
+In a place session or a Cockpit-only session, open the composer’s model menu to choose its harness and model. When starting **New session**, choose them before sending the first message. Without a separate choice, the session follows the Crew’s settings. The main conversation’s model menu changes the Crew’s settings; other sessions with their own choices keep them.
+
+A model change applies from the next turn. A harness change waits for the current turn to finish and starts a new conversation with shared notes; the full previous context is not carried over. The session keeps the Crew’s account and approval constraints. The menu supports Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit. Muse Code can run a Crew but is not offered as a destination in this switch menu.
+
+On Desktop, hovering over a multi-session Crew’s row opens its session list beside the row. Select a conversation there to open it. DM rows show the contact’s profile picture when available.
 
 ## Related pages
 

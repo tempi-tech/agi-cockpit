@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -150,6 +150,10 @@ Use `--sessions single` to return to one conversation. `<session>` accepts a ses
 On another computer, only `cockpit crew session list --crew <crew> --host <host>` and `cockpit crew session send <session> --crew <crew> --host <host> --text "..."` are supported. They use the remote-send connection and permission rules above. A missing session fails rather than falling back to the main session.
 
 Open and send a one-person DM with `cockpit crew post <crew> --dm <platform:user-id> --text "..."`. It is available from the owner's side or an authenticated owner-request turn. Chatwork requires an existing contact; Google Chat requires the person to have messaged the Crew first. A refused DM returns `dm_closed` with the platform's reason.
+
+## Choose a session’s runtime
+
+Use `cockpit crew session model <session> --agent-type codex --model default --crew <crew>` to give one session its own harness and model. `--effort` sets its reasoning effort. Use `cockpit crew session model <session> --inherit --crew <crew>` to follow the Crew again. `session new` also accepts `--agent-type`, `--model`, and `--effort`. These operations are local-only. Changing harness starts a new conversation after the current turn; see [session behavior and permissions](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).
 
 ## Related pages
 

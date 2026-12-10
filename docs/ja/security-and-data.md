@@ -4,7 +4,7 @@
 
 ローカル実行、外部サービスとAsk転送への送信、承認、Cockpit Hooks、認証情報、添付、Browser Identity、Remote Accessの保存境界を説明します。
 
-> AGI Cockpit 5.2.6で2026-12-05に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/security-and-data)
+> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/security-and-data)
 
 AGI Cockpitは、タスクとエージェントプロセスを利用者のコンピューターで実行します。ただし、選択したAIプロバイダー、Webサイト、AGIラボの認証・会員確認、匿名利用状況など、機能に必要な通信は外部サービスへ送られます。
 
@@ -350,3 +350,9 @@ AGIラボの認証情報が読めない、または壊れている場合は、�
 完了済みタスクの一括削除は履歴と関連タスクファイルを削除しますが、Desktop・PWAともGit Worktreeのフォルダ、登録、未コミット・未追跡ファイルを保持します。一時作業フォルダはPWAの整理では対象なら削除し、Desktopの一括整理では保持します。CLIの単体削除はWorktreeも削除する場合があります。対象を確認し、必要な成果を保存してから実行してください。保持したWorktreeの後片付けは別途判断します。[タスク一覧](https://agi-labo.com/tools/cockpit/docs/tasks#完了済みタスクを安全に一括削除する)を参照してください。
 
 ブロックされたCodexのGoalは利用者本人か、その依頼に沿うタスクが再開できます。目標と予算を保持し、メモリ保護の同意を省略したり、完了済みや予算切れのGoalを再開したりしません。クルーの自動ターンやHookからは再開できません。[タスク管理](https://agi-labo.com/tools/cockpit/docs/task-management#ブロックされたcodexのgoalを再開する)を参照してください。
+
+## 統計とRecapのデータ
+
+すべての端末の統計とRecapは、認証された同一オーナーのTailscale Remote Accessで集計用の情報だけを交換します。AGI Backendへはアップロードしません。端末のスナップショットはローカルの非公開キャッシュに元の日付とともに残り、オフラインでも使います。自動の有効期限はありません。集計用の情報にはタスク名、指示、会話本文、ファイルパス、アカウント情報、生のセッションIDは含みません。表示するリモートの最多実績クルー名は別途取得し、この集計キャッシュには保存しません。「名前を伏せる」をオンにすると、その名前の取得もしません。
+
+RecapのPNG書き出しはローカルのみで、PWA用の書き出しエンドポイントはありません。検証済みのタスクは直接書き出せます。クルーはオーナーが許可したターンかオーナー依頼の子タスクから実行します。メンバー依頼のターンや依頼元が確認できないクルーの子タスクは拒否します。通常のシェルや未検証の呼び出しはDesktopの確認ダイアログで許可が必要です。共有前に画像を確認してください。「名前を伏せる」でも、アプリに組み込まれたSpecial Thanksの表示名とアイコンは隠れません。キャッシュと権限の詳細は[統計](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)と[Recap](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/recap)を参照してください。

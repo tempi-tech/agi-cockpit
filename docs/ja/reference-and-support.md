@@ -4,7 +4,7 @@
 
 タスク状態、設定、保存場所、エージェント認証、Fleet、Remote Access、Browser Identity、App Surfaceの代表的なトラブル解決手順です。
 
-> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
+> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
 
 現在の状態を正確に読み、問題を小さな境界へ切り分けるためのReferenceです。最初にタスク、エージェント、接続先、OS、アプリバージョンを確認し、その後に該当する復旧手順へ進みます。
 
@@ -176,3 +176,11 @@ AGIラボにサインインしている場合は、`cockpit feedback send --kind
 「設定」→「統計」で今年・月・全期間の利用状況を確認できます。タスク数、AIが作った割合、使ったハーネスとモデル、クルー、回答したAsk、時間帯などを集計します。Cockpit内の作業と、このコンピューターに記録されたCockpit外のClaude Code・Codexの会話を分けて数えます。残っている記録が少ない過去の期間は、実際より少なくなることがあります。利用枠や請求額の表示とは別です。
 
 CLIでは`cockpit stats`、`cockpit stats --month 2026-12`、`cockpit stats --all`で読めます。ローカル専用で、`--host`は使えません。初回は記録の読み取りに約20秒かかる場合があります。`cockpit open settings stats`で画面を開けます。`stats.hideNames`をオンにすると、統計のクルー名とモデル名を隠します。返す情報と集計範囲は[Statsリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)を参照してください。
+
+## Cockpit Recapを開く
+
+12月15日〜1月15日は、設定の「統計」→「Recap を開く」から開けます。この期間は、タスク一覧に対象年に作ったタスクがあり、その年の案内を閉じていなければ、サイドバーにも案内が出ます。案内を閉じても統計から開けます。期間外も`cockpit open recap`で開けます。Cockpit Recap 2026の最後には「Special Thanks」を掲載しています。
+
+ビューアーから画像を保存・コピーできます。「名前を伏せる」は統計、ビューアー、書き出す画像のクルー名・アイコン・モデル名を隠します。Special Thanksは変わりません。CLIでは`cockpit recap export --out /absolute/existing/folder --year 2026`で1080×1350のPNGカードを保存します。保存先フォルダーは事前に作成してください。既存ファイルは上書きしません。ページ指定と権限は[Recapリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/recap)を確認してください。
+
+統計とRecapは「自分の全部の端末」も対象にできます。会員であること、動作中のRemote Access、同じオーナーのTailscale端末が必要です。条件を満たさない場合はローカルの記録を使います。オフライン端末のキャッシュや不完全な集計元は区別して表示します。`cockpit stats --year 2026 --devices all`でも同じ範囲を読めます。これらのコマンドは`--host`を受け付けず、このコンピューターで集計します。[統計リファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)も確認してください。

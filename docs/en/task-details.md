@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -249,6 +249,12 @@ Use `--stdin` or `--text-file` for multiline or shell-sensitive content. `task w
 ## Progress and stopping a turn
 
 While work is running, a progress indicator at the end of the conversation shows the current activity. You can stop the active turn while waiting for a response to a follow-up instruction too. After stopping, check the conversation and send any instructions still needed.
+
+## Continue after usage recovers
+
+**Settings → Harnesses → Common → Continue when usage becomes available** is on by default. When usage becomes available again, Cockpit continues a stopped turn once with the same agent and account. Queued messages go first. If it hits the limit again, it waits for a new message, even after restarting Cockpit. Turn the setting off to continue manually; normal queue delivery remains enabled.
+
+This does not resume approval waits, pending Asks, paused queues, stopped Crews, or subscription plan restrictions. Read or change it with `cockpit settings get agents.usageLimitAutoResumeEnabled` and `cockpit settings set agents.usageLimitAutoResumeEnabled false`.
 
 ## Related pages
 

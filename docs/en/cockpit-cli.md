@@ -4,7 +4,7 @@
 
 Learn how to connect to AGI Cockpit, inspect JSON results, supervise tasks, request decisions, and operate browser, app, Autorun, Fleet, and Hooks surfaces.
 
-> Verified with AGI Cockpit 4.140.0 on 2026-11-22. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli)
 
 The `cockpit` CLI is the first-party control plane for tasks, surfaces, settings, automation, and local app operations. Commands return JSON so agents and scripts can verify identifiers, state, and errors without parsing screen text.
 
@@ -163,3 +163,7 @@ Crew read restrictions still apply to the authenticated caller. A Crew child can
 ## Command reference
 
 The references below are generated at build time from `electron/cockpit-docs/help`, the same canonical source used by in-app `cockpit help [topic]`. Creative workflows are outside the scope of the official guides, but existing related commands remain in the generated reference to preserve CLI completeness.
+
+## Help and opening Settings
+
+`cockpit help` without a topic lists commands. `cockpit open` without a destination opens Settings. Both forms also work in the Windows PowerShell CLI in v5.4.0. On macOS, **AGI Cockpit → Settings…** opens Settings from the application menu.

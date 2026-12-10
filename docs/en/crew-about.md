@@ -4,7 +4,7 @@
 
 Learn what a Crew can and cannot do, how it differs from tasks and the Master Agent, which agents can run it, and pricing and the limit on Crews.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-about)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-about)
 
 A Crew is an AI agent that lives in AGI Cockpit. It has a role and memory, and it works on what you ask either by itself or by handing it to child tasks, then returns the result. You can talk with it inside Cockpit without connecting a chat. Connect it to Discord, Slack, Chatwork, or Google Chat (Chatwork and Google Chat are for members), and you can also talk with it there.
 

@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -295,6 +295,10 @@ Discord profile and channel links opened from Desktop use the installed Discord 
 ## Enlarge images and videos
 
 Enlarge an Ask image and move to the previous or next image without closing the viewer. Enlarging or shrinking a video keeps its playback position and avoids playing it twice. Scroll tall HTML attached to a choice to read to the end. Inspecting media does not submit an answer.
+
+## Open an answered card
+
+On Desktop and the PWA, select an answered Ask card in the conversation to review its questions and submitted answers, including selected choices, free text, a whole-Ask reply, and attachment names. This is read-only: opening or closing it does not answer again or resume the task. If the saved record is unavailable, Cockpit says so; if loading fails, use **Retry**. Older cards may have no detailed record. Question media and HTML previews are not retained in this answered view; answer attachments are shown by name only. Terminal tasks have no native Ask card.
 
 ## Related pages
 

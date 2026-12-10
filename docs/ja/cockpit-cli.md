@@ -4,7 +4,7 @@
 
 AIエージェントと利用者がcockpit CLIからタスク、Ask、ブラウザー、App Surface、自動実行、Fleet、Hooks、設定を安全に操作する方法を説明します。
 
-> AGI Cockpit 4.140.0で2026-11-22に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/cockpit-cli)
+> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/cockpit-cli)
 
 `cockpit`は、AIエージェントと利用者が実行中のAGI Cockpitを操作するための正式なCLIです。タスク、確認、成果表示、ブラウザー、App Surface、自動実行、Fleet、Hooks、設定を、同じ状態と権限境界で扱います。
 
@@ -179,3 +179,7 @@ cockpit crew send <crew> --host studio --text "最新のビルドを確認して
 ## コマンド別Reference
 
 以下のReferenceは`electron/cockpit-docs/help`からビルド時に自動生成され、アプリ内の`cockpit help [topic]`と同じ正本を使います。Creative workflowsは公式ガイドの対象外ですが、CLI正本の正確性を保つため、既存の関連コマンドも生成Referenceには含まれます。
+
+## ヘルプと設定を開く
+
+トピックを付けない`cockpit help`はコマンド一覧を表示します。行き先を付けない`cockpit open`は設定を開きます。v5.4.0ではWindowsのPowerShell CLIでも、この引数なしの形で実行できます。macOSではアプリメニューの「AGI Cockpit」→「設定…」からも設定を開けます。

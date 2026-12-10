@@ -4,7 +4,7 @@
 
 Troubleshoot task state, settings, storage, agent authentication, Fleet, Remote Access, Browser Identities, and App Surface.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
 
 Use this reference to read current state accurately and isolate a problem to a small boundary. First record the task, agent, target connection, operating system, and app version, then follow the relevant recovery path.
 
@@ -176,3 +176,11 @@ When signed in to AGI Lab, you can also send an AGI Cockpit bug report or featur
 Open **Settings → Stats** to review the current year, a month, or all time. It counts tasks, the share created by AI, harnesses and models used, Crews, answered Asks, and activity by hour. Work inside Cockpit is counted separately from Claude Code and Codex conversations recorded outside Cockpit on this computer. Older periods may be undercounted when records no longer remain. These counts are separate from provider usage limits and billing.
 
 Read them with `cockpit stats`, `cockpit stats --month 2026-12`, or `cockpit stats --all`. Stats is local-only and does not support `--host`. The first reading can take about 20 seconds. Open the screen with `cockpit open settings stats`. Turn on `stats.hideNames` to hide Crew and model names in Stats. See the [Stats reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats) for returned data and coverage.
+
+## Open Cockpit Recap
+
+Open **Settings → Stats → Open Recap** during December 15–January 15. The sidebar notice appears during that period when the task list includes a task created in the Recap year and that year has not been dismissed. Closing the notice does not prevent opening Recap from Stats. Outside that period, use `cockpit open recap`; it works all year. Cockpit Recap 2026 ends with **Special Thanks**.
+
+Save or copy Recap images from the viewer. **Hide names** hides Crew names, their icons, and model names in Stats, the viewer, and exported images; Special Thanks stays unchanged. To export from the CLI, use `cockpit recap export --out /absolute/existing/folder --year 2026`. It saves 1080×1350 PNG cards, never creates the folder, and refuses to overwrite files. See the [Recap reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/recap) for pages and permissions.
+
+Stats and Recap can include **All my devices**. This requires membership, working Remote Access, and same-owner Tailscale peers; otherwise the result uses local records. Offline cached snapshots and incomplete sources are identified. `cockpit stats --year 2026 --devices all` reads the same scope. These commands do not accept `--host`; aggregation runs on this computer. See the [Stats reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats).

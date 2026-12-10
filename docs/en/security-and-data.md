@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -348,3 +348,9 @@ Unreadable or corrupt AGI Lab credentials mean verification is unavailable. Read
 Bulk deletion of completed tasks removes task history and related task files but preserves Git worktree folders, registrations, and uncommitted and untracked files on Desktop and the PWA. PWA cleanup removes eligible temporary workspaces; Desktop bulk cleanup leaves them. Single-task CLI removal can remove the worktree. Confirm the target and save needed output first; kept worktrees need deliberate later cleanup. See [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks#bulk-delete-completed-tasks-safely).
 
 Resuming a blocked Codex Goal requires you or a task acting on your request, preserves its objective and budget, and does not bypass memory-guard consent or resume completed or budget-exhausted Goals. Automatic Crew turns and Hooks cannot resume Goals. See [Task management](https://agi-labo.com/en/tools/cockpit/docs/task-management#resume-a-blocked-codex-goal).
+
+## Stats and Recap data
+
+All-device Stats and Recap exchange aggregate facts only through authenticated same-owner Tailscale Remote Access; they do not upload them to AGI Backend. A private local cache retains peer snapshots for offline use with their original dates. It has no automatic expiry. Facts exclude task names, instructions, conversation text, file paths, account details, and raw session IDs. A visible remote top Crew name is looked up separately and is not saved in that facts cache; **Hide names** disables that lookup.
+
+Recap PNG export is local-only, with no PWA export endpoint. Verified task callers can export directly. Crew callers need an owner-authorized turn or an owner-request child task; known member-request turns and unmarked Crew children are refused. An ordinary shell or unverified caller requires approval in the native desktop dialog. Review images before sharing: **Hide names** does not remove the built-in Special Thanks display names and icons. See [Stats](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats) and [Recap](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/recap) for cache and permission details.

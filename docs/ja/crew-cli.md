@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -150,6 +150,10 @@ cockpit crew memory get <crew> MEMORY.md
 別のコンピューターでは`cockpit crew session list --crew <crew> --host <host>`と`cockpit crew session send <session> --crew <crew> --host <host> --text "..."`だけを使えます。接続と権限は上のリモート送信と同じです。存在しないセッションへの送信は失敗し、メインに代送しません。
 
 一人へのDMは`cockpit crew post <crew> --dm <platform:user-id> --text "..."`で開いて送れます。オーナー側か、認証済みのオーナー依頼のターンで使います。Chatworkでは既存コンタクト、Google Chatでは先にクルーへ話しかけた人に限ります。送れない時は`dm_closed`とサービスの理由が返ります。
+
+## セッションの実行環境を選ぶ
+
+`cockpit crew session model <session> --agent-type codex --model default --crew <crew>`で、一つのセッションに固有のハーネスとモデルを指定できます。`--effort`で推論レベルを指定します。`cockpit crew session model <session> --inherit --crew <crew>`でクルーの設定に戻せます。`session new`でも`--agent-type`、`--model`、`--effort`を使えます。これらの操作はローカルのみです。ハーネスを変えると今のターン終了後に新しい会話を始めます。[セッションの動作と権限](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)も確認してください。
 
 ## 関連ページ
 
