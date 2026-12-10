@@ -4,6 +4,99 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.3.0 — 2026-12-09
+
+**Type:** minor · **Platforms:** macOS
+
+- Added Stats in Settings to view usage for this year, a month, or all time.
+- Choose multi-session conversations per place or a single shared conversation for each Crew.
+- Crew sessions now appear inside the Crew screen, which remembers the last conversation you opened.
+- Resize the Crew session list and drag its edge to collapse or expand it.
+- Pin Crew sessions in the session list.
+- Start new Crew conversations that stay within Cockpit and do not send to external chats.
+- Close or start over individual Crew sessions.
+- Starting over a Crew now resets only its main conversation and preserves place sessions.
+- Copy a Crew session ID from its menu.
+- Send messages through the CLI to a specific Crew session on another computer.
+- Added a Memory tab to Crew settings.
+- Schedule nightly or weekly memory tidying for Claude Crews, with an option to undo it.
+- Crews and their child tasks now keep memory in the Crew home instead of using Claude or Codex automatic memory.
+- Crews can now open a direct message to one person and send it.
+- Crews now require destination confirmation before sending outside the place where a request arrived.
+- Use a hook to check Crew messages before sending and block messages that fail the check.
+- Crew periodic checks now read long checklists through to the end.
+- Threads within a Slack DM now stay in the same Crew conversation.
+- Fixed Slack messages sent by people through apps being mistaken for bot messages.
+- Discord DM refusals now retain the error code and are distinguished from connection permission errors.
+- Discord button interactions can now be processed even when they arrive after the response deadline.
+- Choose an existing Chatwork contact as the owner during Crew setup.
+- Fixed old unconfirmed deliveries blocking later owner requests.
+- Messages between Crews on the same computer now identify the sending Crew.
+- Active conversations now show the current activity beneath the latest output.
+- Stop an active turn even while an additional instruction is awaiting a response.
+- Stalled Claude and Codex turns now end after 18 minutes without output and can reconnect to the same conversation on your next message.
+- Fixed Autorun tasks being marked complete when interrupted by an account switch.
+- Aligned Claude sign-in status between Settings and chat and fixed signed-out notices remaining after sign-in.
+- New tasks no longer list default accounts confirmed to be signed out.
+- Fixed Crew settings for Antigravity models without thinking levels.
+- Renamed agent settings to Harnesses and made enabled harnesses easier to choose.
+- View Ask images at a larger size and move between images while enlarged.
+- Ask videos now keep their playback position when enlarged or restored, preventing duplicate playback.
+- Tall HTML attached to Ask choices can now be read in full.
+- Fixed restoring unanswered Ask windows after restarting Cockpit.
+- Markdown preview tables now keep short columns readable and scroll horizontally on narrow screens.
+- Reduced Markdown rendering work while responses are streaming.
+- Adjusted the background process panel to preserve conversation space.
+- Refined Mac memory pressure notices so they do not appear for small increases in Cockpit memory use.
+- Fixed a macOS crash caused by terminal notifications during app shutdown.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- 設定に「統計」を追加し、今年・月・全期間の利用状況を確認できるようになりました。
+- クルーごとに、会話を場所別に分けるマルチセッションと、ひとつにまとめるシングルセッションを選べるようになりました。
+- クルーのセッションをクルー画面内の一覧にまとめ、前回開いていた会話へ戻れるようになりました。
+- クルーのセッション一覧の幅を調整し、端をドラッグして折りたたみ・展開できるようになりました。
+- クルーのセッションを一覧にピン留めできるようになりました。
+- 外部チャットに送らない、Cockpit内だけのクルーの会話を新しく作れるようになりました。
+- クルーのセッションを個別に閉じたり、始め直したりできるようになりました。
+- クルー全体の「始め直す」で、場所別の会話を残してメインの会話だけを始め直すようになりました。
+- クルーのセッションIDをメニューからコピーできるようになりました。
+- 別のコンピューターにあるクルーの特定のセッションへ、CLIからメッセージを送れるようになりました。
+- クルー設定に「記憶」タブを追加しました。
+- Claudeを使うクルーの記憶を毎晩・週1回に整理し、必要に応じて元に戻せるようになりました。
+- クルーとその子タスクでは、Claude・Codexの自動記憶を使わず、クルーのホームに記憶をまとめるようになりました。
+- クルーから一人へのDMを新しく開いて送れるようになりました。
+- クルーが依頼元と違う場所へ送る場合、宛先を確認してから送るようになりました。
+- クルーが送る前にフックで点検し、通らなければ送信を止められるようになりました。
+- クルーの定期確認で、長いチェックリストの末尾まで読み取るようになりました。
+- SlackのDM内のスレッドを、同じクルーの会話で扱うようになりました。
+- Slackで人がアプリ経由で送ったメッセージを、ボットの発言と誤認する問題を修正しました。
+- DiscordのDM送信が拒否された際、接続の権限不足と区別して理由番号を返すようになりました。
+- Discordのボタン操作が応答期限を過ぎても、届いた操作を処理できるようになりました。
+- Chatworkのクルー初期設定で、既存のコンタクトからオーナーを選べるようになりました。
+- 古い送信結果未確認の項目が、その後のオーナー依頼を妨げる問題を修正しました。
+- 同じコンピューターのクルー間メッセージで、送り主のクルーIDを確認できるようになりました。
+- 作業中の会話の末尾に、現在の処理が分かる進行状況を表示するようになりました。
+- 追加の指示への応答待ちでも、実行中のターンを停止できるようになりました。
+- Claude・Codexが18分間無出力になった場合に終了し、次の発言で同じ会話へつなぎ直せるようになりました。
+- アカウント切替で中断された自動実行を、途中で完了扱いにする問題を修正しました。
+- Claudeのサインイン状態を設定とチャットで揃え、サインイン後も未サインイン通知が残る問題を修正しました。
+- 新しいタスクのアカウント一覧で、サインインのないデフォルト候補を表示しないようになりました。
+- Antigravityのクルーで、思考レベルに対応しないモデルの設定を修正しました。
+- 設定のエージェント関連の項目を「ハーネス」に揃え、使用するハーネスを選びやすくしました。
+- Askの画像を大きく表示し、拡大したまま前後の画像へ移れるようになりました。
+- Askの動画を拡大・縮小した際に再生位置を引き継ぎ、二重再生を防ぐようになりました。
+- Askの選択肢に付けた縦長のHTMLを、最後まで読めるようになりました。
+- 再起動時に、未回答のAskのウィンドウを復元する処理を修正しました。
+- Markdownプレビューの表で短い列が潰れないようにし、狭い画面では横にスクロールできるようにしました。
+- 回答を表示している最中のMarkdown描画を軽くしました。
+- バックグラウンド処理の一覧が会話の表示領域を圧迫しないようにしました。
+- Macのメモリ不足通知を見直し、Cockpitの増加が小さい場合には表示しないようにしました。
+- macOSで終了処理中にターミナルの通知が届くとアプリが異常終了する問題を修正しました。
+
+</details>
+
 ## v5.2.6 — 2026-12-05
 
 **Type:** patch · **Platforms:** macOS, Linux
