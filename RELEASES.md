@@ -9,45 +9,45 @@ English is the primary language for these generated release notes. Download the 
 **Type:** minor · **Platforms:** macOS
 
 - Added Stats in Settings to view usage for this year, a month, or all time.
-- Choose multi-session conversations per place or a single shared conversation for each Crew.
-- Crew sessions now appear inside the Crew screen, which remembers the last conversation you opened.
-- Resize the Crew session list and drag its edge to collapse or expand it.
-- Pin Crew sessions in the session list.
-- Start new Crew conversations that stay within Cockpit and do not send to external chats.
-- Close or start over individual Crew sessions.
-- Starting over a Crew now resets only its main conversation and preserves place sessions.
-- Copy a Crew session ID from its menu.
-- Send messages through the CLI to a specific Crew session on another computer.
+- Added a choice of conversations per place or a single shared conversation for each Crew.
+- Changed Crew sessions to appear inside the Crew screen and remember the last conversation opened.
+- Added resizing of the Crew session list and dragging its edge to collapse or expand it.
+- Added pinning of Crew sessions in the session list.
+- Added new Crew conversations that stay within Cockpit and do not send to external chats.
+- Added closing and restarting of individual Crew sessions.
+- Changed Crew restarts to reset only the main conversation and preserve place sessions.
+- Added copying of a Crew session ID from its menu.
+- Added CLI messaging to a specific Crew session on another computer.
 - Added a Memory tab to Crew settings.
-- Schedule nightly or weekly memory tidying for Claude Crews, with an option to undo it.
-- Crews and their child tasks now keep memory in the Crew home instead of using Claude or Codex automatic memory.
-- Crews can now open a direct message to one person and send it.
-- Crews now require destination confirmation before sending outside the place where a request arrived.
-- Use a hook to check Crew messages before sending and block messages that fail the check.
-- Crew periodic checks now read long checklists through to the end.
-- Threads within a Slack DM now stay in the same Crew conversation.
+- Added nightly or weekly memory tidying for Claude Crews, with an option to undo it.
+- Changed Crews and their child tasks to keep memory in the Crew home instead of using Claude or Codex automatic memory.
+- Added opening and sending a direct message to one person from a Crew.
+- Added destination confirmation before a Crew sends outside the place where a request arrived.
+- Added a hook to check Crew messages before sending and block messages that fail the check.
+- Fixed Crew periodic checks to read long checklists through to the end.
+- Changed threads within a Slack DM to stay in the same Crew conversation.
 - Fixed Slack messages sent by people through apps being mistaken for bot messages.
-- Discord DM refusals now retain the error code and are distinguished from connection permission errors.
-- Discord button interactions can now be processed even when they arrive after the response deadline.
-- Choose an existing Chatwork contact as the owner during Crew setup.
+- Improved Discord DM refusal errors to retain the error code and distinguish them from connection permission errors.
+- Improved Discord button handling to process interactions even after the response deadline.
+- Added selection of an existing Chatwork contact as the owner during Crew setup.
 - Fixed old unconfirmed deliveries blocking later owner requests.
-- Messages between Crews on the same computer now identify the sending Crew.
-- Active conversations now show the current activity beneath the latest output.
-- Stop an active turn even while an additional instruction is awaiting a response.
-- Stalled Claude and Codex turns now end after 18 minutes without output and can reconnect to the same conversation on your next message.
+- Added the sending Crew ID to messages between Crews on the same computer.
+- Added current activity beneath the latest output in active conversations.
+- Fixed stopping an active turn while an additional instruction is awaiting a response.
+- Changed stalled Claude and Codex turns to end after 18 minutes without output and reconnect to the same conversation on the next message.
 - Fixed Autorun tasks being marked complete when interrupted by an account switch.
-- Aligned Claude sign-in status between Settings and chat and fixed signed-out notices remaining after sign-in.
-- New tasks no longer list default accounts confirmed to be signed out.
+- Fixed inconsistent Claude sign-in status between Settings and chat and signed-out notices remaining after sign-in.
+- Removed default accounts confirmed to be signed out from the account list for new tasks.
 - Fixed Crew settings for Antigravity models without thinking levels.
-- Renamed agent settings to Harnesses and made enabled harnesses easier to choose.
-- View Ask images at a larger size and move between images while enlarged.
-- Ask videos now keep their playback position when enlarged or restored, preventing duplicate playback.
-- Tall HTML attached to Ask choices can now be read in full.
+- Changed agent settings to Harnesses and made enabled harnesses easier to choose.
+- Added larger Ask images and navigation between images while enlarged.
+- Fixed Ask videos losing their playback position when enlarged or restored and playing twice.
+- Fixed tall HTML attached to Ask choices being cut off before the end.
 - Fixed restoring unanswered Ask windows after restarting Cockpit.
-- Markdown preview tables now keep short columns readable and scroll horizontally on narrow screens.
+- Improved Markdown preview tables to keep short columns readable and scroll horizontally on narrow screens.
 - Reduced Markdown rendering work while responses are streaming.
-- Adjusted the background process panel to preserve conversation space.
-- Refined Mac memory pressure notices so they do not appear for small increases in Cockpit memory use.
+- Improved the background process panel to preserve conversation space.
+- Improved Mac memory pressure notices to avoid showing them for small increases in Cockpit memory use.
 - Fixed a macOS crash caused by terminal notifications during app shutdown.
 
 <details>
