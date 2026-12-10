@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.3.0 — 2026-12-09
 
-**Type:** minor · **Platforms:** macOS
+**Type:** minor · **Platforms:** macOS, Linux
 
 - Added Stats in Settings to view usage for this year, a month, or all time.
 - Added a choice of conversations per place or a single shared conversation for each Crew.
