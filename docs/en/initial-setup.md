@@ -52,7 +52,7 @@ Importing reads the original session files locally without changing or deleting 
 
 If you have no Crew yet, finishing the last step makes Cockpit create one Assistant Crew and open its conversation. The first exchange with the Assistant, how to decide its role, and what happens when no Assistant is created or it cannot be created are explained in [Create your first Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-first).
 
-Including stopped Crews, you can create one Crew for free, and the Assistant is that one. Creating more requires an AGI Lab membership. To start from a task instead, go to [Your first task](https://agi-labo.com/en/tools/cockpit/docs/first-task).
+Including stopped Crews, you can create up to 3 Crews for free, and the Assistant counts as one of them. A fourth or more requires an AGI Lab membership. To start from a task instead, go to [Your first task](https://agi-labo.com/en/tools/cockpit/docs/first-task).
 
 
 The Assistant’s home needs Git. If Git is unavailable, this step explains what is missing and keeps **Error details** available. On macOS, **Install developer tools** requests Apple’s tools, including Git; you complete the macOS confirmation and installation yourself. If the problem is another missing Git installation, **Open Git installation instructions** opens the [official macOS guide](https://git-scm.com/install/mac). On Windows, **Open the Git installation page** opens the [official Windows page](https://git-scm.com/install/windows). On Linux, the instructions open the [official Linux guide](https://git-scm.com/install/linux). Cockpit does not download an installer or run winget or sudo. You do not need a GitHub account or GitHub CLI.

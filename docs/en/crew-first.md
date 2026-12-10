@@ -14,7 +14,7 @@ When you finish these steps, you will have one Crew and can talk with it inside 
 | [Create one from the New Task screen](#create-one-from-the-new-task-screen) | When you want to decide a role and create a Crew |
 | [Turn a task into a Crew](#turn-a-task-into-a-crew) | When you want an ongoing task to take on a role as it is |
 
-If you are not an AGI Lab member, you can create only 1 Crew. Stopped Crews count too. For what a Crew is, see [What is a Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-about).
+If you are not an AGI Lab member, you can create up to 3 Crews. Stopped Crews count too. For what a Crew is, see [What is a Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-about).
 
 ## Create an Assistant in first-run setup
 

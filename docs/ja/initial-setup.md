@@ -52,7 +52,7 @@ Claude Code、Codex、Grok BuildのネイティブUIは、未認証でタスク�
 
 クルーがまだいない場合は、最後の手順を終えると、Cockpitが秘書のクルーを1体作り、秘書の会話が開きます。秘書との最初のやり取りと役割の決め方、秘書を作らない場合と作れなかった場合は、[最初のクルーを作る](https://agi-labo.com/tools/cockpit/docs/crew-first)で説明しています。
 
-停止中を含め、無料で作れるクルーは1体で、秘書がその1体になります。追加作成にはAGIラボ会員資格が必要です。タスクから始める場合は[最初のタスク](https://agi-labo.com/tools/cockpit/docs/first-task)へ進みます。
+停止中を含め、無料で作れるクルーは3体までで、秘書もその1体に数えます。4体目からはAGIラボ会員資格が必要です。タスクから始める場合は[最初のタスク](https://agi-labo.com/tools/cockpit/docs/first-task)へ進みます。
 
 
 秘書のホームを管理するには Git が必要です。利用できない場合は、この場所に不足理由と「エラーの詳細」が表示されます。Mac の「開発用ツールをインストール」は、Git を含む Apple のツールの導入を要求します。macOS の確認とインストールはご本人が行ってください。それ以外の Git 不足では「Git の導入方法を開く」から [Mac の公式案内](https://git-scm.com/install/mac)へ進みます。Windows の「Git の導入ページを開く」は [Windows の公式ページ](https://git-scm.com/install/windows)、Linux の案内は [Linux の公式手順](https://git-scm.com/install/linux)を開きます。インストーラーの自動ダウンロードや winget、sudo の実行はしません。GitHub アカウントや GitHub CLI は不要です。

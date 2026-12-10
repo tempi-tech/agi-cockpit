@@ -10,12 +10,12 @@ You can split Crews by role. Crews can talk to each other both inside Cockpit an
 
 ## How many Crews you can create
 
-AGI Cockpit's local features are free (up to 1 Crew). With an AGI Lab membership, there is no limit.
+AGI Cockpit's local features are free (up to 3 Crews). With an AGI Lab membership, there is no limit.
 
 - **Stopped Crews count too**
 - **Crews created by a Crew count too**
-- When continuing locally because AGI Lab cannot be reached, the limit is also 1 unless membership was confirmed within the last 24 hours
-- When you reach the limit, a notice beginning with "Without an AGI Lab membership, you can have up to 1 Crew, including stopped ones." appears when you try to create one
+- When continuing locally because AGI Lab cannot be reached, the limit is also 3 unless membership was confirmed within the last 24 hours
+- When you reach the limit, a notice beginning with "Without an AGI Lab membership, you can have up to 3 Crews, including stopped ones." appears when you try to create one
 - Only creating is blocked. **Crews you already have keep working, however many there are.** Starting and stopping them work as usual
 - If you delete one of your current Crews, you can create one again
 
