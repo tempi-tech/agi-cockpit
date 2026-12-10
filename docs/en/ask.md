@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -95,7 +95,7 @@ Formatting changes only the display. Stored text, choice values, and the answer 
 
 An agent can place images, video, audio, and HTML within the summary, individual questions, or choice descriptions, and attach one item to each choice. On Desktop, choices with attached items form cards that arrange themselves to fit the available width. Clicking a card or its image selects the choice; the separate enlarge button opens an image without selecting it. Media controls and links do not select a choice or submit an answer.
 
-In 5.2.3, the PWA also displays named images, video, and audio at their specified positions in the text or choice cards. Unplaced media remains in the top strip. If an HTML explanation appears clipped on a phone, review it in the Desktop Ask window or Ask side panel before answering.
+In 5.2.3, the PWA also displays named images, video, and audio at their specified positions in the text or choice cards. Unplaced media remains in the top strip. Scroll the display area to read tall HTML explanations to the end.
 
 For CLI authors, register a file with `--media <path> --media-ref <name>` or HTML with `--html-file <path> --html-ref <name>`. In the summary, question, or choice description, join `![description]` directly to `(ask-media:name)` or `(ask-html:name)` to place the item. Put `--choice-media <name>` or `--choice-html <name>` after the choice it belongs to. References are case-sensitive; each named item can be placed once, and choice labels cannot contain references. Unplaced media stays in the media strip and unplaced HTML follows the explanation. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for limits and validation.
 
@@ -291,6 +291,10 @@ cockpit ask get <ask-id> --host <host-or-alias>
 On Desktop and the PWA, native chat keeps an Ask card showing its answer or closed state; a terminal task has no card. Crew and child-task Asks appear in the Crew conversation. **Close Ask** dismisses an unanswered Ask without resuming the task; the PWA asks for confirmation first.
 
 Discord profile and channel links opened from Desktop use the installed Discord app when available, otherwise the HTTPS URL.
+
+## Enlarge images and videos
+
+Enlarge an Ask image and move to the previous or next image without closing the viewer. Enlarging or shrinking a video keeps its playback position and avoids playing it twice. Scroll tall HTML attached to a choice to read to the end. Inspecting media does not submit an answer.
 
 ## Related pages
 

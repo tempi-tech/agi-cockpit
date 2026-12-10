@@ -4,7 +4,7 @@
 
 クルーをDiscord・Slack・Chatworkにつなぐ手順と、Google Chatの既存接続を新方式に切り替える方法です。ChatworkとGoogle Chatは会員の機能です。
 
-> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
+> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
 
 クルーをDiscord・Slack・Chatwork・Google Chatにつなぐと、そこでクルーに話しかけられます。ChatworkとGoogle ChatはAGIラボの会員の機能です。チャットにつながなくても、Cockpitの中ではクルーと話せます。1体のクルーを、4つ全部につなぐこともできます。
 
@@ -329,6 +329,12 @@ Chatworkの違いは、[Chatworkで届くもの](#chatworkで届くもの)と[Ch
 - **Chatworkには、クルー専用のアカウントが要ります。** クルーは、APIトークンを貼ったアカウントとして話します。自分のアカウントのトークンは貼らないでください
 - **ChatworkのWebhookのイベントは「アカウントイベント」です。** 作る時は、クルーのアカウントでサインインしたままにします
 - Chatworkの接続を外した時は、ChatworkのWebhookも消してください
+
+## Chatworkの既存コンタクトをオーナーにする
+
+初期設定のオーナーの段で、すでにクルーのコンタクトなら「既存のコンタクト」から自分を選べます。新しいコンタクト申請やDMは不要です。コンタクトにいない場合は、上の申請手順を使います。一覧に出るだけでは権限は付きません。
+
+SlackのDM内のスレッドは、DM本体と同じクルーのセッションで扱います。DiscordでDMを拒否された時は、`dm_closed`とDiscordの理由番号（例: 50007）が返ります。接続全体の権限不足とは区別されます。
 
 ## 関連ページ
 

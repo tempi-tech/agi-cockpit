@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.1.1 on 2026-11-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -191,6 +191,22 @@ When you ask the Crew to "start over," it tidies up finished work and brings its
 ## When it hits a usage limit
 
 When the Crew's agent reaches a usage limit, the Crew stops and a notice appears in the conversation in Cockpit. If **Send Asks to the owners by DM** is on, the notice also reaches the owner's Discord, Slack, or Chatwork DM, where the owner can choose how to continue, such as **Continue with another account** or **Wait for the reset**. For details, see [Troubleshooting](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble).
+
+## Choose a session mode
+
+In the Crew's settings, choose **Multi-session (per place)** or **Single session** under **Sessions**. New Crews start with multiple sessions. Crews created before this setting existed keep a single session until you change it.
+
+With multiple sessions, channels, threads, and DMs each have a separate conversation and can receive answers at the same time. Threads inside a DM use that DM's conversation. The main session receives requests from Cockpit, periodic checks, Autoruns, and Cockpit notices. Only the main session writes memory, the role, periodic-check rules, and skills. Place sessions record work under `work/` and share information through shared notes. Child-task reports and Ask answers return to the session that created them. Place and Cockpit-only sessions stop after an idle hour and resume the same conversation at the next message.
+
+With a single session, messages from every place go to the main session. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
+
+### Open a conversation from the list
+
+In multi-session mode, choose a conversation in the Crew screen's session list. Reopening the Crew returns to the conversation you last opened. Single-session mode opens the main conversation. On Desktop, drag the list's edge to resize, collapse, or expand it. On a narrow screen, open the session list to choose a conversation. A session's menu offers pinning, unpinning, and copying its session ID.
+
+In the multi-session list, **New session** starts a conversation only in Cockpit, without an external chat place. Sending its first message creates it; text in that conversation is not automatically posted outside Cockpit. It uses memory and shared notes like a place session.
+
+**Close this session** keeps the conversation and folds it away in the list. Its next message, Ask answer, or child-task report opens it again. **Start this session over** drops the conversation and starts a new one at the next message, keeping work records, shared notes, and memory. Both stop its current turn immediately. The main session cannot be closed. Starting the whole Crew over replaces only its main conversation and keeps place conversations.
 
 ## Related pages
 

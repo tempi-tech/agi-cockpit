@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -281,6 +281,12 @@ The following words appear in a Crew's reports.
 | `host_unreachable` | Cockpit on the other computer does not respond | Check that the other Cockpit is running and remote access is on |
 
 The full list is in the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew). You can also have the Crew read it and explain.
+
+## An unconfirmed delivery blocks a request
+
+A queue item marked `uncertain` means Cockpit could not confirm delivery. It is never resent automatically. If this item alone causes `owner_request_required`, follow the error's guidance: the owner reviews it in the Crew's queue in Cockpit or the PWA and marks it handled without resending. An item unconfirmed for more than ten minutes no longer affects the authority of later requests. Input that interrupted or steered the running turn still affects that turn until it ends.
+
+For `destination_confirmation_required`, see [destination checks](https://agi-labo.com/en/tools/cockpit/docs/crew-safety). For `sending_check_stopped`, see [sending Hooks](https://agi-labo.com/en/tools/cockpit/docs/hooks).
 
 ## Related pages
 

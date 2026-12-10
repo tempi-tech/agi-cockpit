@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.2.0で2026-11-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -108,7 +108,7 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 
 ## ほかのコンピューター
 
-`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
+`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`、`session list`、`session send`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
 
 | コマンド | すること |
 | --- | --- |
@@ -131,6 +131,25 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 - `cockpit help crew`: クルーのコマンドの正本です。作業の進め方は`cockpit help crew-work`、設定の変え方は`cockpit help crew-settings`、ミッションは`cockpit help crew-missions`にあります
 - [クルーのCLIリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew): `cockpit help crew`と同じ中身をWebで読めます
 - [cockpit CLI](https://agi-labo.com/tools/cockpit/docs/cockpit-cli): CLI全体の考え方と、[ほかのコンピューターのクルー](https://agi-labo.com/tools/cockpit/docs/cockpit-cli#ほかのコンピューターのクルーを確認して依頼する)の説明があります
+
+## セッションと記憶を扱う
+
+```bash
+cockpit crew update <crew> --sessions places
+cockpit crew session list --crew <crew>
+cockpit crew session new --crew <crew> --name 調査 --text "調査を始めて"
+cockpit crew session send <session> --crew <crew> --text "続きを進めて"
+cockpit crew session close <session> --crew <crew>
+cockpit crew session reset <session> --crew <crew>
+cockpit crew memory list <crew>
+cockpit crew memory get <crew> MEMORY.md
+```
+
+`--sessions single`でひとつの会話に戻せます。`<session>`はセッションID、`main`、場所ID、一意な場所名です。Cockpit内だけの会話はIDで指定します。セッションの操作はオーナー側かメインセッションから行います。
+
+別のコンピューターでは`cockpit crew session list --crew <crew> --host <host>`と`cockpit crew session send <session> --crew <crew> --host <host> --text "..."`だけを使えます。接続と権限は上のリモート送信と同じです。存在しないセッションへの送信は失敗し、メインに代送しません。
+
+一人へのDMは`cockpit crew post <crew> --dm <platform:user-id> --text "..."`で開いて送れます。オーナー側か、認証済みのオーナー依頼のターンで使います。Chatworkでは既存コンタクト、Google Chatでは先にクルーへ話しかけた人に限ります。送れない時は`dm_closed`とサービスの理由が返ります。
 
 ## 関連ページ
 

@@ -4,12 +4,14 @@
 
 複数のエージェントアカウントを分離して登録し、Auto、固定アカウント、実行中の切り替え、利用上限からの復旧を使う方法です。
 
-> AGI Cockpit 5.2.2で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
+> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
 
 AGI Cockpitのアカウントプロファイルは、同じエージェントプロバイダーへ複数のログインを分離して登録し、タスク、自動実行、Fleetごとに使い分ける機能です。Claude、Codex、Antigravity、Cursor、Qoder、Grok Buildに対応します。
 
 
-Muse CodeはPC共通の一つのログイン（macOSではKeychain）、または設定の「エージェント → Muse Code」に保存したMeta APIキーを使います。名前付きプロファイル、Auto、アカウント切り替えには対応せず、設定フォルダを変えてもログインを分離できません。認証方法と使用量の鮮度の制約は[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を参照してください。
+Muse CodeはPC共通の一つのログイン（macOSではKeychain）、または設定の「ハーネス → Muse Code」に保存したMeta APIキーを使います。名前付きプロファイル、Auto、アカウント切り替えには対応せず、設定フォルダを変えてもログインを分離できません。認証方法と使用量の鮮度の制約は[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を参照してください。
+
+新しいタスクのアカウント一覧には、サインインのないデフォルト候補を表示しません。Claudeのサインイン状態は設定と会話の案内で共通です。サインイン後は状態を再確認してから続けます。
 
 ## デフォルトと名前付きプロファイルを区別する
 
@@ -32,7 +34,7 @@ cockpit accounts list --agent-type codex
 
 ### Claudeプロファイルの認証方式を選ぶ
 
-設定の「エージェント → Claude Code」で、名前付きプロファイルごとに「認証方式」を選べます。「Claude Code ログイン」はそのプロファイルのサブスクリプション認証を、「Anthropic API key」はそのプロファイル専用のキーを使います。変更はタスクを次に開始・再開するときから適用され、動作中のセッションは現在の認証を維持します。
+設定の「ハーネス → Claude Code」で、名前付きプロファイルごとに「認証方式」を選べます。「Claude Code ログイン」はそのプロファイルのサブスクリプション認証を、「Anthropic API key」はそのプロファイル専用のキーを使います。変更はタスクを次に開始・再開するときから適用され、動作中のセッションは現在の認証を維持します。
 
 方式を明示していないプロファイルは、Claude共通の認証設定を継承します。共通設定がAPIキー方式なら、継承したネイティブUIタスクは共通キーでデフォルトアカウントとして動きます。画面から専用キーを設定するには、一度「Claude Code ログイン」を選んでから「Anthropic API key」を選びます。デフォルトアカウントは引き続き共通設定を使います。
 
@@ -88,7 +90,7 @@ macOSの追加Antigravityアカウントは個別のKeychainにGoogleトーク�
 
 ## サインインの通知に対応する
 
-Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Buildのプロファイルでサインイン切れを検出すると、デスクトップ通知とアプリ内の案内を表示します。すべてのプロファイルが未認証でタスクを作成できない場合も、サインインが必要なことを案内します。対象エージェントと、該当する場合はプロファイル名を確認し、「サインイン」から設定の「エージェント」を開いて、そのアカウントへサインインしてください。再試行前に`cockpit accounts list --agent-type <type>`で`authState: ok`を確認できます。
+Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Buildのプロファイルでサインイン切れを検出すると、デスクトップ通知とアプリ内の案内を表示します。すべてのプロファイルが未認証でタスクを作成できない場合も、サインインが必要なことを案内します。対象エージェントと、該当する場合はプロファイル名を確認し、「サインイン」から設定の「ハーネス」を開いて、そのアカウントへサインインしてください。再試行前に`cockpit accounts list --agent-type <type>`で`authState: ok`を確認できます。
 
 同じ状態の通知は繰り返しません。再サインインに成功すると案内が消え、次の期限切れには再び通知します。利用枠の取得エラーだけを認証切れとは扱いません。AGIラボ会員としてのサインインは別です。[account Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/account)を参照してください。
 

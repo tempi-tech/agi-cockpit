@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -36,7 +36,7 @@ If sign-in fails, follow its displayed reason and select **Try again**. Claude C
 
 If a Claude Code, Codex, or Grok Build Native UI task starts before authentication, task details shows sign-in guidance and retries the first instruction after authentication. Terminal UI and Terminal do not provide this retry flow; complete the CLI sign-in inside the terminal, then resume or recreate the task.
 
-For Muse Code, open **Settings → Agents → Muse Code → Authentication**. Choose **Muse Code login** and **Sign in to Muse Code** to run `muse login` in a terminal, or choose **Meta API key** and save your key. API-key mode cannot start tasks until a key is saved. After authentication, reload models and choose Native UI or terminal UI. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for defaults and permission limits.
+For Muse Code, open **Settings → Harnesses → Muse Code → Authentication**. Choose **Muse Code login** and **Sign in to Muse Code** to run `muse login` in a terminal, or choose **Meta API key** and save your key. API-key mode cannot start tasks until a key is saved. After authentication, reload models and choose Native UI or terminal UI. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for defaults and permission limits.
 
 ## 4. Sign in to AGI Lab
 

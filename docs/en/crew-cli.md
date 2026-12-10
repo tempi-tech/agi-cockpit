@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -108,7 +108,7 @@ Repeat `--tag`, `--add`, or `--remove` for several tags. Exact tag names or tag 
 
 ## Other computers
 
-With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, and `send` can be used. Remote access must be on in the other Cockpit.
+With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, `send`, `session list`, and `session send` can be used. Remote access must be on in the other Cockpit.
 
 | Command | What it does |
 | --- | --- |
@@ -131,6 +131,25 @@ For details, see [Safety and treating people differently](https://agi-labo.com/e
 - `cockpit help crew`: the authoritative source for Crew commands. How work proceeds is in `cockpit help crew-work`, how to change settings is in `cockpit help crew-settings`, and Missions are in `cockpit help crew-missions`
 - [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew): the same content as `cockpit help crew`, readable on the web
 - [Cockpit CLI](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli): the overall approach of the CLI, and an explanation of [Crews on other computers](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli#read-and-message-crews-on-another-computer)
+
+## Sessions and memory
+
+```bash
+cockpit crew update <crew> --sessions places
+cockpit crew session list --crew <crew>
+cockpit crew session new --crew <crew> --name Research --text "Start the research"
+cockpit crew session send <session> --crew <crew> --text "Continue"
+cockpit crew session close <session> --crew <crew>
+cockpit crew session reset <session> --crew <crew>
+cockpit crew memory list <crew>
+cockpit crew memory get <crew> MEMORY.md
+```
+
+Use `--sessions single` to return to one conversation. `<session>` accepts a session ID, `main`, a place ID, or a unique place name. Address a Cockpit-only conversation by its ID. Session commands run from the owner's side or the main session.
+
+On another computer, only `cockpit crew session list --crew <crew> --host <host>` and `cockpit crew session send <session> --crew <crew> --host <host> --text "..."` are supported. They use the remote-send connection and permission rules above. A missing session fails rather than falling back to the main session.
+
+Open and send a one-person DM with `cockpit crew post <crew> --dm <platform:user-id> --text "..."`. It is available from the owner's side or an authenticated owner-request turn. Chatwork requires an existing contact; Google Chat requires the person to have messaged the Crew first. A refused DM returns `dm_closed` with the platform's reason.
 
 ## Related pages
 

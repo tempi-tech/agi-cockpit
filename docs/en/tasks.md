@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -143,7 +143,7 @@ Desktop and PWA task and child-task lists use compact rows with names and status
 
 ## Resume a task stopped by the memory guard
 
-From v4.131.0, macOS offers Off, Notify only, and Notify and stop under Settings → Agents → Common → Memory guard. The default is Notify and stop. It stops one runaway at a time only when memory pressure persists, Cockpit accounts for most of the growth, and exact measurements confirm sustained growth. It does not run on Linux or Windows.
+From v4.131.0, macOS offers Off, Notify only, and Notify and stop under Settings → Harnesses → Common → Memory guard. The default is Notify and stop. It stops one runaway at a time only when memory pressure persists, Cockpit accounts for most of the growth, and exact measurements confirm sustained growth. It does not run on Linux or Windows.
 
 When a test runner or dev server started by a task is responsible, the guard stops that process and its eligible children while the task keeps running. It stops the task when the agent itself is responsible, or another stop is needed for the same task within 30 minutes after a successful stop. It requests termination, then forcibly ends remaining targets after five seconds, interrupting their work. It never stops Terminal tasks, excluded tasks, Cockpit itself, the in-app browser, or shared servers. Use Exclude from memory guard in a task's menu for work intended to use substantial memory.
 

@@ -4,7 +4,7 @@
 
 クルーの返事がない、入力中が消えない、承認で止まる、つながらない、利用上限やメモリガードで止まった時の確かめ方と、よくあるエラーの意味を説明します。
 
-> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-trouble)
+> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-trouble)
 
 まずCockpitでクルーの会話を開きます。ほとんどの理由はそこに出ています。
 
@@ -281,6 +281,12 @@ DMが届かなくても、AskはCockpitで答えられます。クルーが求�
 | `host_unreachable` | ほかのコンピューターのCockpitが答えません | 相手のCockpitが動いていて、リモートアクセスがオンか確かめます |
 
 全部の一覧は、[クルーのCLIリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)にあります。クルーに読んでもらって説明させることもできます。
+
+## 送信結果が未確認の項目で依頼を進められない
+
+キューの項目が`uncertain`なら、届いたか確かめられていません。Cockpitは自動で再送しません。この項目だけが理由で`owner_request_required`になる場合は、エラーの案内に従い、オーナーがCockpitかPWAのクルーのキューで内容を確認して、再送せず対処済みにします。未確認になってから10分を過ぎた古い項目は、その後の依頼の権限判定を妨げません。ただし、実行中のターンへ割り込んだ入力は、そのターンが終わるまで影響します。
+
+送信が`destination_confirmation_required`で止まる時は[宛先確認](https://agi-labo.com/tools/cockpit/docs/crew-safety)、`sending_check_stopped`なら[送信前Hook](https://agi-labo.com/tools/cockpit/docs/hooks)を確認してください。
 
 ## 関連ページ
 

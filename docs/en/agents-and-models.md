@@ -4,7 +4,7 @@
 
 Compare nine agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from nine agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -24,13 +24,13 @@ AGI Cockpit lets you choose from nine agents on the same task creation surface. 
 
 Agent types that depend on an external CLI appear on the creation screen only when Cockpit can detect that CLI. Cockpit and Terminal do not require external agent CLI detection.
 
-## Choose the default agent
+## Choose the default harness
 
-Open **Settings → Agents → Common** and choose **Default agent** from the dropdown. This is the agent initially selected when creating a new task; it does not change an existing task's agent. Shared agent settings are grouped under Common, while provider-specific model and account settings remain under each agent.
+Open **Settings → Harnesses → Common** and choose **Default harness** from the dropdown. This is the agent initially selected when creating a new task; it does not change an existing task's agent. Shared agent settings are grouped under Common, while provider-specific model and account settings remain under each agent.
 
-## Limit the agents in use
+## Limit the harnesses in use
 
-Open **Settings → Agents → Common → Agents in use** to turn each of the nine agents on or off. A turned-off agent is removed from new-chat choices on Desktop, Quick Task, and Remote Access, as well as Smart Routing, chat branching, and the agent-switch menu of an open chat. Cockpit does not start that agent's CLI for model discovery or refresh its saved model list in the background.
+Open **Settings → Harnesses → Common → Harnesses in use** to turn each of the nine agents on or off. A turned-off agent is removed from new-chat choices on Desktop, Quick Task, and Remote Access, as well as Smart Routing, chat branching, and the agent-switch menu of an open chat. Cockpit does not start that agent's CLI for model discovery or refresh its saved model list in the background.
 
 Chats that already use the agent continue to run and show it as their current agent. At least one installed agent must stay on. If you turn off the default agent, the first installed agent that is still on becomes the new default.
 
@@ -152,7 +152,7 @@ Model controls in agent settings, new tasks, and Autoruns show where the list ca
 
 Cockpit has no built-in Muse Code model list. It retrieves the catalog with `model/list` through a connection that opens no session and disables writes and shell commands. Models and reasoning levels appear after authentication. Muse Code's server reads a cached catalog. After sign-in, when you reload models, or when the catalog is built-in or older than 12 hours, Cockpit briefly starts Muse Code's terminal app hidden in an empty temporary folder to refresh it. No prompt is sent and no model is called. A failed refresh keeps Muse Code's available list and retries after 10 minutes.
 
-Contributor models are hidden from model menus by default. Enable **Settings → Agents → Muse Code → Show Contributor models**, or run `cockpit settings set agents.museContributorModelsEnabled true`, to show them. This setting does not change the selected model. Without a chosen model, Native UI uses the catalog's non-contributor default. Native UI enables Contributor mode for a session only when you explicitly select a Contributor model. Wait for Muse Code to finish its current work before switching between standard and Contributor models, including any background checks after a reply. Conversations and code may be used for training under Muse Code's terms; a one-line data-use notice appears in the conversation when the model takes effect.
+Contributor models are hidden from model menus by default. Enable **Settings → Harnesses → Muse Code → Show Contributor models**, or run `cockpit settings set agents.museContributorModelsEnabled true`, to show them. This setting does not change the selected model. Without a chosen model, Native UI uses the catalog's non-contributor default. Native UI enables Contributor mode for a session only when you explicitly select a Contributor model. Wait for Muse Code to finish its current work before switching between standard and Contributor models, including any background checks after a reply. Conversations and code may be used for training under Muse Code's terms; a one-line data-use notice appears in the conversation when the model takes effect.
 
 `cockpit task create --agent-type muse --ui-mode visual --model <id>` and `cockpit task model <id> --model <model-id>` accept an unlisted Muse Code model ID. Cockpit passes it through and posts a notice; Muse Code reports an error on the next message if it cannot serve it. Unlisted models use Muse Code's default reasoning level and `task model` rejects an explicit `--effort` for them. For a listed model, an unsupported level falls back to that model's default; a model without levels runs without an effort. Muse Code has no service-tier selector, custom system-prompt selector, Goal, or external-session import.
 
@@ -186,7 +186,7 @@ When you choose Auto or a fixed account at task creation, Cockpit saves that sel
 
 An invalid credential appears as **Session expired** and `authState: expired`; Auto and the Fleet pre-run check exclude it. An expired Grok Build access token with a refresh token remains selectable with `authState: ok` and is renewed when the next task starts. Signing in again clears the cached verdict and refreshes authentication and usage state.
 
-Muse Code has no named profiles. Muse Code keeps one login per computer — on macOS in a single Keychain item — so separate configuration folders cannot keep two Muse Code logins apart, and Cockpit does not offer Auto or account switching for it. Choose the sign-in method under **Settings → Agents → Muse Code**: **Muse Code login** (the default) uses the account signed in with `muse login`, which the settings page can open in a terminal; **Meta API key** passes a key that Cockpit stores encrypted (`agents.credential.meta`). With Muse Code login, Cockpit does not pass a `META_API_KEY` inherited from its own environment to the native UI. The terminal UI runs inside your login shell, so a `META_API_KEY` exported by shell startup files can still reach Muse Code there.
+Muse Code has no named profiles. Muse Code keeps one login per computer — on macOS in a single Keychain item — so separate configuration folders cannot keep two Muse Code logins apart, and Cockpit does not offer Auto or account switching for it. Choose the sign-in method under **Settings → Harnesses → Muse Code**: **Muse Code login** (the default) uses the account signed in with `muse login`, which the settings page can open in a terminal; **Meta API key** passes a key that Cockpit stores encrypted (`agents.credential.meta`). With Muse Code login, Cockpit does not pass a `META_API_KEY` inherited from its own environment to the native UI. The terminal UI runs inside your login shell, so a `META_API_KEY` exported by shell startup files can still reach Muse Code there.
 
 Antigravity login is delegated to `agy acp --login`. Cockpit retains macOS profile Keychain isolation checks and noncredential shared settings, without reading or reinjecting provider credentials. Windows and Linux use the default account only. See [Accounts and Auto](https://agi-labo.com/en/tools/cockpit/docs/accounts) for migration and platform limits.
 
@@ -208,7 +208,7 @@ Supported native UI agents can resume a saved session. A Terminal task cannot re
 
 Provider quota usage and limits appear only when the runtime reports current values. Muse Code has no remaining-quota query; it reports its five-hour and weekly usage only while it answers. Cockpit shows the newest report from a Muse Code native-UI conversation with the time it was received, marks it stale after 15 minutes, and does not show a window once its reset time has passed. A report is shown only while Muse Code uses the account or API key it came from. A pay-as-you-go Muse Code account has no such windows, so none appear. Conversations in Muse Code's terminal app or in a terminal-mode task are not counted. Do not treat an authentication requirement, retrieval failure, or stale update as zero remaining usage.
 
-Codex usage checks use the Codex command configured under **Settings → Agents**. Check that setting when using a custom executable or wrapper.
+Codex usage checks use the Codex command configured under **Settings → Harnesses**. Check that setting when using a custom executable or wrapper.
 
 For Claude, Desktop and the CLI can show the unused limit-reset count and expiration dates. Desktop, the PWA, and the CLI can show this month's extra-usage spend and monthly limit. Both appear only when Claude reports them and are separate from regular quota windows. See [Accounts and Auto](https://agi-labo.com/en/tools/cockpit/docs/accounts#check-remaining-quotas) for omission rules and CLI fields.
 

@@ -4,7 +4,7 @@
 
 Learn what the Crew rules can and cannot stop, two ways to treat people differently, the terms of AI services, and what to tell the people in the chat.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-safety)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-safety)
 
 **The Crew rules are there to prevent mistakes. They are not a security boundary.**
 
@@ -91,7 +91,7 @@ There is no setting that changes permissions per person. There are two ways to t
 | Effort | Little | More. Each also needs its own chat app |
 | People who may talk to it | Same | Separate |
 | Place it works and approval mode | Same | Separate |
-| Session and memory | Same. Not separated per person | Separate |
+| Session and memory | Memory is shared. Conversations can be separated by place | Separate |
 | How it takes effect | As instructions. They may be broken | Separated by settings. However, the OS user is the same |
 | Good for | Handling where a slip is not a problem, such as how to reply | When you really want to separate what information is shown or what is entrusted |
 
@@ -151,6 +151,12 @@ Chatwork takes a different path from the other chats.
 - When you disconnect or delete the Crew, the receiving settings at AGI Lab are also deleted. Delete the Chatwork webhook on the Chatwork side
 
 For details, see [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#chatwork-connections-and-data-flow).
+
+## Confirm a destination outside the request's place
+
+When a task posts, replies, or edits somewhere other than the chat place that started its turn, or the turn did not start from a chat, Cockpit first stops it with `destination_confirmation_required` and identifies the source and destination. The agent checks the destination and, when correct, repeats the command with `--confirm-destination`. This is an agent destination check; it does not require a human Ask approval every time or broaden existing sending permissions.
+
+[Hooks](https://agi-labo.com/en/tools/cockpit/docs/hooks) can also check message content before sending. Both safeguards help prevent mistakes in Cockpit's sending path. They are not a security boundary against other processes running as the same OS user.
 
 ## Related pages
 

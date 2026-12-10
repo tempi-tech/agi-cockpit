@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, or Chatwork, and switch an existing Google Chat connection to the new method. Chatwork and Google Chat require membership.
 
-> Verified with AGI Cockpit 5.2.0 on 2026-11-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, or Google Chat to talk to it there. Chatwork and Google Chat require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all four.
 
@@ -329,6 +329,12 @@ How Chatwork differs is summarized in [What reaches the Crew in Chatwork](#what-
 - **Chatwork needs an account just for the Crew.** The Crew talks as the account whose API token you pasted. Do not paste the token of your own account
 - **The Chatwork webhook event is "Account event".** Stay signed in as the Crew's account when you create it
 - When you disconnect Chatwork, delete the Chatwork webhook too
+
+## Choose an existing Chatwork contact as owner
+
+At the owner step of initial setup, choose yourself from **Existing contacts** if you are already a contact of the Crew's account. No new contact request or DM is needed. Otherwise, use the request procedure above. Appearing in the list does not itself grant permission.
+
+Slack threads inside a DM use the same Crew session as the DM itself. When Discord refuses a DM, `dm_closed` includes Discord's reason code, such as 50007, separately from a connection-wide permission failure.
 
 ## Related pages
 

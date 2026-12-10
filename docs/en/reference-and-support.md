@@ -4,7 +4,7 @@
 
 Troubleshoot task state, settings, storage, agent authentication, Fleet, Remote Access, Browser Identities, and App Surface.
 
-> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
 
 Use this reference to read current state accurately and isolate a problem to a small boundary. First record the task, agent, target connection, operating system, and app version, then follow the relevant recovery path.
 
@@ -23,7 +23,7 @@ Common `waitingReason` values include `turn_complete`, `permission`, `question`,
 
 ## Settings and shortcuts
 
-The application menu at bottom left opens appearance, notifications, shortcuts, agents, setup, skills, Browser Identities, history, Remote Access, and Autorun. The CLI exposes supported settings and constraints through `cockpit settings list` and `cockpit settings describe`.
+The application menu at bottom left opens appearance, notifications, shortcuts, harnesses, setup, skills, Browser Identities, history, Remote Access, and Autorun. The CLI exposes supported settings and constraints through `cockpit settings list` and `cockpit settings describe`.
 
 Choose **View → Reload Window** from the Desktop application menu to reload only the renderer without stopping agents or the main process. Cockpit restores the selected task, unsent composer drafts for each task, and the right-side panel that was open for the selected task. Cmd/Ctrl+R is intentionally unassigned, so run this operation from the menu.
 
@@ -170,3 +170,9 @@ Collect reproduction steps, expected and actual results, AGI Cockpit version, OS
 Remove tokens, cookies, sign-in links and secrets, personal names in local paths, and secret file content. Check [Release notes](https://agi-labo.com/en/tools/cockpit/docs/releases) for an already published fix, then report the problem in the AGI Cockpit GitHub Issues.
 
 When signed in to AGI Lab, you can also send an AGI Cockpit bug report or feature request directly to staff with `cockpit feedback send --kind bug --title "Short title" --stdin` (use `--kind request` for a request). Pipe the report body through stdin. This is local-only, sends immediately without a confirmation dialog, and accepts no attachments. Review the [feedback data boundaries](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#send-feedback-to-agi-lab) before sending. `inbox` and `get` are staff-only; they are not a personal sent-report list.
+
+## View Stats
+
+Open **Settings → Stats** to review the current year, a month, or all time. It counts tasks, the share created by AI, harnesses and models used, Crews, answered Asks, and activity by hour. Work inside Cockpit is counted separately from Claude Code and Codex conversations recorded outside Cockpit on this computer. Older periods may be undercounted when records no longer remain. These counts are separate from provider usage limits and billing.
+
+Read them with `cockpit stats`, `cockpit stats --month 2026-12`, or `cockpit stats --all`. Stats is local-only and does not support `--host`. The first reading can take about 20 seconds. Open the screen with `cockpit open settings stats`. Turn on `stats.hideNames` to hide Crew and model names in Stats. See the [Stats reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats) for returned data and coverage.

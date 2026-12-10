@@ -4,7 +4,7 @@
 
 Run actions in response to task completion, Asks, and hotkeys, and learn how to configure Hooks and inspect their run history.
 
-> Verified with AGI Cockpit 4.123.0 on 2026-11-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/hooks)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/hooks)
 
 Hooks automatically run a registered action when something happens in Cockpit, such as a task completing or an Ask being created. Each Hook saves a rule: when this event happens, run this action. A hotkey can also trigger a Hook.
 
@@ -103,6 +103,14 @@ If a Hook does not run, check that it is enabled and that the event and filters 
 Registered actions run with your local permissions, independently of the agent's approval mode. Register commands and scripts whose behavior you have checked. All Hooks commands support `--host <host-or-alias>`. The target must have member-only Remote Access enabled. Remote registration and testing execute shell code on the target computer. Remote Hooks authenticate like remote tasks: a computer on the same tailnet with the same Tailscale owner needs no token, and other connections need a paired bearer token. In Tailscale-only mode, connections that are neither a Tailscale peer nor loopback are refused. Script paths and directory filters refer to the target computer.
 
 Cockpit waits at most five seconds for `app.quit` actions. Do not use them for long work that must finish before exit. Event chains have execution limits; when a Hook starts another task, narrow its filters to avoid repeatedly triggering itself.
+
+## Check a Crew's message before sending
+
+A Hook for `crew.message.sending` checks a message before it leaves. It can check Crew posts, replies, edits, sends from Crews or their children to other Crews, Ask creation and updates, and Ask DMs to owners. Sending proceeds only when every matching Hook exits 0. A nonzero exit, timeout, or missing script stops sending with `sending_check_stopped` and a reason. When an Ask DM is stopped, the Ask remains in Cockpit.
+
+Read `crew`, `message`, and `to` from stdin JSON, and filter by fields such as `crew.id`, `message.kind`, or `to.place`. This event cannot be combined with other events or use debounce. Attachments are checked by filename only; image and file contents are not inspected. Messages the owner sends from Cockpit's screens and Cockpit's own notices are excluded.
+
+This helps prevent mistakes and is not a security boundary. It does not guarantee that an agent with local permissions cannot bypass it. See the [Hooks reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/hooks#checks-before-a-crew-sends) for configuration and the full payload.
 
 ## Related pages
 

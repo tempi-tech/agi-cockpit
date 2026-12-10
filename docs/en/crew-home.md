@@ -4,7 +4,7 @@
 
 Learn which files are in a Crew's home folder, who changes what, what happens when something is deleted, and how to ask a Crew to remember things.
 
-> Verified with AGI Cockpit 5.2.1 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-home)
 
 Each Crew has its own home folder. Its role, memory, work records, and Missions are kept there. Even after its session starts over, the Crew reads its home and continues.
 
@@ -128,6 +128,18 @@ At first, the Crew works in its home. You can choose a project under **Works in*
 If you set the place it works to somewhere inside a Crew's home, Cockpit warns you, because it would mix with other Crews' instructions and memory. **Move back to its home** returns it to its home.
 
 **The home is not a sandbox.** There is no guarantee that the Crew will not touch files outside its home. For details, see [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
+
+## Read and tidy memory in settings
+
+The Crew's **Memory** settings tab shows its index, memory files, shared notes, and tidy results. This view is read-only; ask the Crew to change or remove a memory.
+
+For Crews and their child tasks, Cockpit disables automatic loading and generation of Claude Code auto memory and Codex memories, keeping memory in the Crew's home. This does not prevent explicitly requested saves through ordinary file tools. User and ancestor `CLAUDE.md` files and the user's `~/.codex/AGENTS.md` still apply.
+
+**Memory tidy** is off by default. Crews using Claude can choose nightly or weekly. It runs between 3 and 8 a.m. on this computer after new conversation activity, only while all Crew sessions and child tasks are idle. A missed night is caught up after waking. Weekly runs require at least seven days since the last tidy.
+
+It uses the Crew's own Claude and model without tools for up to ten minutes to tidy duplicate or expired memories. It adds no new memories, rules, or permissions. Preview without changes or run a tidy now from the tab. Changes are committed separately in the home's Git and announced only inside Cockpit. They are not sent to connected chats. New messages or setting changes cancel proposals that have not been applied. Three consecutive failed normal runs turn tidying off and leave the reason visible.
+
+**Undo** reverts the most recent recorded tidy. If later changes conflict, it identifies the files without overwriting them. See the [Crew memory reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew-memory) for CLI details.
 
 ## Related pages
 

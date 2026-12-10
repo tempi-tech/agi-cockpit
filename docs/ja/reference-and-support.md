@@ -4,7 +4,7 @@
 
 タスク状態、設定、保存場所、エージェント認証、Fleet、Remote Access、Browser Identity、App Surfaceの代表的なトラブル解決手順です。
 
-> AGI Cockpit 5.1.2で2026-11-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
+> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
 
 現在の状態を正確に読み、問題を小さな境界へ切り分けるためのReferenceです。最初にタスク、エージェント、接続先、OS、アプリバージョンを確認し、その後に該当する復旧手順へ進みます。
 
@@ -23,7 +23,7 @@
 
 ## 設定とショートカット
 
-画面左下のアプリメニューから、外観、通知、ショートカット、エージェント、セットアップ、スキル、Browser Identity、履歴、Remote Access、自動実行を開けます。CLIでは`cockpit settings list`と`cockpit settings describe`で公開設定と値の制約を確認できます。
+画面左下のアプリメニューから、外観、通知、ショートカット、ハーネス、セットアップ、スキル、Browser Identity、履歴、Remote Access、自動実行を開けます。CLIでは`cockpit settings list`と`cockpit settings describe`で公開設定と値の制約を確認できます。
 
 Desktopのアプリケーションメニューで「View」→「ウィンドウを再読み込み」を選ぶと、エージェントやメインプロセスを止めずに表示だけを読み直せます。選択中のタスク、タスクごとの未送信入力、選択中タスクで開いていた右サイドパネルは復元されます。誤操作を避けるためCmd/Ctrl+Rには割り当てられていないので、メニューから実行します。
 
@@ -84,7 +84,7 @@ AGIラボとエージェント提供元のサインインは別です。AGIラ�
 
 1. 「設定」→「更新」の「エージェント CLI」で、対象CLIのインストール済み版、最新版、更新状態を確認します。「確認」で再取得し、更新がある場合は「CLI を更新」を実行します。
 2. `cockpit setup agent status <agent>`でコマンド、インストール済み版、利用可能な最新版、`updateAvailable`を確認します。このコマンドは状態を読むだけで、更新は実行しません。
-3. 設定の「エージェント」で起動コマンド、UIモード、アカウントの認証状態を確認します。
+3. 設定の「ハーネス」で起動コマンド、UIモード、アカウントの認証状態を確認します。
 4. ネイティブUIの候補取得が失敗している場合、モデルや推論設定を固定せず、接続と認証を復旧して再取得します。
 5. Terminal UIではネイティブUIのログイン案内を利用できないため、ターミナル内で対象CLIの認証を完了します。
 
@@ -170,3 +170,9 @@ Cockpitが止まったり応答しなくなったりした時は、その状態�
 token、Cookie、サインイン用のリンクや秘密情報、ローカルの個人名、秘密のファイル内容は除去してください。既知の修正が公開済みか[バージョン履歴](https://agi-labo.com/tools/cockpit/docs/releases)を確認してから、AGI CockpitのGitHub Issueへ報告します。
 
 AGIラボにサインインしている場合は、`cockpit feedback send --kind bug --title "短い件名" --stdin` でCockpitの不具合をスタッフへ直接送れます。要望は `--kind request` を使い、本文は標準入力から渡します。ローカル専用で、確認画面なしにすぐ送信し、添付は使えません。送信前に[フィードバックのデータ範囲](https://agi-labo.com/tools/cockpit/docs/security-and-data#agiラボへ不具合要望を送る)を確認してください。`inbox` と `get` はスタッフ専用で、自分の送信履歴ではありません。
+
+## 統計を見る
+
+「設定」→「統計」で今年・月・全期間の利用状況を確認できます。タスク数、AIが作った割合、使ったハーネスとモデル、クルー、回答したAsk、時間帯などを集計します。Cockpit内の作業と、このコンピューターに記録されたCockpit外のClaude Code・Codexの会話を分けて数えます。残っている記録が少ない過去の期間は、実際より少なくなることがあります。利用枠や請求額の表示とは別です。
+
+CLIでは`cockpit stats`、`cockpit stats --month 2026-12`、`cockpit stats --all`で読めます。ローカル専用で、`--host`は使えません。初回は記録の読み取りに約20秒かかる場合があります。`cockpit open settings stats`で画面を開けます。`stats.hideNames`をオンにすると、統計のクルー名とモデル名を隠します。返す情報と集計範囲は[Statsリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)を参照してください。

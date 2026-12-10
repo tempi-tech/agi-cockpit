@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -178,7 +178,7 @@ From the CLI, `cockpit task retry-start <id>` reuses the saved instruction or Te
 
 When Claude, Codex, Antigravity, Cursor, or Grok Build reports an error that may indicate a service incident, such as a 404, 5xx response, or gateway timeout, the error surface links directly to that provider's status page. Cockpit does not show this link for authentication, usage-limit, quota, rate-limit, or billing errors; follow the on-screen sign-in, account-switching, or wait guidance instead.
 
-When a Grok Build, Cursor, or Qoder Native UI turn sends no response for 18 minutes while it is not waiting on an approval, question, background operation, or tool call, Cockpit stops it and reports `runtime_error` with reason `stalled`. The task no longer remains running indefinitely, and the next message restarts its session. Cockpit also stops a single turn at the 12-hour limit and restarts the session on the next message.
+When a Claude, Codex, Grok Build, Cursor, or Qoder Native UI turn sends no response for 18 minutes while it is not waiting on an approval, question, background operation, or tool call, Cockpit stops it and reports `runtime_error` with reason `stalled`. The task no longer remains running indefinitely, and the next message restarts its session. Cockpit also stops a single turn at the 12-hour limit and restarts the session on the next message.
 
 Antigravity uses the shared ACP stall limits: 18 minutes without activity while no approval or tool is pending, and a 12-hour turn limit. A timeout stops the session; inspect outstanding work before continuing.
 
@@ -245,6 +245,10 @@ cockpit task wait <id> --since <seq>
 Use `--stdin` or `--text-file` for multiline or shell-sensitive content. `task wait` returns a saved report or the next report after the sequence; it never injects instructions into another task.
 
 `progress` in `task get` includes `lastRuntimeEventAt` for the latest runtime event, `turnStartedAt` and `turnElapsedMs` for the current turn, and `turnToolCallCount`. For a long turn, use this runtime progress instead of `lastActivityAt`, which does not move while the task is visible, or CPU usage.
+
+## Progress and stopping a turn
+
+While work is running, a progress indicator at the end of the conversation shows the current activity. You can stop the active turn while waiting for a response to a follow-up instruction too. After stopping, check the conversation and send any instructions still needed.
 
 ## Related pages
 

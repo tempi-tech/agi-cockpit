@@ -4,12 +4,14 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.2.2 on 2026-12-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
 
-Muse Code uses one shared login per computer (Keychain on macOS) or a Meta API key saved under **Settings → Agents → Muse Code**. It has no named profiles, Auto, or account switching. Changing configuration folders does not isolate its logins. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for authentication and the freshness limits of its reported usage.
+Muse Code uses one shared login per computer (Keychain on macOS) or a Meta API key saved under **Settings → Harnesses → Muse Code**. It has no named profiles, Auto, or account switching. Changing configuration folders does not isolate its logins. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for authentication and the freshness limits of its reported usage.
+
+The new-task account list hides default candidates that have no sign-in. Claude sign-in status is shared between settings and conversation notices. After signing in, confirm the refreshed state before continuing.
 
 ## Understand default and named profiles
 
@@ -19,7 +21,7 @@ An agent account profile is separate from a Browser Identity. An account profile
 
 ## Create and sign in to a profile
 
-Open the target agent under Settings → Agents, add an account profile, and sign in to it. From the CLI, identify the provider with `--agent-type`.
+Open the target agent under Settings → Harnesses, add an account profile, and sign in to it. From the CLI, identify the provider with `--agent-type`.
 
 ```bash
 cockpit accounts
@@ -30,7 +32,7 @@ cockpit accounts list --agent-type codex
 
 ### Choose authentication for a Claude profile
 
-Under **Settings → Agents → Claude Code**, each named profile has an **Authentication** selector. Choose **Claude Code login** to use that profile's subscription sign-in, or **Anthropic API key** to save a key just for that profile. Changes apply when a task next starts or resumes; an active session keeps its current authentication.
+Under **Settings → Harnesses → Claude Code**, each named profile has an **Authentication** selector. Choose **Claude Code login** to use that profile's subscription sign-in, or **Anthropic API key** to save a key just for that profile. Changes apply when a task next starts or resumes; an active session keeps its current authentication.
 
 A profile with no explicit method inherits the shared Claude authentication setting. If the shared method is API key, that inherited choice runs Native UI tasks as the default account with the shared key. To give the profile its own key in the UI, select **Claude Code login**, then **Anthropic API key**. The default account continues to use the shared setting.
 
@@ -56,7 +58,7 @@ Provide keys only through `--stdin` or `--key-file`, never inline arguments or t
 
 ### Rename a profile
 
-Under Settings → Agents, use the pencil button on a named profile to change its display name. From the CLI, provide the current name or profile ID and the new name:
+Under Settings → Harnesses, use the pencil button on a named profile to change its display name. From the CLI, provide the current name or profile ID and the new name:
 
 ```bash
 cockpit accounts rename work "Work (EU)" --agent-type codex
@@ -86,7 +88,7 @@ On macOS, additional Antigravity accounts keep their Google token in separate Ke
 
 ## Respond to a sign-in notice
 
-For Claude Code, Codex, Antigravity, Cursor, Qoder, and Grok Build profiles, Cockpit shows a desktop notification and an in-app notice when it detects expired sign-in. If task creation fails because every profile is signed out, it also explains that sign-in is missing. The notice identifies the agent and named profile when applicable. Select **Sign in** to open the relevant agent in **Settings → Agents**, then sign in to that account. Confirm `authState: ok` with `cockpit accounts list --agent-type <type>` before retrying.
+For Claude Code, Codex, Antigravity, Cursor, Qoder, and Grok Build profiles, Cockpit shows a desktop notification and an in-app notice when it detects expired sign-in. If task creation fails because every profile is signed out, it also explains that sign-in is missing. The notice identifies the agent and named profile when applicable. Select **Sign in** to open the relevant agent in **Settings → Harnesses**, then sign in to that account. Confirm `authState: ok` with `cockpit accounts list --agent-type <type>` before retrying.
 
 The same state notifies once rather than on every refresh. Successful sign-in clears the notice and allows a later expiry to notify again. A usage-fetch error alone does not mean sign-in expired. AGI Lab membership sign-in is separate; see the [account reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/account).
 
