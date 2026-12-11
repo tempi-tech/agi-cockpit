@@ -8,30 +8,30 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS
 
-- Open all pending Asks from the Ask row in the task list.
-- Hover over a task or Crew session to view and answer its pending Asks.
-- Expand or collapse all Asks together, or open and close each Ask individually.
-- The Dock badge now counts pending Asks and secret requests.
-- Manually open the Ask window even when automatic display is disabled.
-- Rename Crew sessions from the session list or CLI.
-- Archive Crew sessions and restore them to the list without starting an agent.
-- Permanently delete an unneeded Crew session after confirmation.
-- Attach files to the first message in a new Crew session.
-- Read, edit, and delete Crew shared notes through the CLI.
-- Shared notes no longer accumulate automatically whenever a child task finishes.
-- Send messages directly to a session of another Crew on the same computer.
-- Improved profile removal confirmation and the display of reasons removal is blocked.
-- Resolve tasks using an account profile directly in Settings before removing that profile.
+- Added an Ask row in the task list to open all pending Asks.
+- Added hover previews to view and answer pending Asks beside tasks and Crew sessions.
+- Added controls to expand or collapse all Asks while keeping individual controls.
+- Changed the Dock badge to count pending Asks and secret requests.
+- Fixed manual Ask window opening when automatic display is disabled.
+- Added Crew session renaming from the session list and CLI.
+- Added Crew session archiving and restoration without starting an agent.
+- Added permanent Crew session deletion after confirmation.
+- Added file attachments to the first message in a new Crew session.
+- Added CLI commands to read, edit, and delete Crew shared notes.
+- Removed automatic shared-note accumulation when child tasks finish.
+- Added direct messaging to sessions of other Crews on the same computer.
+- Improved profile removal confirmation and explanations when removal is blocked.
+- Added task switching, completion, and deletion in Settings before removing an account profile.
 - Reduced typing and Japanese composition delays in the chat composer when many tasks exist.
 - Fixed Crews remaining stuck when Codex cannot resume a saved conversation.
-- Crew interruptions and Send now work even when older deliveries have an uncertain result.
-- The PWA detects host updates and prompts for a reload when needed.
-- Restore unsent Crew and new-session drafts after reloading the PWA.
-- The PWA send queue starts collapsed to leave more room for the conversation.
-- New Crew sessions appear immediately in a connected PWA without reconnecting.
-- Aligned Crew screen and main-session menus under Crew actions.
-- File names for PWA attachments are no longer included in upload URLs.
-- Aligned Special Thanks card widths and text sizes for easier reading.
+- Fixed Crew interruptions and Send now when older deliveries have uncertain results.
+- Added PWA host-update detection and reload prompts.
+- Added restoration of unsent Crew and new-session drafts after reloading the PWA.
+- Changed the PWA send queue to start collapsed, leaving more room for the conversation.
+- Fixed new Crew sessions appearing late in connected PWA lists.
+- Changed Crew screen and main-session menus to use Crew actions consistently.
+- Removed attachment file names from PWA upload URLs.
+- Improved Special Thanks readability with consistent card widths and text sizes.
 
 <details>
 <summary>日本語のリリースノート</summary>
