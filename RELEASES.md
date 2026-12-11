@@ -4,6 +4,65 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.1 — 2026-12-11
+
+**Type:** patch · **Platforms:** macOS
+
+- Open all pending Asks from the Ask row in the task list.
+- Hover over a task or Crew session to view and answer its pending Asks.
+- Expand or collapse all Asks together, or open and close each Ask individually.
+- The Dock badge now counts pending Asks and secret requests.
+- Manually open the Ask window even when automatic display is disabled.
+- Rename Crew sessions from the session list or CLI.
+- Archive Crew sessions and restore them to the list without starting an agent.
+- Permanently delete an unneeded Crew session after confirmation.
+- Attach files to the first message in a new Crew session.
+- Read, edit, and delete Crew shared notes through the CLI.
+- Shared notes no longer accumulate automatically whenever a child task finishes.
+- Send messages directly to a session of another Crew on the same computer.
+- Improved profile removal confirmation and the display of reasons removal is blocked.
+- Resolve tasks using an account profile directly in Settings before removing that profile.
+- Reduced typing and Japanese composition delays in the chat composer when many tasks exist.
+- Fixed Crews remaining stuck when Codex cannot resume a saved conversation.
+- Crew interruptions and Send now work even when older deliveries have an uncertain result.
+- The PWA detects host updates and prompts for a reload when needed.
+- Restore unsent Crew and new-session drafts after reloading the PWA.
+- The PWA send queue starts collapsed to leave more room for the conversation.
+- New Crew sessions appear immediately in a connected PWA without reconnecting.
+- Aligned Crew screen and main-session menus under Crew actions.
+- File names for PWA attachments are no longer included in upload URLs.
+- Aligned Special Thanks card widths and text sizes for easier reading.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- タスク一覧の「Ask」から、全タスクの回答待ちをまとめて開けるようになりました。
+- タスクやクルーのセッションにマウスを重ね、その場で Ask を確認・回答できるようになりました。
+- Ask の一覧をまとめて展開・折りたたみでき、個別にも開閉できるようになりました。
+- Dock のバッジを、未回答の Ask と秘密の入力の件数にそろえました。
+- Ask ウィンドウの自動表示がオフでも、手動で別ウィンドウを開けるようにしました。
+- クルーのセッションの名前を、一覧や CLI から変更できるようになりました。
+- クルーのセッションをアーカイブし、エージェントを起動せず一覧に戻せるようになりました。
+- 不要なクルーのセッションを、確認してから完全削除できるようになりました。
+- クルーの新しいセッションで、最初のメッセージにファイルを添付できるようになりました。
+- クルーの共有メモを CLI から読み取り・編集・削除できるようになりました。
+- 子タスクの終了時に共有メモが自動で増え続ける動作を見直しました。
+- 同じコンピューターの別クルーのセッションへ、直接メッセージを送れるようになりました。
+- アカウントのプロファイルを削除する時の確認と、削除できない理由の表示を改善しました。
+- 使用中のプロファイルを削除する時、設定画面で対象タスクの切り替え・完了・削除を選べるようになりました。
+- タスクが多い時の、会話の入力欄での文字入力と日本語変換の遅れを軽減しました。
+- Codex の保存済み会話を再開できない時に、クルーが止まり続ける問題を修正しました。
+- 送信結果を確認できない項目が残っていても、クルーへの割り込みと「今すぐ送信」が働くようにしました。
+- PWA が本体の更新を検出し、必要な時に再読み込みを案内するようになりました。
+- PWA のクルーと新規セッションの未送信文を、再読み込み後も復元できるようになりました。
+- PWA の送信キューを初めは折りたたみ、会話を見やすくしました。
+- 新しく作ったクルーのセッションが、接続中の PWA の一覧へすぐ反映されるようにしました。
+- クルー画面とメインセッションの操作メニューを「クルー操作」にそろえました。
+- PWA から添付するファイル名が、送信先 URL に含まれないようにしました。
+- Special Thanks のカードの幅と文字の大きさをそろえ、見やすくしました。
+
+</details>
+
 ## v5.4.0 — 2026-12-10
 
 **Type:** minor · **Platforms:** macOS, Linux
