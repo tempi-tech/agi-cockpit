@@ -4,7 +4,7 @@
 
 TailscaleとHTTPSを使って、PWAや別のDesktopからAGI Cockpitのタスクを監督し、対応CLIコマンドを操作する手順です。
 
-> AGI Cockpit 5.2.4で2026-12-02に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.4.1で2026-12-11に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
 リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。この手順では、推奨構成のTailscaleとHTTPSを使い、PWAでタスクを確認できるところまで進めます。
 
@@ -136,7 +136,7 @@ iPhoneのホーム画面から開くPWAの新しいステータスバー表示�
 
 クルーそのものの使い方は[クルーとは](https://agi-labo.com/tools/cockpit/docs/crew-about)から、ほかのコンピューターのクルーとのやり取りは[複数のクルー](https://agi-labo.com/tools/cockpit/docs/crew-multiple)で説明しています。
 
-通常タスクの操作ではなく、クルーの会話と設定を使います。停止中の依頼はキューで待ち、配送時のクルーの設定で動きます。クルーの内部タスクは通常のリモートタスク操作で直接再開・改名・完了・削除・分岐・会話消去できません。`cockpit crew`はローカル専用で、遠隔からのクルー操作にはPWAを使います。[クルー（ベータ版）](https://agi-labo.com/tools/cockpit/docs#クルーベータ版)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data#クルーの権限と保存データ)も確認してください。
+通常タスクの操作ではなく、クルーの会話と設定を使います。停止中の依頼はキューで待ち、配送時のクルーの設定で動きます。クルーの内部タスクは通常のリモートタスク操作で直接再開・改名・完了・削除・分岐・会話消去できません。対応する`cockpit crew`コマンドは`--host`でも操作できますが、新しいセッションの作成やアーカイブ・一覧に戻す・削除、共有メモの操作などはローカル専用です。対応範囲は[Crew CLI](https://agi-labo.com/tools/cockpit/docs/crew-cli)を参照してください。[クルー（ベータ版）](https://agi-labo.com/tools/cockpit/docs#クルーベータ版)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data#クルーの権限と保存データ)も確認してください。
 
 ## 複数のCockpitを切り替える
 
@@ -211,6 +211,14 @@ cockpit remote-access enable
 aliasは必須ではありません。必要な場合は`cockpit devices alias-set <alias> <host>`で保存し、対応する`task`、`autorun`、`accounts`、`fleet`、`hooks`コマンドと、`ask list`、`ask get`、`ask answer`、`ask close`へ`--host <host-or-alias>`を追加します。Askの作成はリモートに対応しません。Browser、App Surface、display、settingsなどのローカル制御は、引き続き実行元のCockpitだけを操作します。
 
 同じtailnetで、Tailscaleの所有者が同じコンピューターからのリモートCLI要求には、tokenは不要です。それ以外の接続には、`AGI_COCKPIT_TASK_REMOTE_TOKEN`または`AGI_COCKPIT_SYNC_TOKEN`のペアリング済みBearer tokenが必要です。Tailscale限定モードでは、Tailscale peerでもloopbackでもない接続は、tokenがあっても拒否します。ファイルパスとディレクトリは接続先コンピューター上の値で、リモート応答には接続先deviceの情報が含まれます。リモートtransportはローカルfile IPCへfallbackしません。 ただし、リモートの`cockpit ask answer`はloopbackや同じ所有者のTailscale端末でもペアリング済みtokenが必須です。[Askの認証手順](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/ask)を参照してください。
+
+## 本体更新後の画面と下書き
+
+接続時・再接続時に、本体が配信する画面と開いているPWAの画面が異なると、「ホストのAGI Cockpitが新しくなりました」と案内します。「再読み込み」で最新の画面を開きます。自動では再読み込みしません。
+
+クルーのメイン・個別セッションと「新しいセッション」の未送信文も、同じブラウザータブの`sessionStorage`に保持し、再読み込み後に復元します。本文の保持であり、未送信の添付ファイルの復元は保証しません。別端末への同期やタブのセッション終了後の保存ではありません。
+
+PWAの送信キューは初めは折りたたまれ、件数と先頭の内容を表示します。見出しを押して展開すると、個別の編集・削除・今すぐ送信を操作できます。送信失敗や送信結果が未確認の表示、一時停止からの再開は、折りたたみ中も確認できます。折りたたみは配送を停止しません。
 
 ## 再接続の診断
 

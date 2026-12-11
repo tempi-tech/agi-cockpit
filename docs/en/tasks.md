@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -25,6 +25,8 @@ Overview searches across tasks, projects, and agents, including completed work. 
 The header's Back and Forward buttons remain available while Overview is open. Navigating to a task from that history closes Overview and opens the task. In the task list, filter by agent and pin a task or project. Switching the selected task does not stop the other agents; each continues independently.
 
 The Desktop sidebar also shows pinned projects with no tasks. Empty projects are not added while search or a type or agent filter narrows the list.
+
+Choose **Ask** in the task list to open pending Asks across all tasks. Hover over a task or Crew session row to inspect and answer its questions in place. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for search, filters, and expanding or collapsing the list together.
 
 ### Open and operate tasks on another PC
 

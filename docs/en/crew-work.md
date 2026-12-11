@@ -95,6 +95,8 @@ Messages you send from the Cockpit message box while the Crew is working wait in
 - **Send now**: stops the current turn and delivers the message right away. It appears only on the first message in the Queue
 - **Remove queued message**: deletes it without delivering it
 
+An item with unconfirmed delivery does not by itself block a new interruption or **Send now** for a waiting message. The unconfirmed item itself is never resent automatically. If interruption fails, Cockpit shows the reason and keeps the message queued.
+
 If you press **Send now** while an approval or question is waiting, Cockpit asks whether it may cancel the waiting approval or question.
 
 When a chat message from someone or a child task notice is waiting in the Queue, the owner can also edit or remove it. If you edit and save it, it arrives as your message. The sender's name stays. Removing it does not tell the sender.
@@ -202,9 +204,11 @@ With a single session, messages from every place go to the main session. Switchi
 
 ### Open a conversation from the list
 
+The Crew screen and main session label their operation menu **Crew actions**. Place and Cockpit-only conversations use their individual session actions.
+
 In multi-session mode, choose a conversation in the Crew screen's session list. Reopening the Crew returns to the conversation you last opened. Single-session mode opens the main conversation. On Desktop, drag the list's edge to resize, collapse, or expand it. On a narrow screen, open the session list to choose a conversation. A session's menu offers pinning, unpinning, and copying its session ID.
 
-In the multi-session list, **New session** starts a conversation only in Cockpit, without an external chat place. Sending its first message creates it; text in that conversation is not automatically posted outside Cockpit. It uses memory and shared notes like a place session.
+In the multi-session list, **New session** starts a conversation only in Cockpit, without an external chat place. Sending its first message creates it, and that first message can include file attachments. The new session also appears in connected PWAs. Text in that conversation is not automatically posted outside Cockpit. It uses memory and shared notes like a place session.
 
 ### Archive, return, or delete a session
 

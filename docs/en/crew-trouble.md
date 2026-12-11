@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -104,6 +104,10 @@ When **Delivery unconfirmed** appears, do not resend right away. This is the sta
 When Windows denies a Codex Crew's attempt to launch the Cockpit CLI, its status shows when it happened and explains that chat replies could not be sent. Cockpit notifies the owner through the configured Ask DM notifications and tells people whose messages remain unanswered that the Crew cannot reply right now. A reply in Cockpit's conversation is not proof it reached the chat.
 
 Check the Crew's status and approval mode. Switching to **Full access** may fix the problem, but removes the Codex sandbox and approval prompts; review [Approval modes and permissions](https://agi-labo.com/en/tools/cockpit/docs/crew-approval) first. It is not a guaranteed fix. After resolving the cause, inspect the chat before asking the Crew to resend an unanswered reply.
+
+## Codex cannot find its saved conversation
+
+If Codex refuses to resume because the saved thread’s conversation file is missing, Cockpit starts a new Codex conversation using a summary of the retained conversation. It shows **The previous conversation could not be resumed, so a new conversation was started from its summary.** This does not restore the full original context. Review the conversation and work records, and supply any missing information. Other resume errors do not all trigger this recovery.
 
 ## Cannot connect
 

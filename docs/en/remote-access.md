@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -136,7 +136,7 @@ Select a Crew in the task list to read its conversation, queue a request, inspec
 
 To learn how Crews work, start with [What is a Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-about). Talking with Crews on another computer is covered in [Multiple Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple).
 
-Use the Crew conversation and settings rather than ordinary task controls. A queued request waits while the Crew is stopped and uses the Crew's settings when delivered. The Crew's internal task cannot be directly resumed, renamed, completed, deleted, branched, or have its conversation cleared through ordinary remote task operations. `cockpit crew` commands remain local-only; remote Crew operation uses the PWA. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#crews-access-and-retained-data).
+Use the Crew conversation and settings rather than ordinary task controls. A queued request waits while the Crew is stopped and uses the Crew's settings when delivered. The Crew's internal task cannot be directly resumed, renamed, completed, deleted, branched, or have its conversation cleared through ordinary remote task operations. Supported `cockpit crew` commands also accept `--host`, but creating, archiving, restoring, and deleting sessions and working with shared notes remain local-only. See [Crew CLI](https://agi-labo.com/en/tools/cockpit/docs/crew-cli) for the supported scope. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#crews-access-and-retained-data).
 
 ## Switch between Cockpit computers
 
@@ -211,6 +211,14 @@ Configuration cannot change while the server is running. If you need to change i
 An alias is optional. Save one with `cockpit devices alias-set <alias> <host>` when useful, then add `--host <host-or-alias>` to supported `task`, `autorun`, `accounts`, `fleet`, and `hooks` commands or to `ask list`, `ask get`, `ask answer`, and `ask close`. Remote Ask creation remains unsupported. Browser, App Surface, display, settings, and other local-control families still operate only the local Cockpit.
 
 Remote CLI requests from a computer on the same tailnet with the same Tailscale owner need no token. Other connections need a paired bearer token in `AGI_COCKPIT_TASK_REMOTE_TOKEN` or `AGI_COCKPIT_SYNC_TOKEN`. In Tailscale-only mode, Cockpit refuses connections that are neither a Tailscale peer nor loopback, even with a token. File paths and directories refer to the target computer, and remote responses include its device identity. The remote transport does not fall back to local file IPC. Remote `cockpit ask answer` is an exception: it always requires a paired token, including on loopback and same-owner Tailscale peers. See [Ask authentication](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask).
+
+## Updated host screens and drafts
+
+On connection or reconnection, the PWA compares its running screen with the one served by the host. When they differ, it reports that the host AGI Cockpit has been updated. Choose **Reload** to load the latest screen; it does not reload automatically.
+
+Unsent text for Crew main sessions, individual sessions, and **New session** is also kept in the same browser tab’s `sessionStorage` and restored after a reload. This retains text; restoration of unsent file attachments is not guaranteed. Drafts do not synchronize to another device or persist beyond the tab session.
+
+The PWA send queue starts collapsed, showing its count and the first item’s preview. Expand its heading to edit, delete, or send individual waiting messages now. Failed or unconfirmed delivery indicators and the control to resume a paused queue remain visible while collapsed. Collapsing does not pause delivery.
 
 ## Reconnection diagnostics
 

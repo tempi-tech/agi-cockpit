@@ -242,6 +242,8 @@ Importing a browser sign-in copies the source browser’s session; it does not s
 
 ## Handle attachments and Ask media
 
+PWA uploads send the original file name in a request header rather than the destination URL. This reduces exposure through URLs; it does not hide the name or contents from the host or receiving agent. Continue to check HTTPS and the destination.
+
 Markdown and PDF attachment cards are generated on the host without sending files to an external preview service. Cards do not execute Markdown HTML or scripts, or fetch external images. Over an authenticated connection, the PWA requests a task ID and attachment ID and can retrieve only managed uploads already assigned to that task. It cannot request arbitrary local paths or uploads not yet assigned to the task. Sending an attachment to an agent still follows that agent’s data path.
 
 An HTML explanation attached to an Ask is stored with the unanswered Ask and deleted when it is answered or closed. Desktop and the PWA render it in an isolated, display-only area without scripts, forms, or Cockpit actions. HTTP/HTTPS links open in the system browser. Discord and Slack relays do not include the HTML body, so information needed to decide must also appear in the summary or choices.

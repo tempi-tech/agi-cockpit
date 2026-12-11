@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -126,6 +126,8 @@ Do not use High or Urgent merely because the agent's own task is waiting. For ei
 
 ## Review Asks on Desktop
 
+Choose **Ask** in the task list to open pending Asks and secure input requests across all tasks. Hover over a task or Crew session row to inspect and answer its Asks in place. You can answer without opening its conversation. On macOS, the Dock badge counts pending Asks plus secure input requests, rather than ordinary agent questions or unread messages.
+
 The right-side-panel Ask tab lists every Ask waiting for an answer on this device. Open it from its count badge to answer or close an Ask with the same choices, free-form input, multi-question and whole-Ask replies, attachments, and media as the dedicated window. From the CLI, use `cockpit side-panel ask`.
 
 By default, Cockpit also combines all pending Asks in one dedicated window. Use **Previous** and **Next** to switch between questions; the header shows your position and the pending count. Switching preserves each Ask’s selected choices and draft answer. New questions join the same window without replacing the answer you are editing. Answering or closing removes only that Ask; the window closes when none remain. Password input requests and Display notices keep their own separate windows.
@@ -140,11 +142,11 @@ Selections, free-form input, a whole-Ask reply, and attachments are shared betwe
 
 ### Find an Ask in the Desktop right sidebar
 
-The Ask tab starts with a compact list ordered by priority, newest first within each priority. Choose priority, newest-first, or oldest-first order; the choice is saved per device. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. Multiple Asks can stay open at once; select an open Ask’s heading to collapse it. **View** switches between a compact list and showing each Ask in full; Desktop remembers this choice.
+The Ask tab starts with a compact list ordered by priority, newest first within each priority. Choose priority, newest-first, or oldest-first order; the choice is saved per device. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. Multiple Asks can stay open at once; select an open Ask’s heading to collapse it. Use **Expand all** and **Collapse all** to open or close the list together. You can still expand or collapse each Ask individually.
 
 **Search Asks** matches the sender name, title, summary, questions, choices, and choice descriptions as one phrase, ignoring case. It does not search HTML explanations, attachments, drafts, or secure input requests. Combine search with **Sender** and **Priority** filters. Search and filters last until Cockpit restarts and do not hide secure input requests or Display notices.
 
-The list, search, and filter controls are available only in the Desktop right sidebar. The PWA Inbox continues to show one Ask at a time with previous/next controls and a position indicator. The PWA also lets you choose and save the sort order on that device.
+The list, search, and filter controls are available in the Desktop right sidebar and the panel opened from **Ask** in the task list. The PWA Inbox continues to show one Ask at a time with previous/next controls and a position indicator. The PWA also lets you choose and save the sort order on that device.
 
 ## Update an unanswered Ask
 
