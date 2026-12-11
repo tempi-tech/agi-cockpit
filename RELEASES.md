@@ -31,7 +31,6 @@ English is the primary language for these generated release notes. Download the 
 - Fixed new Crew sessions appearing late in connected PWA lists.
 - Changed Crew screen and main-session menus to use Crew actions consistently.
 - Removed attachment file names from PWA upload URLs.
-- Improved Special Thanks readability with consistent card widths and text sizes.
 
 <details>
 <summary>日本語のリリースノート</summary>
@@ -59,7 +58,6 @@ English is the primary language for these generated release notes. Download the 
 - 新しく作ったクルーのセッションが、接続中の PWA の一覧へすぐ反映されるようにしました。
 - クルー画面とメインセッションの操作メニューを「クルー操作」にそろえました。
 - PWA から添付するファイル名が、送信先 URL に含まれないようにしました。
-- Special Thanks のカードの幅と文字の大きさをそろえ、見やすくしました。
 
 </details>
 
