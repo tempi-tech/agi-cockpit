@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -206,7 +206,27 @@ In multi-session mode, choose a conversation in the Crew screen's session list. 
 
 In the multi-session list, **New session** starts a conversation only in Cockpit, without an external chat place. Sending its first message creates it; text in that conversation is not automatically posted outside Cockpit. It uses memory and shared notes like a place session.
 
-**Close this session** keeps the conversation and folds it away in the list. Its next message, Ask answer, or child-task report opens it again. **Start this session over** drops the conversation and starts a new one at the next message, keeping work records, shared notes, and memory. Both stop its current turn immediately. The main session cannot be closed. Starting the whole Crew over replaces only its main conversation and keeps place conversations.
+### Archive, return, or delete a session
+
+On Desktop and the PWA, a place session or a Cockpit-only session has **Archive**, **Return to the list**, and **Delete** in its menu. **Archived (count)** folds archived sessions away from the open list. The main session cannot be archived, returned, or deleted.
+
+- **Archive**: Stops the current turn and keeps the conversation, task, and Queue. The next chat message, session send, Ask answer, child-task report, or already queued message reopens it and continues the same conversation
+- **Return to the list**: Removes the archive mark without starting the agent. The next message starts it
+- **Delete**: Permanently deletes this session's Cockpit conversation and records, task, Queue including messages arriving while it stops, and link to its chat place; closes its unanswered Asks. This cannot be undone
+
+Deletion waits for Cockpit to confirm that the turn stopped. It preserves `work/`, shared notes including those written by this session, the role, memory, the Crew's home and Git history, other sessions, finished child tasks, and the provider's own conversation files, such as Claude Code or Codex files. Only this session's baseline ref under `refs/agi-cockpit/baselines/` is removed from Git. Deleting a session does not delete the Crew or its home. The next message in its former chat place creates a new session with a new ID. A deleted Cockpit-only session has no place to recreate it; use **New session**.
+
+Deletion is refused while any child or descendant task is running or waiting for an approval, a question, or an Ask answer. Idle, failed, or completed child tasks without outstanding requests do not block it. If a child starts while the session stops, deletion is refused and the conversation, task, Queue, and place remain, although the turn has stopped. If Cockpit cannot confirm the stop, nothing is deleted. Earlier unconfirmed Codex threads remain tracked across session resets and resumes, including after a newer turn finishes. A failed deletion stop check keeps deletion blocked for the current Cockpit run. Restarting is not proof that execution stopped: deletion still requires a confirmed stop and release of the relevant threads.
+
+Only the owner's side, or the Crew's main session or its owner-request child task acting on an authenticated owner request, may delete. Other Crew turns are refused; a place or Cockpit-only session cannot delete sessions. These are Cockpit command checks, not OS isolation; see [Safety](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
+
+**Start this session over** discards its conversation and starts a new one at the next message, preserving work records, shared notes, and memory; an archived session stays archived. The main session can be reset. Starting the whole Crew over replaces only its main conversation.
+
+### Rename and share notes
+
+**Rename** changes only the displayed name of a place or Cockpit-only session. Its conversation and reply destination stay the same. The main session cannot be renamed. Use the session ID when names are duplicated; a unique displayed name is resolved before a place-name alias.
+
+Shared notes are stored in Cockpit's data folder, outside the Crew's home. The owner and main session may edit or remove any note; other sessions and their owner-request child tasks may change only notes that session wrote. Crew sessions and their children cannot access another Crew's notes, even on an owner request. Changes reach other sessions on their next turn; removed notes are not delivered again. A child-task report returns only to its originating session and is not automatically added to shared notes. If notes cannot be read, saved, or safely set aside for Crew deletion, the operation fails without deleting the Crew. See the [CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for recovery details.
 
 ## Choose a session’s harness and model
 

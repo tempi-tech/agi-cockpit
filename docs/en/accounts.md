@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -203,6 +203,10 @@ cockpit accounts remove work --agent-type codex --confirm
 ```
 
 The default account cannot be removed. Removing a named profile requires confirmation and is rejected while a task or Autorun uses it. Change those consumers to Auto, default, or another profile first. Removal makes that profile's isolated authentication and saved data unavailable, so verify both the provider and name.
+
+When a profile is in use, Desktop lists the tasks using it and lets you open, switch account, complete, or delete each task before retrying profile removal. Deleting a task can remove its history and workspace; save required results first. Crew tasks must be managed through their Crew. A failed task deletion keeps that task in the list. An Autorun using the profile must be changed separately.
+
+The CLI returns `account_in_use` with `details.tasks` (IDs and names). A task counts as using a profile while it is not completed and its saved account is that profile, including an Auto-selected account. Change its account, complete it, or remove it using the [task rules](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#confirm-completion-and-deletion), then retry profile removal.
 
 See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for capability differences, [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for stopped-task handling, the [`cockpit accounts` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/accounts) for the exact command contract, and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data) for credential boundaries.
 

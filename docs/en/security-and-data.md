@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -291,6 +291,18 @@ App Surface attaches one target exclusively to one task. The first attachment to
 Cockpit does not start, stop, or install the target app. Completing or deleting a task detaches the target without closing its app.
 
 See [App Surface](https://agi-labo.com/en/tools/cockpit/docs/app-surface) for attachment and operation procedures.
+
+## Crew session deletion and shared notes
+
+Deleting a Crew session is permanent: after confirming that its turn stopped, Cockpit removes its own conversation and records, task, Queue including messages arriving during the stop, place association, and this session's Git baseline ref; it closes unanswered Asks. It preserves the Crew home and Git history, `work/`, shared notes, role, memory, other sessions, finished child tasks, and provider-owned conversation files. It is not a way to erase all copies of a conversation. A new message in the former chat place creates a new session ID.
+
+Only the owner's side or an authenticated owner-request main session or its marked child task may delete. Main itself cannot be archived, restored, or deleted. Active or approval/question/Ask-waiting descendants block deletion. If a child starts during the stop, records remain although the turn has stopped; if the stop cannot be confirmed, nothing is deleted. Earlier unconfirmed Codex threads are still checked after resets or resumes, even if a new turn finished. A failed deletion stop check blocks deletion for the current Cockpit run; restarting is not itself confirmation of a stop or thread release. Archive keeps the conversation and reopens on incoming work; restore only returns it to the list. See [session operations](https://agi-labo.com/en/tools/cockpit/docs/crew-work#archive-return-or-delete-a-session).
+
+Shared notes live outside the home in Cockpit's data folder. The owner and main session can change any note; other sessions and their marked children can change only notes that session wrote. Crew sessions and children cannot access another Crew's notes through these commands, even on an owner request. Removing a session keeps its notes; removing a Crew removes its notes and refuses to proceed when safe note storage or staging is unavailable. These command checks do not isolate processes running as the same OS user.
+
+At startup, Cockpit automatically migrates the former shared `crew-notes.json` into per-Crew files under `crew-notes/<crew-id>.json` in its data folder. It reads the written notes back before removing the old file. If some entries cannot be migrated, readable entries move and the original is kept as `crew-notes.json.unmoved-<timestamp>`; do not discard that copy before checking the migration log. A failed migration keeps the old file, retries on use, and refuses note operations with `notes_unavailable` while it still fails. Crew deletion sets its notes aside before removal and restores them if removal fails. Unfinished cleanup is retried; an unreadable or incomplete Crew list keeps set-aside notes rather than assuming that Crew was deleted. Preserve `crews.json.unreadable-…` until the list has been recovered.
+
+Local messages to another Crew's session use the same permission and destination checks as `crew send`. Sender Crew and return-session IDs come from authenticated task context, not message text. A return-session ID grants no owner authority. These sends do not permit reading or changing another Crew's shared notes. See [session sending](https://agi-labo.com/en/tools/cockpit/docs/crew-cli#send-directly-to-another-crews-session).
 
 ## Confirm completion and deletion
 

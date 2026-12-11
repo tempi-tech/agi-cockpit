@@ -4,7 +4,7 @@
 
 複数のエージェントアカウントを分離して登録し、Auto、固定アカウント、実行中の切り替え、利用上限からの復旧を使う方法です。
 
-> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
+> AGI Cockpit 5.4.1で2026-12-11に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
 
 AGI Cockpitのアカウントプロファイルは、同じエージェントプロバイダーへ複数のログインを分離して登録し、タスク、自動実行、Fleetごとに使い分ける機能です。Claude、Codex、Antigravity、Cursor、Qoder、Grok Buildに対応します。
 
@@ -205,6 +205,10 @@ cockpit accounts remove work --agent-type codex --confirm
 ```
 
 デフォルトアカウントは削除できません。名前付きプロファイルの削除には確認が必要で、タスクまたは自動実行が使用中の場合は拒否されます。先に対象タスクや自動実行をAuto、default、別のプロファイルへ変更してください。削除するとそのプロファイル固有の認証と保存データを再利用できなくなるため、対象のプロバイダーと名前を確認します。
+
+Desktopでは使用中のタスクを一覧にし、各タスクを開く・アカウント変更・完了・削除してからプロファイル削除を再試行できます。タスク削除では履歴や作業場所を失う場合があるため、必要な成果を先に保存してください。クルーのタスクはクルー側で操作します。タスク削除に失敗した場合は一覧に残します。自動実行が使っている場合は別途変更が必要です。
+
+CLIは`account_in_use`と`details.tasks`（ID・名前）を返します。未完了で、保存されたアカウントがそのプロファイルなら使用中です。Autoが選んだ場合も含みます。アカウント変更・完了・削除を[タスクの操作範囲](https://agi-labo.com/tools/cockpit/docs/security-and-data#完了と削除を確認する)に従って行い、プロファイル削除を再試行してください。
 
 エージェントごとの対応差は[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)、タスク停止後の操作は[タスク詳細](https://agi-labo.com/tools/cockpit/docs/task-details)、正確なCLI契約は[`cockpit accounts` Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/accounts)、認証データの境界は[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
 

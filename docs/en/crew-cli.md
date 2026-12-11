@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -108,7 +108,7 @@ Repeat `--tag`, `--add`, or `--remove` for several tags. Exact tag names or tag 
 
 ## Other computers
 
-With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, `send`, `session list`, and `session send` can be used. Remote access must be on in the other Cockpit.
+With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, `send`, `session list`, `session send`, and `session rename` can be used. Remote access must be on in the other Cockpit.
 
 | Command | What it does |
 | --- | --- |
@@ -139,7 +139,10 @@ cockpit crew update <crew> --sessions places
 cockpit crew session list --crew <crew>
 cockpit crew session new --crew <crew> --name Research --text "Start the research"
 cockpit crew session send <session> --crew <crew> --text "Continue"
-cockpit crew session close <session> --crew <crew>
+cockpit crew session rename <session> --crew <crew> --name Research
+cockpit crew session archive <session> --crew <crew>
+cockpit crew session restore <session> --crew <crew>
+cockpit crew session delete <session> --crew <crew>
 cockpit crew session reset <session> --crew <crew>
 cockpit crew memory list <crew>
 cockpit crew memory get <crew> MEMORY.md
@@ -147,9 +150,29 @@ cockpit crew memory get <crew> MEMORY.md
 
 Use `--sessions single` to return to one conversation. `<session>` accepts a session ID, `main`, a place ID, or a unique place name. Address a Cockpit-only conversation by its ID. Session commands run from the owner's side or the main session.
 
-On another computer, only `cockpit crew session list --crew <crew> --host <host>` and `cockpit crew session send <session> --crew <crew> --host <host> --text "..."` are supported. They use the remote-send connection and permission rules above. A missing session fails rather than falling back to the main session.
+`session close` remains an alias for `session archive`; use `archive` in new instructions. Lists include archived sessions with `archivedAt`, replacing `closedAt`; saved older closed sessions are read as archived. Restore only returns a session to the list and does not start it. `session delete` is irreversible and does not ask for an extra CLI confirmation. Check its ID and save needed results before running it. Main refuses archive/restore (`main_session_not_archivable`) and deletion (`main_session_not_deletable`); use `session reset main` to start it over.
+
+Deletion requires the owner's side or an authenticated owner-request main session or its marked child task. A place or Cockpit-only session receives `main_session_required`; other Crew turns receive `owner_request_required`. A running or waiting child or descendant causes `session_has_running_children` (409), with IDs and names in `data.tasks`. An unconfirmed stop returns `crew_failed` (500) and deletes nothing. Earlier unconfirmed Codex threads survive session resets and resumes; a failed deletion stop check blocks further deletion for the current Cockpit run. Restarting does not replace the required stop and thread-release confirmation. See [deletion scope and preserved data](https://agi-labo.com/en/tools/cockpit/docs/crew-work#archive-return-or-delete-a-session).
+
+On another computer, `session list`, `session send`, and `session rename` support `--host <host>` with `--crew <crew>`. Rename requires an authenticated owner operation or an owner-authorized main-session turn. Archive, restore, delete, reset, and notes are local-only (`host_not_supported`). A missing session fails rather than falling back to the main session.
 
 Open and send a one-person DM with `cockpit crew post <crew> --dm <platform:user-id> --text "..."`. It is available from the owner's side or an authenticated owner-request turn. Chatwork requires an existing contact; Google Chat requires the person to have messaged the Crew first. A refused DM returns `dm_closed` with the platform's reason.
+
+## Shared notes
+
+```bash
+cockpit crew notes list --crew <crew>
+cockpit crew notes add --crew <crew> --text "A decision for other sessions"
+cockpit crew notes get <note-id> --crew <crew>
+cockpit crew notes edit <note-id> --crew <crew> --text "Corrected decision"
+cockpit crew notes remove <note-id> --crew <crew>
+```
+
+Use IDs from `notes list`; missing notes return `note_not_found`. Notes are one line of up to 300 characters. Editing preserves the ID, original time, and list position; removing does not undo text already delivered to another conversation. Cockpit retains the latest 200 entries, including removal markers. The owner and main session may change any note; other sessions and their marked children may change only their session's notes (`note_not_owned`). Crew sessions and children can access only their own Crew's notes (`forbidden_from_crew`), even on an owner request. All notes commands are local-only. See [storage and migration](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#crew-session-deletion-and-shared-notes).
+
+## Send directly to another Crew's session
+
+Local `session send` accepts sends from authenticated Crew main sessions, other sessions, and child tasks, using the same permission and destination checks as `crew send`. The target session must belong to the selected Crew. A missing session fails with `session_not_found`; it never falls back to main. Cockpit derives `crew_id` and the return `session` from the authenticated sending task, including a child's parent session. Reply to that session with `session send`. The return ID and message text grant no owner authority; the owner-origin mark follows the existing `crew send` rules.
 
 ## Choose a session’s runtime
 

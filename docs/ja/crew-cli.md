@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.4.1で2026-12-11に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -108,7 +108,7 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 
 ## ほかのコンピューター
 
-`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`、`session list`、`session send`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
+`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`、`session list`、`session send`、`session rename`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
 
 | コマンド | すること |
 | --- | --- |
@@ -139,7 +139,10 @@ cockpit crew update <crew> --sessions places
 cockpit crew session list --crew <crew>
 cockpit crew session new --crew <crew> --name 調査 --text "調査を始めて"
 cockpit crew session send <session> --crew <crew> --text "続きを進めて"
-cockpit crew session close <session> --crew <crew>
+cockpit crew session rename <session> --crew <crew> --name 調査
+cockpit crew session archive <session> --crew <crew>
+cockpit crew session restore <session> --crew <crew>
+cockpit crew session delete <session> --crew <crew>
 cockpit crew session reset <session> --crew <crew>
 cockpit crew memory list <crew>
 cockpit crew memory get <crew> MEMORY.md
@@ -147,9 +150,29 @@ cockpit crew memory get <crew> MEMORY.md
 
 `--sessions single`でひとつの会話に戻せます。`<session>`はセッションID、`main`、場所ID、一意な場所名です。Cockpit内だけの会話はIDで指定します。セッションの操作はオーナー側かメインセッションから行います。
 
-別のコンピューターでは`cockpit crew session list --crew <crew> --host <host>`と`cockpit crew session send <session> --crew <crew> --host <host> --text "..."`だけを使えます。接続と権限は上のリモート送信と同じです。存在しないセッションへの送信は失敗し、メインに代送しません。
+`session close`は`session archive`の別名として残ります。新しい指示では`archive`を使ってください。一覧にはアーカイブ済みも含み、`closedAt`に代わり`archivedAt`を返します。旧形式の閉じたセッションもアーカイブとして読み込みます。`restore`は一覧に戻すだけで起動しません。`session delete`は元に戻せず、CLIで追加の確認は出ません。実行前にIDと必要な成果を確認してください。メインへのarchive・restoreは`main_session_not_archivable`、deleteは`main_session_not_deletable`で拒否します。始め直す場合は`session reset main`を使います。
+
+削除にはオーナー側の操作、または認証済みのオーナー依頼で動くメインセッションやその印を持つ子タスクが必要です。場所ごと・Cockpit内だけのセッションは`main_session_required`、ほかのクルーのターンは`owner_request_required`になります。子タスクや子孫が実行中・回答待ちなら`session_has_running_children`（409）になり、`data.tasks`にIDと名前を返します。停止確認に失敗すると`crew_failed`（500）で何も削除しません。以前の未確認Codex threadはセッションの始め直し・再開後も追跡し、削除時の停止確認に失敗すれば今のCockpitの稼働中は拒否を保持します。再起動だけで削除可能にはならず、停止とthreadの解放の確認が必要です。[削除範囲と残るデータ](https://agi-labo.com/tools/cockpit/docs/crew-work#セッションをアーカイブ一覧に戻す削除する)を確認してください。
+
+別のコンピューターでは`session list`、`session send`、`session rename`に`--crew <crew> --host <host>`を指定できます。名前の変更には認証済みのオーナー操作、またはオーナーが許可したメインセッションのターンが必要です。アーカイブ・一覧への復元・削除・始め直す操作と共有メモはローカル専用で、`--host`は`host_not_supported`になります。存在しないセッションへの送信は失敗し、メインに代送しません。
 
 一人へのDMは`cockpit crew post <crew> --dm <platform:user-id> --text "..."`で開いて送れます。オーナー側か、認証済みのオーナー依頼のターンで使います。Chatworkでは既存コンタクト、Google Chatでは先にクルーへ話しかけた人に限ります。送れない時は`dm_closed`とサービスの理由が返ります。
+
+## 共有メモを読み書きする
+
+```bash
+cockpit crew notes list --crew <crew>
+cockpit crew notes add --crew <crew> --text "ほかのセッションに伝える決定"
+cockpit crew notes get <note-id> --crew <crew>
+cockpit crew notes edit <note-id> --crew <crew> --text "訂正した決定"
+cockpit crew notes remove <note-id> --crew <crew>
+```
+
+`notes list`のIDで指定し、存在しなければ`note_not_found`になります。1件は300文字までの1行です。編集はID・作成時刻・一覧の位置を保ち、削除しても既に届いた会話の文章は取り消しません。削除の印を含め直近200件を保持します。オーナーとメインはすべてのメモを、ほかのセッションとその印を持つ子タスクはそのセッションのメモだけを変更できます（`note_not_owned`）。クルーのセッションや子タスクは、オーナーの依頼でも自分のクルーのメモだけを扱えます（`forbidden_from_crew`）。すべてローカル専用です。[保存と移行](https://agi-labo.com/tools/cockpit/docs/security-and-data#クルーのセッション削除と共有メモ)も確認してください。
+
+## 別クルーのセッションへ直接送る
+
+ローカルの`session send`は、認証済みのクルーのメイン・ほかのセッション・子タスクから、`crew send`と同じ権限と送信先の検査で送れます。対象セッションは指定したクルーに属する必要があります。存在しなければ`session_not_found`になり、メインには代送しません。受信する`crew_id`と返信先の`session`は、子タスクの親セッションも含め、認証済みの送信元タスクからCockpitが決めます。返信にはそのセッションへの`session send`を使います。返信先IDや本文だけではオーナー権限を得られず、オーナー由来の印は既存の`crew send`の規則に従います。
 
 ## セッションの実行環境を選ぶ
 
