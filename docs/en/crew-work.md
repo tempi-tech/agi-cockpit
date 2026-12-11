@@ -92,7 +92,7 @@ If a message from the owner arrives while the Crew is waiting for an approval or
 Messages you send from the Cockpit message box while the Crew is working wait in the Queue of the Crew's conversation. Each queued message has these buttons, in both Desktop and the PWA.
 
 - **Edit queued message**: lets you revise the text before it arrives
-- **Send now**: stops the current turn and delivers the message right away. It appears only on the first message in the Queue
+- **Send now**: stops the current turn and delivers the selected waiting message right away
 - **Remove queued message**: deletes it without delivering it
 
 An item with unconfirmed delivery does not by itself block a new interruption or **Send now** for a waiting message. The unconfirmed item itself is never resent automatically. If interruption fails, Cockpit shows the reason and keeps the message queued.
