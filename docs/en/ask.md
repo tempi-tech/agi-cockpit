@@ -150,7 +150,7 @@ The list, search, and filter controls are available in the Desktop right sidebar
 
 ## Update an unanswered Ask
 
-The creating task, or another task of the same Crew, can use `cockpit ask update <askId>` to replace an unanswered Ask's content. Supply the full summary, questions, choices, media, and HTML to keep: omitted content is removed. Its ID, creation time, priority, title, and folder stay the same. Cockpit's own approval Asks cannot be updated this way. Updating does not allow an agent to answer its own Ask.
+The creating task, or another task of the same Crew, can use `cockpit ask update <askId>` to replace an unanswered Ask's content or change its `--priority` (`low`, `medium`, `high`, `xhigh`). Supply the full summary, questions, choices, media, and HTML to keep when replacing content: omitted content is removed. Pass `--priority` alone to update only the priority without replacing existing content. Its ID, creation time, title, and folder stay the same (and its priority stays the same unless `--priority` is given). Cockpit's own approval Asks cannot be updated this way. Updating does not allow an agent to answer its own Ask.
 
 Desktop and the PWA update the Ask in place and show **Updated** with the time. Draft text and attachments remain; a removed choice is unselected and a removed question's draft is not sent. If the Ask changes while an answer is being submitted, review the new content and send again. An update makes no new chime and does not reopen a hidden window. Answered, closed, or expired Asks cannot be updated.
 
