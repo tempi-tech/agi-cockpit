@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.1 — 2026-12-11
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added an Ask row in the task list to open all pending Asks.
 - Added hover previews to view and answer pending Asks beside tasks and Crew sessions.
