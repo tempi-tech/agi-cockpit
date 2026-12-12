@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -130,7 +130,13 @@ The reset immediately updates every Desktop and PWA view that has the task open.
 
 ## Read and quote the conversation
 
-In Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, progress appears in a single **Working** row as soon as you send a message. There is no separate **Thinking** indicator. Elapsed time starts when the message is sent, including the wait for the first response. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
+Turn on **Settings → Display → Expand turn progress by default** to expand progress by default on Desktop and the PWA. It is off by default. You can still expand or collapse each turn individually; that choice overrides the default. The CLI equivalent is:
+
+```bash
+cockpit settings set appearance.expandTurnProgressByDefault true
+```
+
+By default, in Native UI, Cockpit Agent, and Crew conversations on Desktop and the PWA, progress appears in a single **Working** row as soon as you send a message. There is no separate **Thinking** indicator. Elapsed time starts when the message is sent, including the wait for the first response. Select the line to expand it, and select it again to collapse it. Final answers, questions, errors, and running background work remain visible. Failed turns and turns waiting for a tool response stay expanded. Folding changes the display; it does not delete saved history or compact the conversation context.
 
 When conversation URLs are automatically linked, Japanese punctuation and brackets mark the end of a link. If the URL itself needs these characters, write an explicit Markdown link as `[name](URL)` or use `<URL>`.
 

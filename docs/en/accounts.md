@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -196,6 +196,17 @@ An existing profile Keychain item without Cockpit's placeholder fingerprint is u
 
 The logout preview includes an existing unconfirmed or signed-out profile item. Explicit confirmation resets its placeholder baseline; cancelling writes nothing. A profile logout never adds the host item to its removal targets.
 
+## Inspect or refresh an account's models
+
+Use `cockpit accounts models <name|id|default> --agent-type <agent>` to read one account's model catalog, or add `--refresh` to discover again and save the result. Supported agents are Claude, Codex, Grok Build, Antigravity, Cursor, and Qoder; the command defaults to Claude. `auto` is not an account selector.
+
+```bash
+cockpit accounts models default --agent-type codex
+cockpit accounts models work --agent-type antigravity --refresh
+```
+
+This does not change a task or its model. Without `--refresh`, Cockpit uses a current cached list or waits for discovery subject to retry backoff. The account must already be signed in (or use a configured Claude API key); the command never opens sign-in. Discovery failure keeps the previous catalog and returns an error. Built-in fallback candidates are not returned as discovered models. Allow up to 180 seconds for authentication checks, discovery, and saving. See the [account reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/accounts) for error and authorization details.
+
 ## Remove a profile
 
 ```bash
@@ -204,7 +215,7 @@ cockpit accounts remove work --agent-type codex --confirm
 
 The default account cannot be removed. Removing a named profile requires confirmation and is rejected while a task or Autorun uses it. Change those consumers to Auto, default, or another profile first. Removal makes that profile's isolated authentication and saved data unavailable, so verify both the provider and name.
 
-When a profile is in use, Desktop lists the tasks using it and lets you open, switch account, complete, or delete each task before retrying profile removal. Deleting a task can remove its history and workspace; save required results first. Crew tasks must be managed through their Crew. A failed task deletion keeps that task in the list. An Autorun using the profile must be changed separately.
+When a profile is in use, Desktop lists the tasks using it and lets you open, switch account, complete, or delete each task before retrying profile removal. Deleting a task can remove its history and workspace; save required results first. Crew tasks also offer account switching here: the main conversation changes the Crew account, while a separate Crew session changes that session's account. If a turn is running, the switch waits until it ends; the profile stays in use until the switch is applied. Complete and delete actions remain in the Crew interface. A failed task deletion keeps that task in the list. An Autorun using the profile must be changed separately.
 
 The CLI returns `account_in_use` with `details.tasks` (IDs and names). A task counts as using a profile while it is not completed and its saved account is that profile, including an Auto-selected account. Change its account, complete it, or remove it using the [task rules](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#confirm-completion-and-deletion), then retry profile removal.
 

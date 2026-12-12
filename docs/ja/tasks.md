@@ -4,7 +4,7 @@
 
 プロジェクト、タスクの整理と移動、タスク一覧、オーバービュー、検索、状態、完了、削除の違いを説明します。
 
-> AGI Cockpit 5.4.1で2026-12-11に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/tasks)
+> AGI Cockpit 5.4.2で2026-12-12に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/tasks)
 
 タスク一覧は、複数の仕事から「次にどれを見るか」を選ぶ場所です。個々の会話や追加入力は[タスク詳細](https://agi-labo.com/tools/cockpit/docs/task-details)で扱います。
 
@@ -121,6 +121,8 @@ Desktopのサイドバーとオーバービュー、PWAのプロジェクト一�
 通常の新規タスクは「プロジェクトなし」で開始し、`~/.agi-tools/workspaces`の新しい永続フォルダを使います。プロジェクトのフォルダやGit Worktreeも選べ、明示的に指定したプロジェクトやフォルダはそのまま使います。DesktopとPWAの保存先メニューには、新しい一時フォルダやマスターフォルダの選択肢はありません。既存の一時タスクや、CLI・Smart Routingで作る一時作業場所の動作は変わらず、その場所を使う未完了タスクがなくなってからタスク完了時に削除します。既存のマスタータスクやCLI・自動実行からの作成も引き続き使えます。Worktreeタスクは元フォルダのプロジェクトに属したままで、その元フォルダだけをWorktreeへ置き換えます。
 
 Quick Taskはグローバルショートカットから小さな作成ウィンドウを開き、現在のアプリ画面を離れずにタスクを投入する入口です。作成後は通常のタスク一覧とタスク詳細で監督します。
+
+Linux Waylandでは、起動のたびにショートカットの許可を求めないよう、Quick Taskのグローバルキーは既定で未設定です。使う場合は「設定」→「ショートカット」、または`cockpit settings set shortcuts.quickTask Control+Shift+T`で明示的に設定してください。保存済みのキーは維持し、登録時にはデスクトップ環境が許可を求める場合があります。
 
 Git Worktreeは変更を別checkoutへ分離しますが、同じブランチを複数のWorktreeで同時にcheckoutできません。Desktopで完了するとWorktreeを維持します。`cockpit task complete <id>`は既定でWorktreeを削除し、`--keep-worktree`を付けた場合だけ維持します。
 

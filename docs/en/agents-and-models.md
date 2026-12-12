@@ -4,7 +4,7 @@
 
 Compare nine agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from nine agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -84,6 +84,8 @@ Every task starts in one working folder. When the task belongs to a project with
 Muse Code Native UI receives current additional workspace roots on every turn, so folder changes apply from the next message; its terminal UI receives no extra folders. For other agents, adding or removing a project folder does not silently change a session that is already running. Check the task header for the folder set that session received, then reconnect or resume when the new set must apply. See the [project CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/project#folders-a-task-can-use) for the current agent-by-agent behavior.
 
 ## Models and reasoning settings
+
+Codex Native UI includes **GPT-6.3 Astra** (`gpt-6.3-astra`) among its built-in candidates, with `low` as its built-in default reasoning level. **Persistent** (`persistent`) is offered only when the selected model advertises support; it is not offered for unknown capabilities. A supported saved level is retained, otherwise Cockpit uses the model's supported default. Persistent continues extended reasoning and autonomous execution. Model availability still depends on the selected account and installed Codex.
 
 Models, reasoning levels, service tiers, and system prompts are displayed within the support reported by the capability registry and runtime discovery. The model picker groups candidates under agent tabs and opens on the agent currently used by the task. In task details, choosing a model under another supported agent schedules an agent switch for the next message. Even before a Native UI conversation has any messages, the picker shows candidates for that task's agent. If runtime candidates arrive later, Cockpit does not revert a valid model selected in the meantime to the default. Validation depends on the agent; Muse Code also accepts unlisted model IDs as described below.
 

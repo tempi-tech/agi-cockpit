@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -121,6 +121,8 @@ Use `cockpit project icon get --project <id|name>` to inspect the effective icon
 A regular new task starts with **No project**, using a new persistent folder under `~/.agi-tools/workspaces`. You can select a project folder or a Git Worktree; an explicitly supplied project or folder is still used. The Desktop and PWA workspace menu no longer offers a new temporary folder or the master folder. Existing temporary tasks and temporary workspaces created through the CLI or Smart Routing retain their behavior: a temporary folder is deleted on completion after no unfinished task still uses it. Existing master tasks and those created through the CLI or Autorun remain available. A Worktree task remains assigned to the project of its source folder, and only that source folder is replaced by the Worktree.
 
 Quick Task opens a compact creation window from a global shortcut without leaving the current app. After creation, supervise it through the regular task list and task details.
+
+On Linux Wayland, the global Quick Task shortcut is unassigned by default to avoid requesting shortcut permission on every launch. Set a key explicitly in **Settings → Shortcuts** or with `cockpit settings set shortcuts.quickTask Control+Shift+T` if you want to use it. An existing saved key is retained; the desktop environment may request permission when it is registered.
 
 A Git worktree isolates changes in another checkout, but the same branch cannot be checked out in multiple worktrees. Completing from Desktop preserves the worktree. `cockpit task complete <id>` deletes it by default and preserves it only with `--keep-worktree`.
 
