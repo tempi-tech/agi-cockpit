@@ -4,6 +4,37 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.2 — 2026-12-12
+
+**Type:** patch · **Platforms:** macOS
+
+- Added support for Codex Persistent mode and GPT-6.3 Astra.
+- Added change-type labels such as feature, improvement, and fix to the in-app and public version history.
+- Added a Display setting and CLI option to expand turn progress by default.
+- Added CLI commands to fetch and refresh model lists per account.
+- Added --priority support to cockpit ask update for changing the priority of an existing Ask.
+- Fixed Antigravity turns staying running during background waits and blocking Ask answers or queued messages.
+- Fixed cockpit task send sometimes hanging when sending a message to a running Antigravity task.
+- Fixed in-use account profile removal so Crew tasks can be switched directly from the dialog.
+- Fixed Linux (GNOME Wayland) repeatedly showing global shortcut confirmation dialogs on startup.
+- Improved new-task submission status feedback and preserved pre-creation failure reasons.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Codex の Persistent モードと GPT-6.3 Astra に対応しました。
+- アプリ内と公開ページのバージョン履歴に、機能追加・改善・不具合修正などの変更種別ラベルを表示するようにしました。
+- 設定の「表示」と CLI から、ターンの途中経過を最初から展開して表示できるようになりました。
+- アカウントごとのモデル一覧を CLI から取得・更新できるようになりました。
+- CLI から送信済みの Ask の重要度（--priority）を変更できるようになりました。
+- Antigravity でバックグラウンド処理の待機中にターンが終了せず、Ask 回答や後続の送信が止まる問題を修正しました。
+- 実行中の Antigravity タスクへ CLI からメッセージを送った時に、コマンドが完了しないことがある問題を修正しました。
+- 使用中のアカウントプロファイルを削除する時、クルーのタスクもその場で別アカウントへ切り替えられるように修正しました。
+- Linux（GNOME Wayland）で起動のたびにグローバルショートカットの確認ダイアログが表示され続ける問題を修正しました。
+- 新規タスクの送信中の状態表示と、作成前の失敗時に理由を保持・表示する動作を改善しました。
+
+</details>
+
 ## v5.4.1 — 2026-12-11
 
 **Type:** patch · **Platforms:** macOS, Linux
