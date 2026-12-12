@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.2 — 2026-12-12
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added support for Codex Persistent mode and GPT-6.3 Astra.
 - Added change-type labels such as feature, improvement, and fix to the in-app and public version history.
