@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.3 — 2026-12-13
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed cockpit CLI failing in environments with an overridden home directory, including additional Antigravity accounts.
 
