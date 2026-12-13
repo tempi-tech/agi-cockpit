@@ -81,7 +81,7 @@ For when to use a Crew's periodic check instead, see [Periodic checks and Autoru
 cockpit autorun create --name "Morning review" --instruction "Review today's work" --target-crew <crew> --type cron --expression "0 9 * * *"
 ```
 
-`--target-crew` accepts a Crew ID or name and cannot be combined with `--target-task`. A Crew's internal task cannot be an existing-task target. If the Crew is removed, the Autorun is disabled and marked `target-crew-unavailable`; select an existing Crew before enabling it again. `cockpit autorun get` exposes `executionTarget` and `targetCrewId`.
+`--target-crew` accepts a Crew ID or name and cannot be combined with `--target-task`. Add `--target-crew-session <session>` to deliver to a specific active subsession of that Crew (omitting it or passing `main` delivers to the Crew's main session). A Crew's internal task cannot be an existing-task target. If the Crew is removed, the Autorun is disabled and marked `target-crew-unavailable`; if a targeted subsession is archived or deleted, the Autorun is disabled and marked `target-crew-session-unavailable` instead of delivering to another session. Select an existing Crew or active session (or `main`) before enabling it again. `cockpit autorun get` exposes `executionTarget`, `targetCrewId`, and `targetCrewSessionId`.
 
 An Autorun created or changed by a Crew or its child task retains that provenance. Its requests to a Crew are task messages rather than owner requests, and tasks it creates inherit the creating Crew's limits. Removing the creating Crew disables it with `creator-crew-unavailable`; owner re-enablement clears that provenance. See the [Autorun reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/autorun).
 

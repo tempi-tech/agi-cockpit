@@ -81,7 +81,7 @@ DesktopまたはPWAで、実行先に「クルー」を選び、送信先のク�
 cockpit autorun create --name "朝の確認" --instruction "今日の作業を確認してください" --target-crew <crew> --type cron --expression "0 9 * * *"
 ```
 
-`--target-crew`はクルーのIDまたは名前を受け取り、`--target-task`とは併用できません。クルーの内部タスクを既存タスクの送信先に指定することもできません。クルーが削除されると自動実行は無効になり、`target-crew-unavailable`で要確認になります。存在するクルーを選び直してから有効にしてください。`cockpit autorun get`の`executionTarget`と`targetCrewId`で実行先を確認できます。
+`--target-crew`はクルーのIDまたは名前を受け取り、`--target-task`とは併用できません。`--target-crew-session <session>`を添えると、そのクルーの有効なサブセッションを宛先に指定できます（省略時または`main`指定時はメインセッションへ届きます）。クルーの内部タスクを既存タスクの送信先に指定することもできません。クルーが削除されると自動実行は無効になり、`target-crew-unavailable`で要確認になります。宛先のサブセッションがアーカイブまたは削除された場合も別セッションへ誤送信せず無効になり、`target-crew-session-unavailable`で要確認になります。存在するクルーや有効なセッション（またはメインセッション）を選び直してから有効にしてください。`cockpit autorun get`の`executionTarget`・`targetCrewId`・`targetCrewSessionId`で実行先を確認できます。
 
 クルーや子タスクが作成・変更した自動実行は、その由来を保持します。クルー宛ての依頼はオーナーの指示ではなくタスクからの発言として届き、新規タスクは作成元クルーの制限を引き継ぎます。作成元クルーを削除すると`creator-crew-unavailable`で無効になり、オーナーが再び有効にすると由来が解除されます。[自動実行のリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/autorun)も参照してください。
 
