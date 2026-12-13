@@ -4,6 +4,19 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.3 — 2026-12-13
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed cockpit CLI failing in environments with an overridden home directory, including additional Antigravity accounts.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Antigravity の追加アカウントなど、ホームディレクトリが切り替わる環境で cockpit CLI が実行できない問題を修正しました。
+
+</details>
+
 ## v5.4.2 — 2026-12-12
 
 **Type:** patch · **Platforms:** macOS, Linux
