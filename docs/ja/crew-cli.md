@@ -174,6 +174,14 @@ cockpit crew notes remove <note-id> --crew <crew>
 
 ローカルの`session send`は、認証済みのクルーのメイン・ほかのセッション・子タスクから、`crew send`と同じ権限と送信先の検査で送れます。対象セッションは指定したクルーに属する必要があります。存在しなければ`session_not_found`になり、メインには代送しません。受信する`crew_id`と返信先の`session`は、子タスクの親セッションも含め、認証済みの送信元タスクからCockpitが決めます。返信にはそのセッションへの`session send`を使います。返信先IDや本文だけではオーナー権限を得られず、オーナー由来の印は既存の`crew send`の規則に従います。
 
+## 作業中の別クルーへ割り込む
+
+オーナーの依頼から始まった認証済みクルーのターン、またはその検証済みの印を持つ子タスクは、`cockpit crew send`と`cockpit crew session send`に`--steer`を添えられます。ローカルと`--host`で使えます。それ以外の呼び出しは`owner_request_required`になり、本文にオーナーらしい文を書いても権限は得られません。受信側の「作業中の割り込み」の設定にも従います。
+
+発言は1回だけキューに登録されます。`delivery: "steered"`なら割り込みを確認済みです。相手が停止・再起動・会話の圧縮・送信中、または承認・質問・Askの回答待ちなら、理由を付けてキューに残します。待機中の依頼は取り消さず、同じ発言で割り込みを繰り返しません。`delivery: "uncertain"`や通信エラーでは、再送前に相手の会話とキューを確認します。古いリモート側が明示的に操作を拒否した場合だけ、通常のキュー送信へ1回切り替えます（`unsupported_peer`）。タイムアウトでは代送しません。`task send`では使えません。
+
+送信元のCockpitがオーナー由来のターンを検証します。リモート受信は同一オーナーのTailscaleホストへの既存の信頼と由来の形式確認を使い、元のターンの証明や再送攻撃の防止を独立して行うものではありません。[クルーのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew#selective-interruption)も参照してください。
+
 ## セッションの実行環境を選ぶ
 
 `cockpit crew session model <session> --agent-type codex --model default --crew <crew>`で、一つのセッションに固有のハーネスとモデルを指定できます。`--effort`で推論レベルを指定します。`cockpit crew session model <session> --inherit --crew <crew>`でクルーの設定に戻せます。`session new`でも`--agent-type`、`--model`、`--effort`を使えます。これらの操作はローカルのみです。ハーネスを変えると今のターン終了後に新しい会話を始めます。[セッションの動作と権限](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)も確認してください。

@@ -174,6 +174,14 @@ Use IDs from `notes list`; missing notes return `note_not_found`. Notes are one 
 
 Local `session send` accepts sends from authenticated Crew main sessions, other sessions, and child tasks, using the same permission and destination checks as `crew send`. The target session must belong to the selected Crew. A missing session fails with `session_not_found`; it never falls back to main. Cockpit derives `crew_id` and the return `session` from the authenticated sending task, including a child's parent session. Reply to that session with `session send`. The return ID and message text grant no owner authority; the owner-origin mark follows the existing `crew send` rules.
 
+## Interrupt another Crew’s work
+
+An authenticated Crew turn that began from the owner’s request, or a child task carrying that verified mark, can add `--steer` to `cockpit crew send` or `cockpit crew session send`. It works locally and with `--host`. Other callers receive `owner_request_required`; writing owner-like text does not grant authority. The receiving Crew’s **Interrupting its work** setting still applies.
+
+The message enters the Queue once. `delivery: "steered"` confirms interruption. A stopped, restarting, compacting, or sending receiver, or one waiting for an approval, question, or Ask, keeps it queued with a reason. Pending requests are not cancelled, and the queued item does not repeatedly attempt interruption. For `delivery: "uncertain"` or a transport error, inspect the conversation and Queue before retrying. Only an explicit rejection by an older remote peer falls back to one ordinary queued send (`unsupported_peer`); a timeout does not. `task send` does not support this option.
+
+The issuing Cockpit verifies the owner-request turn. Remote reception retains the trust in a same-owner Tailscale host and checks the origin format; it does not independently prove the originating turn or prevent replay. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#selective-interruption).
+
 ## Choose a session’s runtime
 
 Use `cockpit crew session model <session> --agent-type codex --model default --crew <crew>` to give one session its own harness and model. `--effort` sets its reasoning effort. Use `cockpit crew session model <session> --inherit --crew <crew>` to follow the Crew again. `session new` also accepts `--agent-type`, `--model`, and `--effort`. These operations are local-only. Changing harness starts a new conversation after the current turn; see [session behavior and permissions](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).

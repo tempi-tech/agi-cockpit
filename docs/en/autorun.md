@@ -4,7 +4,7 @@
 
 Learn how Autorun starts a new task or sends an instruction to an existing task or Crew from a one-time, interval, or cron schedule.
 
-> Verified with AGI Cockpit 4.142.0 on 2026-11-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
+> Verified with AGI Cockpit 5.4.4 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
 
 Autorun starts a new task or sends an instruction to an existing task or Crew at a specified time, interval, or cron schedule. It does not coordinate several agents inside one run. It is an independent way to start or continue the same kind of work when it is needed.
 
@@ -73,7 +73,7 @@ Claude, Codex, Grok Build, Cursor, and Qoder Autoruns store either **Auto** or a
 
 ## Send a scheduled request to a Crew
 
-In Desktop or the PWA, choose **Crew** as the execution target and select the Crew. The instruction joins that Crew's Queue and uses its settings at delivery. It waits while the Crew is stopped. A run recorded as `delivered` means the request reached the Queue, not that the work finished. Review the Crew's conversation for the result.
+In Desktop or the PWA, choose **Crew** as the execution target and select the Crew. If it has active subsessions, choose **Session**; **Main session (default)** is used otherwise. The instruction joins that Crew's Queue and uses its settings at delivery. It waits while the Crew is stopped. A run recorded as `delivered` means the request reached the Queue, not that the work finished. Review the Crew's conversation for the result.
 
 For when to use a Crew's periodic check instead, see [Periodic checks and Autoruns](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule).
 
@@ -99,7 +99,9 @@ A task stopped by an Ask, a permission prompt, a usage limit, a process error, a
 
 Existing-task Autoruns never complete their target, and Terminal Autoruns do not offer the option because a terminal task never reports `turn_complete`.
 
-An existing-task Autorun sends its text as that task's next instruction. If the target can accept input, delivery happens immediately. If it is running or stopped by a usage limit, Cockpit stores the instruction in a persistent main-process queue until the task becomes ready. The queue has no timeout, and completed or errored targets are resumed automatically when possible. Delivery fails, disables the Autorun, and marks it as needing attention if the target is deleted, cannot be resumed, or is a Windows Terminal task whose foreground process cannot be verified safely.
+An existing-task Autorun sends its text as that task's next instruction. If the target can accept input, delivery happens immediately. If it is running or stopped by a usage limit, Cockpit stores the instruction in a persistent main-process queue until the task becomes ready. An unanswered Cockpit Ask does not block delivery after the current turn ends, even while `readyForNextPrompt` remains `false`. A running turn, a permission prompt, or a question from the agent still holds delivery. If another message starts a turn first and the agent refuses delivery as busy, the instruction stays queued; other send failures are recorded as failed and are not resent automatically. The queue has no timeout, and completed or errored targets are resumed automatically when possible. Delivery fails, disables the Autorun, and marks it as needing attention if the target is deleted, cannot be resumed, or is a Windows Terminal task whose foreground process cannot be verified safely.
+
+Desktop and the PWA show the current reason for a queued delivery in the collapsed run-history line. Expand the record to inspect wait periods and their release times, acceptance, outcome, and diagnostics. Waiting to send and waiting for a response after acceptance are separate states; acceptance does not mean the work is complete.
 
 The Autorun manager supports:
 

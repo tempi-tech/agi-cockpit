@@ -14,6 +14,14 @@ When a running Crew's chat connection needs a new sign-in, valid credentials, pe
 
 If **Send now** cannot deliver a queued Crew message, Cockpit displays the reason and keeps it queued. Wait for any context compaction, approval, or question to finish, then retry. Finishing automatic compaction makes sending available again when no other blocker remains.
 
+### Discord refused a send
+
+The notice identifies the DM, channel, or thread when known, and shows the permissions to check. Code `50001` means the Crew cannot access that place; `50013` means a permission is missing, but Discord does not identify which one.
+
+For a channel, check **View Channel** and **Send Messages**. For a thread, check **View Channel** and **Send Messages in Threads** in the parent channel’s **Edit Channel → Permissions**. Check channel overrides for denials, then the Crew’s role under **Server Settings → Roles** for permissions not allowed by overrides. Replies may also need **Read Message History**, files **Attach Files**, and link previews **Embed Links**.
+
+For a DM, ask the recipient to check that they share a server with the Crew and allow DMs from server members. The notice clears after a send succeeds; dismissing it alone does not repair permissions.
+
 ## Google Chat setup cannot verify the project
 
 Update to v5.0.0 and retry setup if it keeps showing **Could not verify the Crew's Google Cloud project**. When a previous attempt saved only a proposed project ID and Google gives the specific “no permission or it may not exist” response, Cockpit can create a new project instead of repeatedly checking that proposal. It does not discard an already confirmed project or treat other permission errors as a missing project. This fix still awaits real-service verification.
@@ -199,6 +207,8 @@ The Crew stops, and chat messages wait in the Queue. The conversation shows **Us
 - **Continue with (agent)** switches to another agent you are signed in to. **This starts a new session, and the conversation so far is not sent to the new agent.** The Crew checks the state before continuing
 - Choosing another account in the account selector of the message box switches while keeping the conversation
 - If you set the account to **Auto**, it automatically moves to another signed-in account when it hits a limit. The conversation shows **Switched to another account after a usage limit**
+
+With **Auto**, if every account is exhausted, the Crew checks again at the next known account reset, when usage is refreshed, shortly after Cockpit starts, and every few hours if no reset is known. When another account of the same agent has capacity, it switches and delivers queued messages one at a time. With no queued messages, the stopped turn continues once only if usage-limit auto-resume is enabled. A fixed account waits for its own reset. An owner’s explicit stop remains stopped.
 
 ### Choosing how to continue from a DM
 

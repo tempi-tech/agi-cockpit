@@ -4,7 +4,7 @@
 
 Learn how to set up the periodic check in which a Crew reviews its own work, how to use Autoruns to give a Crew work at set times, and when to use a Mission instead.
 
-> Verified with AGI Cockpit 5.1.2 on 2026-11-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
+> Verified with AGI Cockpit 5.4.4 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
 
 There are two ways to make a Crew act on a schedule. Both are in the **Schedule** tab of the Crew's settings.
 
@@ -111,6 +111,10 @@ There are two ways to create one.
 - **Create it in the app.** Press **Add an Autorun** in the **Schedule** tab. Enter a name and an instruction, and choose **Run timing** from **Once**, **Interval**, or **Scheduled**
 
 You can also create one from **Autorun tasks** above the task list by choosing **Crew** under **Execution target**. For details, see [Autorun](https://agi-labo.com/en/tools/cockpit/docs/autorun).
+
+### Choose the destination session
+
+In Desktop and the PWA, **Session** selects an active subsession when one is available. The default is the main session. An archived or deleted target disables the Autorun with **Needs attention**; it never falls back to another session. Select an active session or the main session before enabling it again. From the CLI, add `--target-crew-session <session>` to a Crew-targeted Autorun, or use `--target-crew-session main` to return to the main session.
 
 ### One-time promises
 
