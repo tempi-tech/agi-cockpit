@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.4 — 2026-12-14
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed Crew Auto switching and recovery when another account regains available usage.
 - Fixed Autorun delivery to idle existing tasks while an Ask remains open.
