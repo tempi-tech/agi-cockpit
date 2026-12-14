@@ -4,6 +4,37 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.4 — 2026-12-14
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed Crew Auto switching and recovery when another account regains available usage.
+- Fixed Autorun delivery to idle existing tasks while an Ask remains open.
+- Improved Autorun history to show why delivery is waiting.
+- Added targeting of a specific Crew sub-session for scheduled Autoruns.
+- Added --steer for Crew messages to interrupt a working recipient from an owner-requested turn.
+- Improved Discord permission errors with the affected location, permissions to check, and recovery steps.
+- Improved child-process cleanup and process protection on Windows.
+- Changed Windows process handling to block new processes requiring protection when protection cannot start, while keeping history and settings available.
+- Fixed the displayed agent and model immediately after creating a Crew sub-session.
+- Fixed remote PCs and the PWA reflecting a sub-session returning to the main agent settings.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- CrewのAutoで別アカウントの利用枠が回復した際に、自動で切り替えて作業を再開するよう修正しました。
+- 待機中の既存タスクへの自動実行が、Askを開いたままでも届くよう修正しました。
+- 自動実行の履歴に、配信を待っている理由を表示するよう改善しました。
+- クルー宛ての定期実行で、特定のサブセッションを宛先に指定できるようになりました。
+- クルー間送信に、オーナーの依頼から始まったターンから作業中の相手へ割り込める --steer オプションを追加しました。
+- Discord連携で権限不足が起きた際に、対象場所・確認する権限・対処手順を表示するよう改善しました。
+- Windowsで終了時の子プロセス回収とプロセス保護を強化しました。
+- Windowsでプロセス保護を開始できない場合、履歴や設定を利用できる状態を保ちながら、保護が必要な新規プロセスの起動を停止するようにしました。
+- クルーのサブセッション作成直後に、そのセッションで選んだエージェントとモデルを正しく表示するよう修正しました。
+- 別のPCやPWAで、サブセッションをメインのエージェント設定へ戻した結果が正しく反映されるよう修正しました。
+
+</details>
+
 ## v5.4.3 — 2026-12-13
 
 **Type:** patch · **Platforms:** macOS, Linux
