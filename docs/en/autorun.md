@@ -4,7 +4,7 @@
 
 Learn how Autorun starts a new task or sends an instruction to an existing task or Crew from a one-time, interval, or cron schedule.
 
-> Verified with AGI Cockpit 5.4.4 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
+> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
 
 Autorun starts a new task or sends an instruction to an existing task or Crew at a specified time, interval, or cron schedule. It does not coordinate several agents inside one run. It is an independent way to start or continue the same kind of work when it is needed.
 
@@ -17,6 +17,8 @@ Autorun requires an AGI Lab membership. Cockpit verifies membership not only at 
 People who are not members and try Autorun see that it is a member feature, with links to membership plans and member sign-in. If AGI Lab reports an approaching sign-in expiry, Cockpit notifies you three days before it and shows a **Sign in** action. An expired or revoked sign-in produces separate renewal guidance; scheduled work waits for authentication as described below.
 
 Schedules run inside the AGI Cockpit app process. Closing every window on macOS does not stop the scheduler. The operating-system scheduler does not launch Cockpit after the process exits, but Cockpit performs one catch-up per Autorun when it restarts or resumes within 24 hours of an unhandled scheduled time. Older occurrences are recorded as missed instead of silently starting stale work.
+
+For a new Antigravity task, you can also set `--approval-mode auto`. Antigravity Auto uses `agy acp --sandbox` and ACP mode `auto`. If unavailable, rejected, or unconfirmed, it warns and falls back to Supervised without granting Full access. Permission requests go to a person. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for the real-test scope and unverified cases.
 
 ## Schedule types
 

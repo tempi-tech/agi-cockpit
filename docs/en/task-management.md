@@ -4,7 +4,7 @@
 
 Learn how to create and delegate Cockpit tasks, inspect state and reports, send follow-ups, resume work, and finish tasks safely through the CLI.
 
-> Verified with AGI Cockpit 5.2.6 on 2026-12-05. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
+> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-management)
 
 `cockpit task` lets an AI agent or person create Cockpit tasks, read their state, send the next instruction, and collect results. Use this flow to delegate one job to another task. Use [Fleet](https://agi-labo.com/en/tools/cockpit/docs/fleet) when a reusable YAML workflow needs dependency order.
 
@@ -81,7 +81,9 @@ Codex Native UI accepts `--service-tier standard|fast|ultrafast`. `fast` and `ul
 
 `--approval-mode` accepts `supervised`, `accept-edits`, `auto`, or `full-access`. It overrides the per-task default for Cockpit Agent and agents in Native UI. Terminal UI and Terminal tasks reject it.
 
-`auto` (Auto) is available in Native UI for Claude, Codex, and Grok Build. The agent’s own reviewer evaluates commands and edits, allows routine actions, and blocks risky actions or sends them for human approval. It never answers questions or Asks. Other agents reject `auto`. Changes apply immediately for Claude and from the next turn for Codex. Grok Build restarts its idle session while preserving the conversation; changes are rejected while work or a pending request remains. If model, account, or organization restrictions prevent Claude or Codex from using Auto, Cockpit displays the effective mode and posts a chat notice. Grok Build’s runtime mode cannot be read back, so that check does not cover Grok Build. Cockpit never automatically falls back to full access.
+`auto` (Auto) is available in Native UI for Claude, Codex, Grok Build, and Antigravity. The agent’s own reviewer evaluates commands and edits, allows routine actions, and blocks risky actions or sends them for human approval. It never answers questions or Asks. Other agents reject `auto`. Changes apply immediately for Claude and from the next turn for Codex. Grok Build restarts its idle session while preserving the conversation; changes are rejected while work or a pending request remains. If model, account, or organization restrictions prevent Claude or Codex from using Auto, Cockpit displays the effective mode and posts a chat notice. Grok Build’s runtime mode cannot be read back, so that check does not cover Grok Build. Cockpit never automatically falls back to full access.
+
+Antigravity Auto uses `agy acp --sandbox` and ACP mode `auto`. If unavailable, rejected, or unconfirmed, it warns and falls back to Supervised without granting Full access. Permission requests go to a person. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for the real-test scope and unverified cases.
 
 ```bash
 cockpit task create \

@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -88,11 +88,11 @@ Queued setup events are saved temporarily in the OS application-data area for re
 
 ## Distinguish approvals from Ask
 
-Antigravity approval Auto is unsupported; saved Auto choices use Supervised. Automatic tool approvals are once per known request. Increased access starts on a new turn; restrictions apply immediately, including during native steering. An explicit human always-allow decision can persist at the provider and is separate from automatic turn policy.
+Antigravity Auto uses `agy acp --sandbox` and ACP mode `auto`, confirmed before a prompt is sent. If unavailable, rejected, or unconfirmed, it warns and falls back to `default` / Supervised without granting Full access. Permission requests in Auto go to a person. If a return from Auto to `default` cannot be confirmed within the default 10-second deadline, the session stops. Automatic tool approvals are once per known request. Increased access starts on a new turn; restrictions apply immediately, including during native steering. An explicit human always-allow decision can persist at the provider and is separate from automatic turn policy.
 
 `supervised`, `accept-edits`, `auto`, and `full-access` define the boundary of agent tool operations. When one-time approval, always allow, or deny is offered, inspect the operation, path, command, and external destination. “Always allow” affects later operations of the same kind, so prefer one-time approval when the scope is unclear.
 
-`auto` (Auto) is available in Native UI for Claude, Codex, and Grok Build. The agent’s own reviewer evaluates commands and edits, allows routine actions, and blocks risky actions or sends them for human approval. It never answers questions or Asks. Other agents reject `auto`. Changes apply immediately for Claude and from the next turn for Codex. Grok Build restarts its idle session while preserving the conversation; changes are rejected while work or a pending request remains. If model, account, or organization restrictions prevent Claude or Codex from using Auto, Cockpit displays the effective mode and posts a chat notice. Grok Build’s runtime mode cannot be read back, so that check does not cover Grok Build. Cockpit never automatically falls back to full access.
+`auto` (Auto) is available in Native UI for Claude, Codex, Grok Build, and Antigravity. The agent’s own reviewer evaluates commands and edits, allows routine actions, and blocks risky actions or sends them for human approval. It never answers questions or Asks. Other agents reject `auto`. Changes apply immediately for Claude and from the next turn for Codex. Grok Build restarts its idle session while preserving the conversation; changes are rejected while work or a pending request remains. If model, account, or organization restrictions prevent Claude or Codex from using Auto, Cockpit displays the effective mode and posts a chat notice. Grok Build’s runtime mode cannot be read back, so that check does not cover Grok Build. Cockpit never automatically falls back to full access.
 
 On Windows, Codex runs commands in its own sandbox except in `full-access`. Network project folders, including shared drives and UNC paths, are excluded from writable roots, but their paths are still shared with the agent. The elevated sandbox uses a separate user with restricted network access, so reads may also fail or require approval. If `setup refresh had errors` appears, move the working folder to a local drive, or review the permission implications before changing the approval mode or Codex Windows sandbox configuration. See the [task CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/task).
 

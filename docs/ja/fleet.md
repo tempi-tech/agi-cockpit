@@ -4,7 +4,7 @@
 
 FleetのYAMLで依存関係付きの複数エージェント処理を定義し、ライブグラフで監督し、停止や失敗から安全に復旧する方法を説明します。
 
-> AGI Cockpit 5.2.2で2026-12-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
+> AGI Cockpit 5.4.5で2026-12-14に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
 
 Fleetは、複数のAIエージェント、コマンドによる検証、人の承認を依存関係グラフとしてYAMLに定義し、一つのRunとして実行する機能です。各エージェントノードは通常のCockpitタスクとして動き、Cockpitが実行順、並列数、待機、再開、履歴を管理します。
 
@@ -181,7 +181,9 @@ Fleet定義、file selector、`--directory`は接続先コンピューター上�
 
 一つのRunでClaudeに設計、Codexに実装、Grok Buildに調査を割り当てられます。ただし、エージェントが対応しない設定をノードへ直接書くと検証に失敗します。`defaults`または`*`から広く継承された非対応設定だけは、そのノードから除外されます。
 
-`approval`は`supervised`、`accept-edits`、`auto`、`full-access`を指定できます。`auto`（自動審査）はClaude、Codex、Grok BuildのネイティブUIで利用できます。非対応エージェントのノードへ直接指定すると検証エラーになります。`defaults`や`*.approval`から継承した`auto`は、承認モードに対応する他のエージェントでは`supervised`になり、承認モード自体に非対応なら除外されます。[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)で自動審査の境界も確認してください。
+`approval`は`supervised`、`accept-edits`、`auto`、`full-access`を指定できます。`auto`（自動審査）はClaude、Codex、Grok Build、AntigravityのネイティブUIで利用できます。非対応エージェントのノードへ直接指定すると検証エラーになります。`defaults`や`*.approval`から継承した`auto`は、承認モードに対応する他のエージェントでは`supervised`になり、承認モード自体に非対応なら除外されます。[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)で自動審査の境界も確認してください。
+
+Antigravityの自動審査は `agy acp --sandbox` とACPの `auto` を使います。非対応・切替拒否・確認不能の場合は警告して監視ありへ戻し、フルアクセスへ広げません。承認要求は人へ渡します。実測範囲と未確認点は[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)を参照してください。
 
 `max_parallel`はグラフの幅ではなく、同時にアクティブにできるノード数です。既定値は4、範囲は1〜32です。マシンの容量と利用できるエージェントアカウント数に合わせます。
 

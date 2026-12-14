@@ -4,7 +4,7 @@
 
 Learn the four approval modes for a Crew and how to choose one, what waiting for approval looks like and how to answer, and how child task approval modes are decided.
 
-> Verified with AGI Cockpit 4.142.0 on 2026-11-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-approval)
+> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-approval)
 
 The approval mode decides at which of a Crew's operations it waits for a person's permission. **When a Crew stops replying, first check whether it is waiting for an approval.** This is where newcomers get stuck most often.
 
@@ -84,7 +84,7 @@ You can change it on the New Task screen when creating the Crew.
 
 **If you use a Crew from a chat while it is still Supervised, it stops often.** A Crew works when no one is watching, so its reply stops while it waits for approval.
 
-**Auto may be unavailable or may not take effect.** Auto exists only for Claude, Codex, and Grok Build. Depending on the model or account, it cannot be used and the Crew runs Supervised. For Claude and Codex, a notice such as "Auto is not in effect in this session, so it is running in Supervised." then appears in the conversation. It never switches to Full access on its own.
+**Auto may be unavailable or may not take effect.** Auto is supported for Claude, Codex, Grok Build, and Antigravity. Depending on the model or account, it cannot be used and the Crew runs Supervised. For Claude and Codex, a notice such as "Auto is not in effect in this session, so it is running in Supervised." then appears in the conversation. It never switches to Full access on its own.
 
 **Decide on Full access together with who may talk to it.** In Full access, commands and file edits on this computer run without confirmation, triggered by requests from the people who may talk to it or by text the Crew reads (chat messages, attachments, web pages). See [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
 
@@ -99,6 +99,7 @@ When the change takes effect depends on the agent.
 | Claude | Immediately |
 | Codex | From the next turn |
 | Grok Build | Turning Auto on or off restarts the session. You cannot change it while it is working or waiting for an approval or a question, so try again after the turn ends |
+| Antigravity | An idle session restarts when the launch conditions needed for Auto change. Leaving Auto requires confirmation of `default`; failure to confirm stops the session |
 
 When you change the agent, the current mode is kept if the new agent has it. Otherwise, the Crew uses that agent's most careful mode. On Windows, a Crew in Auto that changes to Codex uses Full access instead.
 
@@ -157,7 +158,7 @@ On Windows, a Codex Crew in a mode other than **Full access** may be unable to l
 
 **Muse Code:** Only Auto-accept edits and Full access. New Crews start with Full access. Muse Code does not confirm before editing files inside the workspace, so Cockpit does not offer Supervised.
 
-**Antigravity:** Official ACP supports permission prompts. Supervised asks before tools that need approval; approval-mode Auto is distinct from account Auto selection, which Antigravity does not support.
+**Antigravity:** Auto uses `agy acp --sandbox` and ACP mode `auto`, confirmed before a prompt is sent. If unavailable, rejected, or unconfirmed, it warns and falls back to Supervised without granting Full access. Permission requests in Auto still go to a person. If a return to `default` is unconfirmed after the default 10-second deadline, the session stops. New Antigravity Crews still default to Full access, and existing Crew settings stay unchanged. See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models) for the real-test scope and unverified cases; approval-mode Auto is distinct from account Auto selection, which Antigravity does not support.
 
 For details, see [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models).
 
