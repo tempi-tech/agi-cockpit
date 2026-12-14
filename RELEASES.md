@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.5 — 2026-12-14
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added Auto approval mode for Antigravity tasks and Crews.
 - Improved version history readability by aligning change badges and text.
