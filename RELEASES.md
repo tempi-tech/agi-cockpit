@@ -4,6 +4,21 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.5 — 2026-12-14
+
+**Type:** patch · **Platforms:** macOS
+
+- Added Auto approval mode for Antigravity tasks and Crews.
+- Improved version history readability by aligning change badges and text.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Antigravityのタスクとクルーで、承認モード「自動審査」を利用できるようになりました。
+- バージョン履歴で変更の種類を示すバッジと本文の位置を揃え、読みやすくしました。
+
+</details>
+
 ## v5.4.4 — 2026-12-14
 
 **Type:** patch · **Platforms:** macOS, Linux
