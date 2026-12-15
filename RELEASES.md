@@ -4,6 +4,31 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.6 — 2026-12-15
+
+**Type:** patch · **Platforms:** macOS
+
+- Added text size controls to standalone Markdown file previews in the right side panel.
+- Changed completed Fleet Runs and all their tasks to move to Completed in the task list while preserving history.
+- Changed the regular task list to hide Crew child tasks while keeping them visible when pinned or searching.
+- Improved collapsed reasoning previews to fit the actual line width.
+- Fixed CLI ready notification buttons being hidden while the in-app browser is open.
+- Fixed Crew Ask cards closing or switching to another Ask when moving the pointer diagonally toward them.
+- Fixed single-session Crews creating Cockpit-only sessions that were hidden from the list.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- 右サイドパネルのMarkdownファイルの単独プレビューで、文字サイズを調整できるようになりました。
+- FleetのRunと配下の全タスクが完了すると、履歴を保持したままタスク一覧の「完了」へ移すようにしました。
+- クルーの子タスクを通常のタスク一覧で非表示にし、ピン留め時と検索時には表示するようにしました。
+- 折りたたんだ推論のプレビューを、実際の1行の幅に合わせて表示するよう改善しました。
+- 内蔵ブラウザを開いているときに、CLI準備完了通知のボタンが隠れる問題を修正しました。
+- クルーのAskカードへ斜めにポインターを動かしたとき、カードが閉じたり別のAskに切り替わったりする問題を修正しました。
+- シングルセッション設定のクルーで、一覧に見えないCockpit専用セッションが作成される問題を修正しました。
+
+</details>
+
 ## v5.4.5 — 2026-12-14
 
 **Type:** patch · **Platforms:** macOS, Linux
