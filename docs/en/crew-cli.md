@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -148,7 +148,7 @@ cockpit crew memory list <crew>
 cockpit crew memory get <crew> MEMORY.md
 ```
 
-Use `--sessions single` to return to one conversation. `<session>` accepts a session ID, `main`, a place ID, or a unique place name. Address a Cockpit-only conversation by its ID. Session commands run from the owner's side or the main session.
+Use `--sessions single` to return to one conversation. `session new` requires `--sessions places`; in single-session mode it returns `sessions_single` and creates nothing, with or without a first message. Existing Cockpit-only sessions keep their conversations and accept the other session commands. `<session>` accepts a session ID, `main`, a place ID, or a unique place name. Address a Cockpit-only conversation by its ID. Session commands run from the owner's side or the main session.
 
 `session close` remains an alias for `session archive`; use `archive` in new instructions. Lists include archived sessions with `archivedAt`, replacing `closedAt`; saved older closed sessions are read as archived. Restore only returns a session to the list and does not start it. `session delete` is irreversible and does not ask for an extra CLI confirmation. Check its ID and save needed results before running it. Main refuses archive/restore (`main_session_not_archivable`) and deletion (`main_session_not_deletable`); use `session reset main` to start it over.
 

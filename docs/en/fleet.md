@@ -4,7 +4,7 @@
 
 Learn how to define dependency-aware multi-agent work in Fleet YAML, supervise its live graph, and recover safely from interruption or failure.
 
-> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/fleet)
+> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/fleet)
 
 Fleet defines multiple AI agents, command-based verification, and human approval as a dependency graph in YAML, then executes that graph as one Run. Each agent node is a normal Cockpit task. Cockpit manages execution order, parallelism, waiting, recovery, and history.
 
@@ -272,6 +272,8 @@ cockpit fleet retry <runId> --node <nodeId> --set '<nodeId>.account=<profile>'
 ```
 
 Cockpit retains the 200 most recent terminal Runs. `remove` permanently deletes the event history. Save needed reports, diffs, and publication URLs first, and stop a running or paused Run before removing it.
+
+When the Run and all its tasks are completed, its Fleet group moves to **Completed** in Desktop and PWA task lists. A completed Run stays in the ordinary list while any of its tasks remains open. This change of placement preserves Run and task history.
 
 ## Complete tasks left by a Run
 

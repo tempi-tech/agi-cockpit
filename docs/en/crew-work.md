@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -145,7 +145,7 @@ The Crew hands time-consuming work to child tasks. The Crew decides how to hand 
 - "Hand this to a child task"
 - "Do this in a Codex child task"
 
-Handed-off tasks appear in the Crew's conversation and in the task list. **Open** takes you to that task.
+Handed-off tasks appear in the Crew's conversation. **Open** takes you to that task. They are hidden from the ordinary task list unless pinned or found through search; use the Crew's **Child tasks** panel to inspect them.
 
 **Child tasks do not see the Crew's conversation.** The Crew writes the information they need into the request, including the instruction to use `cockpit ask` when they need a decision from the parent Crew, rather than burying a question in a result report.
 
@@ -200,7 +200,7 @@ In the Crew's settings, choose **Multi-session (per place)** or **Single session
 
 With multiple sessions, channels, threads, and DMs each have a separate conversation and can receive answers at the same time. Threads inside a DM use that DM's conversation. The main session receives requests from Cockpit, periodic checks, Autoruns without a specified destination session, and Cockpit notices. An Autorun can instead target an active subsession; see [Periodic checks and Autoruns](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule). Only the main session writes memory, the role, periodic-check rules, and skills. Place sessions record work under `work/` and share information through shared notes. Child-task reports and Ask answers return to the session that created them. Place and Cockpit-only sessions stop after an idle hour and resume the same conversation at the next message.
 
-With a single session, messages from every place go to the main session. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
+With a single session, messages from every place go to the main session. Creating a Cockpit-only session requires **Multi-session (per place)**. In single-session mode, `cockpit crew session new` returns `sessions_single` without creating a session. Existing Cockpit-only sessions keep their conversations and remain accessible through the other session commands. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
 
 ### Open a conversation from the list
 

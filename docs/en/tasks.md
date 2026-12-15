@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -34,9 +34,9 @@ The **Device** filter in the Desktop task list shows only **This device** by def
 
 Remote rows show the task name, instruction preview, state, pending Ask, agent, working folder, and time, and follow the current search, sort order, and agent filter. Select a row to open that device's PWA task detail in the Desktop work area. Confirm the displayed device name before reading the conversation, sending a message, answering an Ask, or stopping or completing the task. The remote row itself has no action menu.
 
-Tasks under each remote device are always grouped by that device's project, falling back to their folder when no project is supplied. Crew children stay under their Crew; completed tasks remain in the device's single **Completed** section. Collapsing a remote group is temporary. Older devices that cannot share Crews show an update notice; update Cockpit on that device to include them.
+Tasks under each remote device are always grouped by that device's project, falling back to their folder when no project is supplied. Active Crew children appear under their Crew when searching; completed tasks remain in the device's single **Completed** section. Collapsing a remote group is temporary. Older devices that cannot share Crews show an update notice; update Cockpit on that device to include them.
 
-Remote lists also include Crews and their child tasks. Crew rows show their avatar and state; hover for chat-connection status and the number of running child tasks. An unanswered Ask in a child also marks its Crew. The **Type** filter applies to remote rows too, and child tasks appear beneath their parent with **Show more** and **Collapse** when needed.
+Remote lists also include Crews; their active child tasks are hidden until you search. Crew rows show their avatar and state; hover for chat-connection status and the number of running child tasks. An unanswered Ask in a child also marks its Crew. The **Type** filter applies to remote rows too, and matching child tasks appear beneath their parent while searching, with **Show more** and **Collapse** when needed.
 
 An open remote task follows navigation to another task on the same device and Desktop Back and Forward history. If synchronization drops briefly, Cockpit keeps the loaded view for a short reconnection period before replacing it with the offline state. Separate states and recovery actions identify an offline or missing device, a removed task, and an unresponsive destination. A device that rejects the connection because it runs an older version or has a different Tailscale owner is shown as unavailable.
 
@@ -48,7 +48,7 @@ On Desktop or in the PWA task list, open **Filter** and choose **Type → All**,
 
 The PWA saves type and agent filters in that browser separately for each connected host and restores them after returning from task details or reloading. These choices do not sync to other devices.
 
-With Type set to **All**, Crews appear with their child tasks, inside their project when one is assigned. With **Crews**, only Crew rows appear; their child tasks and the Fleets they started are hidden, including on remote devices. **Tasks** shows tasks that belong to neither a Crew nor a Fleet, and **Fleet** shows only Fleet runs, including those a Crew started. With **Crews** or **Fleet**, child tasks stay hidden even beneath pinned rows. Older remote hosts that do not identify Fleet tasks show them under **Tasks** instead. Select the Crew to open its conversation and settings. Crew actions use its own menu, rather than the ordinary task completion and deletion workflow. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta).
+With Type set to **All**, Crews appear inside their project when one is assigned. Their child and descendant tasks are hidden from the ordinary list by default. On this device, pin a child task to keep it visible, or search to find matching children. Active remote Crew children appear while searching. With **Crews**, only Crew rows appear; their child tasks and the Fleets they started are hidden, including on remote devices. **Tasks** shows tasks that belong to neither a Crew nor a Fleet, and **Fleet** shows only Fleet runs, including those a Crew started. With **Crews** or **Fleet**, child tasks stay hidden even beneath pinned rows. Older remote hosts that do not identify Fleet tasks show them under **Tasks** instead. Select the Crew to open its conversation and settings. Crew actions use its own menu, rather than the ordinary task completion and deletion workflow. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta).
 
 To inspect a Crew’s active child tasks, open its **Child tasks** tab in the right side panel. Selecting a child shows its details there. Crew settings remain available in their own tab; opening a Crew still selects its settings by default.
 
@@ -162,6 +162,8 @@ A titled Fleet Run shows its title in the task-list Fleet group and Fleet detail
 The Fleet group's running indicator and status sort follow the state of the Run as a whole. Even when no agent task is temporarily running, a Run evaluating a command or human gate remains shown as running in Desktop and the PWA.
 
 **Delete Run** removes saved Run history but leaves related tasks. **Delete Run and all tasks** also removes every related task shown in the confirmation. The latter cannot be undone, so preserve required output first.
+
+When the Run and all its tasks are completed, its Fleet group moves to **Completed** in Desktop and PWA task lists. A completed Run stays in the ordinary list while any of its tasks remains open. This change of placement preserves Run and task history.
 
 ## Complete and delete
 

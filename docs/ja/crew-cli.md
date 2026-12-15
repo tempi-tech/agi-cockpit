@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.4.1で2026-12-11に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.4.6で2026-12-15に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -148,7 +148,7 @@ cockpit crew memory list <crew>
 cockpit crew memory get <crew> MEMORY.md
 ```
 
-`--sessions single`でひとつの会話に戻せます。`<session>`はセッションID、`main`、場所ID、一意な場所名です。Cockpit内だけの会話はIDで指定します。セッションの操作はオーナー側かメインセッションから行います。
+`--sessions single`でひとつの会話に戻せます。`session new`には`--sessions places`が必要です。シングルセッションでは最初の発言の有無にかかわらず、`sessions_single`で拒否し、何も作りません。既存のCockpit内だけのセッションは会話を保持し、ほかのセッションコマンドで操作できます。`<session>`はセッションID、`main`、場所ID、一意な場所名です。Cockpit内だけの会話はIDで指定します。セッションの操作はオーナー側かメインセッションから行います。
 
 `session close`は`session archive`の別名として残ります。新しい指示では`archive`を使ってください。一覧にはアーカイブ済みも含み、`closedAt`に代わり`archivedAt`を返します。旧形式の閉じたセッションもアーカイブとして読み込みます。`restore`は一覧に戻すだけで起動しません。`session delete`は元に戻せず、CLIで追加の確認は出ません。実行前にIDと必要な成果を確認してください。メインへのarchive・restoreは`main_session_not_archivable`、deleteは`main_session_not_deletable`で拒否します。始め直す場合は`session reset main`を使います。
 

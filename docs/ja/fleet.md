@@ -4,7 +4,7 @@
 
 FleetのYAMLで依存関係付きの複数エージェント処理を定義し、ライブグラフで監督し、停止や失敗から安全に復旧する方法を説明します。
 
-> AGI Cockpit 5.4.5で2026-12-14に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
+> AGI Cockpit 5.4.6で2026-12-15に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/fleet)
 
 Fleetは、複数のAIエージェント、コマンドによる検証、人の承認を依存関係グラフとしてYAMLに定義し、一つのRunとして実行する機能です。各エージェントノードは通常のCockpitタスクとして動き、Cockpitが実行順、並列数、待機、再開、履歴を管理します。
 
@@ -272,6 +272,8 @@ cockpit fleet retry <runId> --node <nodeId> --set '<nodeId>.account=<profile>'
 ```
 
 Cockpitは直近200件の終端Runを保持します。`remove`はイベント履歴を恒久的に削除するため、必要なレポート、差分、公開URLを保存し、実行中または一時停止中なら先に`stop`してから行います。
+
+Runと所属する全タスクが完了すると、DesktopとPWAのタスク一覧ではFleetグループを「完了」へ移します。Runが完了しても未完了のタスクが残っていれば、通常の一覧に残ります。この表示上の移動でRunやタスクの履歴は削除されません。
 
 ## Runに残るタスクをまとめて完了する
 
