@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.6 — 2026-12-15
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Added text size controls to standalone Markdown file previews in the right side panel.
 - Changed completed Fleet Runs and all their tasks to move to Completed in the task list while preserving history.
