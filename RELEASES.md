@@ -4,6 +4,33 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.7 — 2026-12-16
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed final answers being replaced by progress messages and the reading position jumping when scrolling through long answers.
+- Added text size controls to Markdown previews for Crew home files, skills, attachments, and other preview surfaces.
+- Added a Display setting to turn off question cards shown when hovering over the agent list.
+- Added connection status indicators to each chat tab in Crew connection settings.
+- Removed relative timestamps from running Crew sessions.
+- Fixed Crew icons in questions from Crew sub-sessions and in Crew confirmation questions.
+- Added specific workspace creation errors in the mobile browser app and fixed duplicate folders or tasks when retrying.
+- Fixed CLI connection checks timing out at normal response speeds and switching to file-based communication.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- 長い回答をさかのぼると最終回答が途中経過に入れ替わったり、表示位置が行き来したりする問題を修正しました。
+- クルーのホーム、スキル、添付などのMarkdownプレビューでも文字サイズを調整できるようになりました。
+- エージェント一覧にマウスを重ねたときの質問カードを、設定の「表示」でオフにできるようになりました。
+- クルーの接続設定で、各チャットのタブに接続状態の印を表示するようにしました。
+- 実行中のクルーのセッションでは「何秒前」などの経過時間を表示しないようにしました。
+- クルーのサブセッションや確認の質問で、クルーのアイコンが正しく表示されるよう修正しました。
+- スマホのブラウザ版で作業フォルダの作成に失敗した理由を表示し、再試行時にフォルダやタスクが重複する問題を修正しました。
+- CLIの接続確認が通常の応答速度でも時間切れとなり、ファイル経由の通信に切り替わる問題を修正しました。
+
+</details>
+
 ## v5.4.6 — 2026-12-15
 
 **Type:** patch · **Platforms:** macOS, Linux
