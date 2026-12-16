@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.7 — 2026-12-16
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed final answers being replaced by progress messages and the reading position jumping when scrolling through long answers.
 - Added text size controls to Markdown previews for Crew home files, skills, attachments, and other preview surfaces.
