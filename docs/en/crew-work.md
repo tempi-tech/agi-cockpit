@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -239,6 +239,8 @@ In a place session or a Cockpit-only session, open the composer’s model menu t
 A model change applies from the next turn. A harness change waits for the current turn to finish and starts a new conversation with shared notes; the full previous context is not carried over. The session keeps the Crew’s account and approval constraints. The menu supports Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit. Muse Code can run a Crew but is not offered as a destination in this switch menu.
 
 On Desktop, hovering over a multi-session Crew’s row opens its session list beside the row. Select a conversation there to open it. DM rows show the contact’s profile picture when available.
+
+In Desktop and PWA session lists, running sessions show their state without relative times such as “seconds ago.” Relative times appear for sessions that are no longer running.
 
 ## Related pages
 

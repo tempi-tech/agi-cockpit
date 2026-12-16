@@ -4,11 +4,13 @@
 
 Connect a Crew to Discord, Slack, or Chatwork, and switch an existing Google Chat connection to the new method. Chatwork and Google Chat require membership.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, or Google Chat to talk to it there. Chatwork and Google Chat require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all four.
 
 You connect it in the **Connection** tab of the Crew's settings. Choose **Open settings** from the menu on the Crew's row, then pick the chat under **Connection**. If it is not connected yet, **Start setup** appears.
+
+Each configured chat tab shows a connection-state dot. Hover over it to read the state and, when available, the connection error. A chat with no connection configured has no dot. The indicator describes that chat’s connection, not whether the Crew is answering a message.
 
 While you go through the steps, **Connection setup** on screen shows which step you are on (for example, 2/3). Go back to a finished step with **Redo**. To stop, press **Cancel**. This deletes the settings and credentials entered so far.
 

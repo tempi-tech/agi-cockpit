@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -27,6 +27,8 @@ The header's Back and Forward buttons remain available while Overview is open. N
 The Desktop sidebar also shows pinned projects with no tasks. Empty projects are not added while search or a type or agent filter narrows the list.
 
 Choose **Ask** in the task list to open pending Asks across all tasks. Hover over a task or Crew session row to inspect and answer its questions in place. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for search, filters, and expanding or collapsing the list together.
+
+The hover question card is on by default. In **Settings → Display**, turn off **Show question cards when hovering over the task list** to hide it, or run `cockpit settings set appearance.showTaskListAskOnHover false`. This also applies to nested tasks and Crew session rows. Crew session-list previews, Ask marks, notifications, and the Ask screen remain available.
 
 ### Open and operate tasks on another PC
 
@@ -119,6 +121,8 @@ Use `cockpit project icon get --project <id|name>` to inspect the effective icon
 ## Task entry points and workspaces
 
 A regular new task starts with **No project**, using a new persistent folder under `~/.agi-tools/workspaces`. You can select a project folder or a Git Worktree; an explicitly supplied project or folder is still used. The Desktop and PWA workspace menu no longer offers a new temporary folder or the master folder. Existing temporary tasks and temporary workspaces created through the CLI or Smart Routing retain their behavior: a temporary folder is deleted on completion after no unfinished task still uses it. Existing master tasks and those created through the CLI or Autorun remain available. A Worktree task remains assigned to the project of its source folder, and only that source folder is replaced by the Worktree.
+
+If the PWA cannot create a new work folder, it shows the reason: the save location is not a folder, Cockpit lacks write permission, the host is out of disk space, or an unspecified creation failure. Correct the problem on the computer running Cockpit, then retry in the same creation form. Retrying the same request reuses a folder or task already created for it.
 
 Quick Task opens a compact creation window from a global shortcut without leaving the current app. After creation, supervise it through the regular task list and task details.
 
