@@ -107,7 +107,7 @@ An Ask can include an HTML explanation when a comparison table, design options, 
 
 The explanation is not an answer surface. Scripts, forms, and `data-cockpit-action` do not run, CSS stays isolated, and only HTTP or HTTPS links open in the system browser. Submit the answer through the existing Ask choices and inputs. Discord, Slack, Hooks, and `cockpit ask list` do not receive the HTML body, so put anything essential to the decision in the summary or choice descriptions too.
 
-From the CLI, use `--html`, `--html-file`, or `--html-stdin`. HTML has a combined 512 KiB UTF-8 limit per Ask; use `--html-ref` to register multiple named items. Cockpit copies the content when the Ask is created, keeps it with the open Ask across restarts, and deletes it when the Ask is answered or closed. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for exact input rules.
+From the CLI, use `--html`, `--html-file`, or `--html-stdin`. HTML has a combined 512 KiB UTF-8 limit per Ask; use `--html-ref` to register multiple named items. Cockpit copies the content when the Ask is created, and keeps it with the open Ask across restarts. After the Ask is answered, the HTML and media are kept as long as its answered record (30 days, at most the latest 500 finished Asks) and are deleted at the next start after the record is gone. A closed Ask's copies are deleted when it closes; an expired Ask's are deleted once the expiry notice is delivered to the task. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for exact input rules.
 
 ## Check urgency and display order
 
@@ -300,7 +300,7 @@ Enlarge an Ask image and move to the previous or next image without closing the 
 
 ## Open an answered card
 
-On Desktop and the PWA, select an answered Ask card in the conversation to review its questions and submitted answers, including selected choices, free text, a whole-Ask reply, and attachment names. This is read-only: opening or closing it does not answer again or resume the task. If the saved record is unavailable, Cockpit says so; if loading fails, use **Retry**. Older cards may have no detailed record. Question media and HTML previews are not retained in this answered view; answer attachments are shown by name only. Terminal tasks have no native Ask card.
+On Desktop and the PWA, select an answered Ask card in the conversation to review its questions and submitted answers, including selected choices, free text, a whole-Ask reply, and attachment names. This is read-only: opening or closing it does not answer again or resume the task. If the saved record is unavailable, Cockpit says so; if loading fails, use **Retry**. Older cards may have no detailed record. The question's attached images, videos, and HTML stay where they were, read-only; on the PWA only the owner can open them. External resources inside the HTML are not loaded, and answer attachments are shown by name only. Terminal tasks have no native Ask card.
 
 ## Related pages
 
