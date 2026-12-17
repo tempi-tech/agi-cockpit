@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.4.8 — 2026-12-17
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 - Fixed Codex account switching failing to find history stored in linked folders.
 - Fixed archived history being overwritten when switching Codex accounts.
