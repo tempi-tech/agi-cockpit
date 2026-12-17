@@ -12,9 +12,9 @@ English is the primary language for these generated release notes. Download the 
 - Fixed archived history being overwritten when switching Codex accounts.
 - Fixed Discord thread conversations to show the original request, Crew posts, and reply quotes.
 - Fixed answered questions so attached HTML, images, and videos can be reviewed.
-- Crew conversations now show before-and-after setting values and group consecutive changes.
+- Added before-and-after setting values and grouped consecutive changes in Crew conversations.
 - Fixed the latest instruction display at the top of the PWA.
-- Published a Korean landing page.
+- Added a Korean landing page.
 
 <details>
 <summary>日本語のリリースノート</summary>
