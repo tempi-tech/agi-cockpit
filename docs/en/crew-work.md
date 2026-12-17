@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.4.8 on 2026-12-17. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -22,6 +22,8 @@ A request from chat goes like this.
 6. **✓ Sent** appears in the Crew's conversation in Cockpit.
 
 Before asking a person to do some work, the Crew checks whether it can do it itself.
+
+On Desktop and the PWA, a Discord thread’s conversation in Cockpit shows the request that started it and the Crew’s posts in that thread. Replies show a short quote of the message being answered when that message is available to Cockpit in the same place. Otherwise, the quote says **The quoted message can’t be shown**. This does not import all earlier Discord history.
 
 ## Replies reach the chat only when sent
 
@@ -137,6 +139,10 @@ When comparing options or listing numbers, the Crew can post tables, charts, and
 When the Crew corrects or adds to an earlier post, it sends the change as a reply to the original post. For a typo only, it edits that post.
 
 Crew settings calls the runtime choice **Harness** (and **Harness type**). Changing the harness restarts the Crew after its current turn ends; model, effort, and approval mode are changed from the conversation composer.
+
+### Review settings changes in the conversation
+
+On Desktop and the PWA, expand a settings-change notice in the Crew’s conversation to review the previous and new values, or the people and places added or removed. Consecutive changes by the same person to the same settings within one minute are combined, showing the first and final values. Start, stop, and restart notices remain separate. Older notices may identify only which settings changed.
 
 ## Handing work to child tasks
 

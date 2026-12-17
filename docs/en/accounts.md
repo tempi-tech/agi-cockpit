@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.4.8 on 2026-12-17. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -170,6 +170,8 @@ Claude, Codex, Grok Build, Antigravity, Cursor, and Qoder tasks can switch accou
 The transfer fails safely if the source conversation is missing, busy, unreadable, or ambiguous. When the target profile already contains different history, Cockpit preserves that history as an archive before carrying the active conversation forward. A notice identifies cases where the target already had the same or newer conversation instead of silently replacing it.
 
 After switching a task that stopped at a usage limit, send a follow-up to continue. While Auto is still switching an account, a Fleet node remains running and becomes `interrupted` only if recovery cannot complete. Switching does not merge provider-side billing or unrelated conversation histories.
+
+For Codex, Cockpit can find active history through linked year, month, and day folders under `sessions`. It excludes `archived_sessions`, including links into either account’s archive, from the active history used for switching. If it cannot confirm that a transfer avoids archived history, it refuses the switch. Archived history is not restored or overwritten by this operation.
 
 ## Choose a Crew account
 
