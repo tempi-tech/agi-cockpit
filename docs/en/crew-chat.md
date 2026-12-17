@@ -257,7 +257,8 @@ Messages sent while Cockpit was closed reach the Crew the next time Cockpit runs
 - When the month's messages are used up, push messages are refused with "This LINE Official Account has used up the messages it can send this month, …". Replies to new messages still go out
 - When LINE does not answer whether a message was sent, Cockpit does not send it again, so it is never sent twice
 - In group chats, the reply quotes the message it answers. In 1:1 chats, LINE shows a loading animation while the Crew works
-- Text is sent as it is; LINE does not show formatting such as bold. Files, tables, charts, cards, and buttons are not sent
+- Text is sent as it is; LINE does not show formatting such as bold. Tables, charts, cards, and buttons are not sent
+- In 1:1, group, and multi-person chats, the Crew can send JPEG and PNG images, with text or alone. An image can be up to 10 MB and 40 million pixels. One send carries up to 5 messages, counting each image and each 5,000 characters of text as one. These 5 are not the monthly message count: a push message counts once for each person in the chat, however many images it carries. In group and multi-person chats, a reply quotes the message it answers with the first part of its text; LINE cannot quote with an image, so a reply of images alone has no quote. AGI Lab holds the images for 24 hours so that LINE can load them. Files other than JPEG and PNG images are not sent
 - There are no threads or reactions, and the Crew cannot edit or delete what it sent. Ask DMs are not sent in LINE; answer Asks in Cockpit
 
 The monthly message limit depends on the account's plan (prices before tax, as of December 2026; check LINE's own pages for the latest):
