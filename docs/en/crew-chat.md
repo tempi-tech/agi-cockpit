@@ -2,11 +2,11 @@
 
 # Connect a chat
 
-Connect a Crew to Discord, Slack, or Chatwork, and switch an existing Google Chat connection to the new method. Chatwork and Google Chat require membership.
+Connect a Crew to Discord, Slack, Chatwork, or LINE, and switch an existing Google Chat connection to the new method. Chatwork, Google Chat, and LINE require membership.
 
 > Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
-Connect a Crew to Discord, Slack, Chatwork, or Google Chat to talk to it there. Chatwork and Google Chat require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all four.
+Connect a Crew to Discord, Slack, Chatwork, Google Chat, or LINE to talk to it there. Chatwork, Google Chat, and LINE require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all five.
 
 You connect it in the **Connection** tab of the Crew's settings. Choose **Open settings** from the menu on the Crew's row, then pick the chat under **Connection**. If it is not connected yet, **Start setup** appears.
 
@@ -16,13 +16,13 @@ While you go through the steps, **Connection setup** on screen shows which step 
 
 ## Before you start
 
-| | Discord | Slack | Chatwork |
-| --- | --- | --- | --- |
-| Number of steps | 3 (app and token, server invitation, owner) | 2 (app, owner) | 3 (account and API token, webhook, owner) |
-| What you need | A Discord account and permission to manage the server the Crew will join | A Slack account. Some workspaces need an admin's approval | An AGI Lab member account and a Chatwork account just for the Crew |
-| Rough time needed | About 3 minutes | About 1 minute | About 10 minutes (including making the Crew's account) |
+| | Discord | Slack | Chatwork | LINE |
+| --- | --- | --- | --- | --- |
+| Number of steps | 3 (app and token, server invitation, owner) | 2 (app, owner) | 3 (account and API token, webhook, owner) | 3 (official account and channel ID and secret, webhook, owner) |
+| What you need | A Discord account and permission to manage the server the Crew will join | A Slack account. Some workspaces need an admin's approval | An AGI Lab member account and a Chatwork account just for the Crew | An AGI Lab member account and a LINE Official Account just for the Crew (a personal LINE account cannot be used) |
+| Rough time needed | About 3 minutes | About 1 minute | About 10 minutes (including making the Crew's account) | About 10 minutes (including making the account) |
 
-**One Discord or Slack app can be used either for one Crew or for Ask notifications, not both.** If you use the same app as Ask notifications, you see "This app is used for Ask relay. Use a token from a different app for the Crew." Create a separate app for each Crew. Chatwork works the same way: one Chatwork account can be used by only one Crew.
+**One Discord or Slack app can be used either for one Crew or for Ask notifications, not both.** If you use the same app as Ask notifications, you see "This app is used for Ask relay. Use a token from a different app for the Crew." Create a separate app for each Crew. Chatwork works the same way: one Chatwork account can be used by only one Crew. Likewise, give each Crew its own LINE Official Account.
 
 ## Connect to Discord
 
@@ -195,6 +195,81 @@ Messages deleted before they arrive, and messages in rooms the Crew has left, do
 
 You also answer Ask DMs by replying with a number. For details, see [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask).
 
+## Connect to LINE
+
+**LINE is an AGI Lab member feature.** First, sign in to Cockpit with your AGI Lab member account. If you are not a member, a message starting with "LINE for Crews is an AGI Lab member feature." appears when you paste the channel secret, and it does not connect.
+
+**The Crew needs a LINE Official Account just for the Crew.** A personal LINE account cannot be used. The Crew talks in LINE as that official account, through LINE's Messaging API.
+
+**Messages the Crew sends can count toward the account's monthly message limit.** See [How the Crew replies in LINE](#how-the-crew-replies-in-line).
+
+In the **LINE** tab, press **Start setup**. At the start of the steps, "Needs a LINE Official Account for the Crew; a personal LINE account cannot be used. An AGI Lab member feature. Takes about 10 minutes, including making the account." appears.
+
+Starting a LINE connection opens LINE Official Account Manager in the Crew’s built-in browser. The Settings buttons and `cockpit crew setup line <crew> --console` / `--manager` use the same browser. The agent can continue ordinary settings steps there, pausing for the owner’s sign-in, MFA, and consent. Give the channel secret through secure input; never read it into a page dump or chat. On a phone, continue in Cockpit on the PC. If restoring the previous webhook cannot be confirmed, disconnect fails and receiving and sending stay stopped, with credentials and recovery information retained. Retry the same disconnect command.
+
+### 1. Make the Crew's LINE Official Account and paste its channel ID and secret
+
+Continue in Cockpit’s built-in browser. Sign in to LINE, complete MFA, and give consent to create the account yourself.
+
+1. Open LINE Official Account Manager with **Open LINE Official Account Manager** and create a LINE Official Account for the Crew
+2. In the account's settings, turn on Messaging API. This makes the account's Messaging API channel. The provider you choose here cannot be changed later
+3. Open LINE Developers Console with **Open LINE Developers Console**, open that channel, and copy the **Channel ID** and **Channel secret** under **Basic settings**
+4. Go back to Cockpit, enter the channel ID in **Channel ID** first, then paste the channel secret into **Channel secret**. Cockpit checks them as soon as you paste the secret
+
+If they are correct, "Verified as (name)" appears and you move to the next step. Cockpit keeps the channel ID and secret in this computer's secure storage and gets the channel access token from them itself, so you do not issue a token in the console.
+
+### 2. Let LINE reach the Crew
+
+LINE's messages reach Cockpit through AGI Lab. AGI Lab checks LINE's signature with the channel secret, and passes the messages on encrypted so that only this computer can read them.
+
+Cockpit does this step itself: it sets the channel's webhook URL, has LINE test it, and waits until AGI Lab has received a message signed with this channel's secret. Meanwhile, "Setting the webhook and checking it with LINE…" appears. LINE can take up to a minute to start using a new webhook URL; then "LINE is applying the new webhook, which can take up to a minute. Cockpit checks again by itself…" appears. When everything is in place, "Connected" appears.
+
+**If the channel's webhook already sends to another service,** Cockpit asks first with "This channel's webhook already sends to another service ((address)). …". While the Crew is connected, that service gets none of this account's messages. Press **Replace the webhook** only if that is fine. When you disconnect LINE from the Crew, Cockpit puts the previous webhook URL back unless it was changed in the meantime.
+
+Some settings are available only on LINE’s pages. The buttons open them in the Crew’s built-in browser:
+
+- **Use webhook**: on, in the **Messaging API** tab of the channel in LINE Developers Console. While it is off, "The webhook is set, but Use webhook is off. …" appears; turn it on and press **Check again**
+- **Greeting messages** and **Auto-reply messages**: off, in LINE Official Account Manager, so the account does not answer besides the Crew
+- To use the Crew in group chats, **Allow bot to join group chats**: on, in the same Messaging API tab. It is off at first
+
+### 3. Add it as a friend yourself
+
+The screen says **Talk to it yourself**.
+
+Last, the person who will be the owner presses **Add (name) as a friend**, adds the Crew as a friend in LINE, and sends it a message from their own LINE account. On a computer, scan the QR code that appears with your phone. For the rest, see [Choose an owner](#choose-an-owner).
+
+### What reaches the Crew in LINE
+
+These messages reach the Crew. As in the other chats, whether they reach it depends on **people who may talk to it** and **Where it responds**.
+
+- Messages in a 1:1 chat with the Crew's account
+- In group chats and multi-person chats, messages that mention the Crew or quote one of its messages (every message, in a group set to **Everything**)
+- Images, videos, audio, and files on messages
+
+In group chats and multi-person chats, LINE tells Cockpit who sent a message only when it was sent from LINE on iOS or Android. A message without a sender does not reach the Crew. Only one LINE Official Account can be in a group chat at a time, so only one Crew can be in it.
+
+Messages sent while Cockpit was closed reach the Crew the next time Cockpit runs, as long as AGI Lab still holds them. LINE does not let the Crew read past messages, so nothing else can be read again. **Edits and unsent messages do not reach the Crew.** To change or cancel a request, write a new message.
+
+### How the Crew replies in LINE
+
+- The Crew answers with LINE's reply, which is free. LINE takes a reply only shortly after the message, usually within about a minute
+- After that, and when the Crew posts on its own, it sends a push message. **Push messages count toward the account's monthly message limit, once for each person in the chat.** A push message into a group chat of 10 people counts as 10
+- When the month's messages are used up, push messages are refused with "This LINE Official Account has used up the messages it can send this month, …". Replies to new messages still go out
+- When LINE does not answer whether a message was sent, Cockpit does not send it again, so it is never sent twice
+- In group chats, the reply quotes the message it answers. In 1:1 chats, LINE shows a loading animation while the Crew works
+- Text is sent as it is; LINE does not show formatting such as bold. Files, tables, charts, cards, and buttons are not sent
+- There are no threads or reactions, and the Crew cannot edit or delete what it sent. Ask DMs are not sent in LINE; answer Asks in Cockpit
+
+The monthly message limit depends on the account's plan (prices before tax, as of December 2026; check LINE's own pages for the latest):
+
+| Plan | Monthly fee | Messages included | More messages |
+| --- | --- | --- | --- |
+| Communication plan | Free | 200 | Cannot be sent |
+| Light plan | ¥5,000 | 5,000 | Cannot be sent |
+| Standard plan | ¥15,000 | 30,000 | Up to about ¥3 each |
+
+Replies, chats in LINE Official Account Manager, and greeting and auto-reply messages are not counted. A new account starts on the Communication plan.
+
 ## Google Chat: switch an existing connection
 
 Google Chat is an AGI Lab member feature. Each Crew has its own Chat app and service account in its own Google Cloud project. For initial setup, follow the [Google Chat reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#on-google-chat). The setup walkthroughs and comparison tables elsewhere on this page cover Discord, Slack, and Chatwork.
@@ -225,6 +300,8 @@ Only people who send the Crew a DM during this step can become the owner. Just m
 
 **In Chatwork, the owner is chosen by a contact request instead of a DM.** While waiting, "Waiting for a contact request…" appears. The first person to send a request becomes the candidate. When you press **Yes, it's me**, that person becomes the owner and Cockpit approves the request. Requests from other people go to **Waiting for approval**.
 
+**In LINE, the owner is chosen by a message in a 1:1 chat.** Add the Crew as a friend with **Add (name) as a friend** and send it a message. As with a DM, the first person to send one becomes the candidate.
+
 ## Ask the Crew to connect
 
 You can also ask the Crew to "connect to Discord." However, a person still does the parts only a person can do.
@@ -237,8 +314,12 @@ You can also ask the Crew to "connect to Discord." However, a person still does 
 | Make the Crew's Chatwork account | A person. Only a person can complete the identity checks when signing up |
 | Hand over the Chatwork API token | A person. The Crew shows a secure input field, and the person pastes the token there |
 | The Chatwork webhook | The owner, in Cockpit's settings screen. The Crew cannot do it |
+| Make the Crew's LINE Official Account | A person, signed in to LINE as themselves |
+| Hand over the LINE channel ID and channel secret | A person. The Crew shows a secure input field with both, and the person pastes them there |
+| The LINE webhook | Cockpit sets it. It replaces a webhook another service uses only when the owner presses **Replace the webhook** or asks for it |
+| Settings on LINE’s pages (Use webhook, greeting and auto-reply messages, group chats) | Guided in the built-in browser. The owner signs in, completes MFA, and gives consent |
 | Invite it to a server | A person who can manage the server. The Crew can hand over the invite link |
-| Choose an owner | The person who will be the owner sends a DM themselves (in Chatwork, a contact request) and presses **Yes, it's me** in Cockpit |
+| Choose an owner | The person who will be the owner sends a DM themselves (in Chatwork, a contact request; in LINE, a message after adding the Crew as a friend) and presses **Yes, it's me** in Cockpit |
 
 The secure input field appears in the same places as Asks: on Desktop, in its dedicated window and the Ask tab of the right side panel; in the PWA, in **Inbox**. You can paste in the PWA only when connected over HTTPS. When you paste the token and press **Connect with this token**, Cockpit checks the token and stores it in this computer's secure storage.
 
@@ -260,6 +341,8 @@ After you connect, the **Connection** tab shows these rows.
 When you disconnect Chatwork, the receiving address at AGI Lab is also deleted and the webhook stops working. Delete the Chatwork webhook on the Chatwork side too.
 
 Cockpit does not change the name, icon, or profile of the Crew's Chatwork account. Change them in Chatwork.
+
+In LINE, **Copy friend link** gives the link that adds the Crew as a friend. When you disconnect LINE, Cockpit puts back the webhook URL it replaced (unless it was changed in the meantime), deletes the receiving address at AGI Lab, and revokes its channel access token. The LINE Official Account stays. Cockpit does not change its name, icon, or profile; change them in LINE Official Account Manager.
 
 In Discord, to let the Crew notify @everyone, @here, and roles, give the Crew's role the "Mention @everyone, @here, and All Roles" permission in the server settings, or invite it again with the invite link.
 
@@ -289,7 +372,13 @@ Tell the cause from what the **Connection** tab shows.
 | "Receiving from Chatwork is an AGI Lab member feature. …" | Become an AGI Lab member, then try again |
 | "You are signed out of AGI Lab. …" | Sign in to AGI Lab in Cockpit, then try again |
 | "AGI Lab did not accept this token. …" | Copy the token shown on the webhook's screen in Chatwork as it is, and paste it again |
-| "The receiving address is gone from AGI Lab. …" | Retry to make a new address. Change the URL of the Chatwork webhook to the new address |
+| "The receiving address is gone from AGI Lab. …" | Retry to make a new address. Change the URL of the Chatwork webhook to the new address. In LINE, Cockpit points the webhook to the new address itself |
+| "LINE did not accept this channel ID and channel secret. …" | Copy both again from **Basic settings** of the Crew's Messaging API channel and paste them |
+| "LINE for Crews is an AGI Lab member feature. …" or "Receiving from LINE is an AGI Lab member feature. …" | Become an AGI Lab member, then try again |
+| "This channel's webhook already sends to another service (…). …" | Press **Replace the webhook** only if that service may stop getting this account's messages |
+| "The webhook is set, but Use webhook is off. …" | Turn on **Use webhook** in the Messaging API tab of the channel and press **Check again** |
+| "LINE's test reached AGI Lab, but AGI Lab has not yet confirmed a webhook signed with this channel secret. …" or "AGI Lab turned away a webhook from LINE because its signature did not match the channel secret. …" | The channel secret may have been issued again. Connect LINE again with the current one |
+| "This LINE Official Account has used up the messages it can send this month, …" | Replies to new messages still go out. To send push messages, change the plan or wait until next month |
 
 When the token of a Slack app Cockpit created stops working, **Connect the Slack app again** appears. Press it and Cockpit gets a new token. If the app no longer exists in Slack, Cockpit creates a new app. **A new app has a different Slack ID, so you need to invite it to your channels again with `/invite`.** The channels to invite it to again are shown on screen.
 
@@ -319,7 +408,7 @@ Slack also differs in these ways.
 - In group DMs, only messages that mention the Crew reach it
 - Go through the Slack connection steps on the computer where Cockpit is running. In the PWA, you can only see the progress
 
-How Chatwork differs is summarized in [What reaches the Crew in Chatwork](#what-reaches-the-crew-in-chatwork) and [How the Crew replies in Chatwork](#how-the-crew-replies-in-chatwork).
+How Chatwork differs is summarized in [What reaches the Crew in Chatwork](#what-reaches-the-crew-in-chatwork) and [How the Crew replies in Chatwork](#how-the-crew-replies-in-chatwork). How LINE differs is summarized in [What reaches the Crew in LINE](#what-reaches-the-crew-in-line) and [How the Crew replies in LINE](#how-the-crew-replies-in-line).
 
 ## Common pitfalls
 
@@ -331,6 +420,10 @@ How Chatwork differs is summarized in [What reaches the Crew in Chatwork](#what-
 - **Chatwork needs an account just for the Crew.** The Crew talks as the account whose API token you pasted. Do not paste the token of your own account
 - **The Chatwork webhook event is "Account event".** Stay signed in as the Crew's account when you create it
 - When you disconnect Chatwork, delete the Chatwork webhook too
+- **LINE needs a LINE Official Account just for the Crew.** A personal LINE account cannot be used
+- **In LINE, push messages count toward the monthly message limit.** A reply shortly after a message is free, while a push message into a group chat counts once for each person in it
+- **The Crew cannot join LINE group chats until Allow bot to join group chats is on.** It is off at first
+- Turn off greeting and auto-reply messages in LINE Official Account Manager, or the account answers besides the Crew
 
 ## Choose an existing Chatwork contact as owner
 

@@ -165,7 +165,7 @@ Only the owner can answer. These Asks can arrive by DM when Ask DMs are enabled.
 
 ### Set how an individual thread receives messages
 
-From v4.140.0, **Per-thread settings** in the connection's **Where it responds** lets you choose **Follow defaults**, **All messages**, **Mentions only**, or **Off** for one Discord thread or forum post, or one Slack thread. Add a thread by its link or place ID. Chatwork and Google Chat do not support these settings. Each connection can keep up to 500 explicit thread settings; returning one to **Follow defaults** removes that setting.
+From v4.140.0, **Per-thread settings** in the connection's **Where it responds** lets you choose **Follow defaults**, **All messages**, **Mentions only**, or **Off** for one Discord thread or forum post, or one Slack thread. Add a thread by its link or place ID. Chatwork, Google Chat, and LINE do not support these settings. Each connection can keep up to 500 explicit thread settings; returning one to **Follow defaults** removes that setting.
 
 **Follow defaults** follows later changes to the shared settings. Without an individual setting, Discord forum posts and Slack threads under an **Everything** parent receive all messages from allowed people. Other Discord threads follow the created/joined defaults; threads the Crew has not joined and older threads with an unknown origin require mentions.
 
