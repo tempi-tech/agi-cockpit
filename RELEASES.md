@@ -4,6 +4,31 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.4.8 — 2026-12-17
+
+**Type:** patch · **Platforms:** macOS
+
+- Fixed Codex account switching failing to find history stored in linked folders.
+- Fixed archived history being overwritten when switching Codex accounts.
+- Fixed Discord thread conversations to show the original request, Crew posts, and reply quotes.
+- Fixed answered questions so attached HTML, images, and videos can be reviewed.
+- Crew conversations now show before-and-after setting values and group consecutive changes.
+- Fixed the latest instruction display at the top of the PWA.
+- Published a Korean landing page.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Codexのアカウント切り替えで、リンク先にある履歴を見つけられない問題を修正しました。
+- Codexのアカウント切り替えで、保管済みの履歴が上書きされる問題を修正しました。
+- Discordのスレッドの会話で、起点の依頼、クルーの投稿、返信元の引用が表示されるよう修正しました。
+- 回答済みの質問で、添付したHTML・画像・動画を見返せるよう修正しました。
+- クルーの設定変更で、変更前後の値を会話に表示し、連続した変更をまとめるようにしました。
+- PWAの上部の「最新の指示」の表示を修正しました。
+- 韓国語の紹介ページを公開しました。
+
+</details>
+
 ## v5.4.7 — 2026-12-16
 
 **Type:** patch · **Platforms:** macOS, Linux
