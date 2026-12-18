@@ -205,11 +205,11 @@ You also answer Ask DMs by replying with a number. For details, see [Asks and Cr
 
 In the **LINE** tab, press **Start setup**. At the start of the steps, "Needs a LINE Official Account for the Crew; a personal LINE account cannot be used. An AGI Lab member feature. Takes about 10 minutes, including making the account." appears.
 
-Starting a LINE connection opens LINE Official Account Manager in the Crew’s built-in browser. `cockpit crew setup line <crew> --console` / `--manager` from a task use the same browser; the Settings buttons open these pages in your default browser. The agent can continue ordinary settings steps there, pausing for the owner’s sign-in, MFA, and consent. Give the channel secret through secure input; never read it into a page dump or chat. On a phone, continue in Cockpit on the PC. If restoring the previous webhook cannot be confirmed, disconnect fails and receiving and sending stay stopped, with credentials and recovery information retained. Retry the same disconnect command.
+Pressing **Start setup** opens LINE Official Account Manager in your default browser, and so do the buttons on the screen for LINE’s pages. When a task starts the connection with `cockpit crew setup begin <crew> --platform line`, it opens in the task’s built-in browser; `cockpit crew setup line <crew> --console` / `--manager` from a task use the same browser. The agent can continue ordinary settings steps there, pausing for the owner’s sign-in, MFA, and consent. Give the channel secret through secure input; never read it into a page dump or chat. On a phone, continue in Cockpit on the PC. If restoring the previous webhook cannot be confirmed, disconnect fails and receiving and sending stay stopped, with credentials and recovery information retained. Retry the same disconnect command.
 
 ### 1. Make the Crew's LINE Official Account and paste its channel ID and secret
 
-Continue in Cockpit’s built-in browser. Sign in to LINE, complete MFA, and give consent to create the account yourself.
+Continue in your default browser. Sign in to LINE, complete MFA, and give consent to create the account yourself.
 
 1. Open LINE Official Account Manager with **Open LINE Official Account Manager** and create a LINE Official Account for the Crew
 2. In the account's settings, turn on Messaging API. This makes the account's Messaging API channel. The provider you choose here cannot be changed later
@@ -226,7 +226,7 @@ Cockpit does this step itself: it sets the channel's webhook URL, has LINE test 
 
 **If the channel's webhook already sends to another service,** Cockpit asks first with "This channel's webhook already sends to another service ((address)). …". While the Crew is connected, that service gets none of this account's messages. Press **Replace the webhook** only if that is fine. When you disconnect LINE from the Crew, Cockpit puts the previous webhook URL back unless it was changed in the meantime.
 
-Some settings are available only on LINE’s pages. The buttons open them in the Crew’s built-in browser:
+Some settings are available only on LINE’s pages. The buttons open them in your default browser:
 
 - **Use webhook**: on, in the **Messaging API** tab of the channel in LINE Developers Console. While it is off, "The webhook is set, but Use webhook is off. …" appears; turn it on and press **Check again**
 - **Greeting messages** and **Auto-reply messages**: off, in LINE Official Account Manager, so the account does not answer besides the Crew
@@ -318,7 +318,7 @@ You can also ask the Crew to "connect to Discord." However, a person still does 
 | Make the Crew's LINE Official Account | A person, signed in to LINE as themselves |
 | Hand over the LINE channel ID and channel secret | A person. The Crew shows a secure input field with both, and the person pastes them there |
 | The LINE webhook | Cockpit sets it. It replaces a webhook another service uses only when the owner presses **Replace the webhook** or asks for it |
-| Settings on LINE’s pages (Use webhook, greeting and auto-reply messages, group chats) | Guided in the built-in browser. The owner signs in, completes MFA, and gives consent |
+| Settings on LINE’s pages (Use webhook, greeting and auto-reply messages, group chats) | Opened in the default browser from the screen, or in the built-in browser from a task. The owner signs in, completes MFA, and gives consent |
 | Invite it to a server | A person who can manage the server. The Crew can hand over the invite link |
 | Choose an owner | The person who will be the owner sends a DM themselves (in Chatwork, a contact request; in LINE, a message after adding the Crew as a friend) and presses **Yes, it's me** in Cockpit |
 
