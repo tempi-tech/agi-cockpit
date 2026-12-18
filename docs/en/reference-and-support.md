@@ -4,7 +4,7 @@
 
 Troubleshoot task state, settings, storage, agent authentication, Fleet, Remote Access, Browser Identities, and App Surface.
 
-> Verified with AGI Cockpit 5.4.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
+> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/reference-and-support)
 
 Use this reference to read current state accurately and isolate a problem to a small boundary. First record the task, agent, target connection, operating system, and app version, then follow the relevant recovery path.
 
@@ -176,6 +176,10 @@ When signed in to AGI Lab, you can also send an AGI Cockpit bug report or featur
 Open **Settings → Stats** to review the current year, a month, or all time. It counts tasks, the share created by AI, harnesses and models used, Crews, answered Asks, and activity by hour. Work inside Cockpit is counted separately from Claude Code and Codex conversations recorded outside Cockpit on this computer. Older periods may be undercounted when records no longer remain. These counts are separate from provider usage limits and billing.
 
 Read them with `cockpit stats`, `cockpit stats --month 2026-12`, or `cockpit stats --all`. Stats is local-only and does not support `--host`. The first reading can take about 20 seconds. Open the screen with `cockpit open settings stats`. Turn on `stats.hideNames` to hide Crew and model names in Stats. See the [Stats reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats) for returned data and coverage.
+
+The AI delegation rate uses tasks whose creator can be classified: AI-created tasks divided by user-created, AI-created, and Autorun-created tasks. Stats and Recap show the classified count and total alongside the rounded percentage. Unknown creators remain in the total but not the percentage; when none can be classified, the rate is unavailable. Autorun tasks count in the denominator only.
+
+Cockpit supplements its creation-event ledger with historical Autorun and Fleet creation records. A saved creator field on a task, its parent, or its conversation is not sufficient evidence; older saved creator fields can be wrong. Conflicting records leave the creator unknown. Older peers can provide incomplete data or reject the newer facts format, so check source coverage before comparing devices. See the [Stats reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/stats) for the exact counting rules.
 
 ## Open Cockpit Recap
 

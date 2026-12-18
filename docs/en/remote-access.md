@@ -4,7 +4,7 @@
 
 Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
 
@@ -26,11 +26,17 @@ Remote access pauses when you sign out of AGI Lab, your sign-in expires, or your
 
 In Tailscale-only mode, the Desktop Remote access button warns when Tailscale is disconnected or its status cannot be verified, even if the server is still running. The tooltip distinguishes these states. Select the warning to open the Tailscale guidance in Remote access; it does not turn the server off. Restore Tailscale or retry its status check before relying on remote connectivity.
 
+## Connect computer limit
+
+In v5.5.0, Connect controls are hidden unless Connect is already enabled or has been unlocked locally. This release does not make the controls visible by default.
+
+Connect is an optional AGI Lab member feature that provides this computer with a managed HTTPS URL. Unlike the Tailscale procedure below, this URL can be reached through the public internet; connecting still requires the same AGI Lab account. One account can set up Connect on up to **10 computers**. At the limit, remove Connect from another computer before adding one. A computer that stays offline for 45 days is released automatically. Registering a Tailscale HTTPS computer without a Connect tunnel does not consume this allowance. See the [Remote Access reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/remote-access) for setup, removal, and connection boundaries.
+
 ## What Tailscale is
 
 Tailscale is a service that securely connects your own devices to each other. When you sign in to the same Tailscale account on your computers and phones, those devices form a private network of their own (a tailnet), and traffic between them is encrypted.
 
-AGI Cockpit uses it so that you can reach the computer running Cockpit safely from elsewhere, such as from your phone while you are out. Cockpit is not exposed to the public internet: only your own devices in the same tailnet can connect to it.
+AGI Cockpit uses it so that you can reach the computer running Cockpit safely from elsewhere, such as from your phone while you are out. With Connect off and Tailscale-only mode selected, Cockpit is not exposed to the public internet: only devices in the same tailnet can reach it.
 
 Install Tailscale on both the target computer and the device you connect from.
 

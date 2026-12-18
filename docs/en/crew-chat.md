@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, Chatwork, or LINE, and switch an existing Google Chat connection to the new method. Chatwork, Google Chat, and LINE require membership.
 
-> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, Google Chat, or LINE to talk to it there. Chatwork, Google Chat, and LINE require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all five.
 
@@ -229,25 +229,14 @@ Cockpit does this step itself: it sets the channel's webhook URL, has LINE test 
 Some settings are available only on LINE’s pages. The buttons open them in your default browser:
 
 - **Use webhook**: on, in the **Messaging API** tab of the channel in LINE Developers Console. While it is off, "The webhook is set, but Use webhook is off. …" appears; turn it on and press **Check again**
+- **Greeting messages** and **Auto-reply messages**: off, in LINE Official Account Manager, so the account does not answer besides the Crew
 - To use the Crew in group chats, **Allow bot to join group chats**: on, in the same Messaging API tab. It is off at first
 
-### 3. Stop LINE's automatic replies
-
-A new LINE Official Account has **Auto-reply messages** on. While they are on, LINE sends a canned message along with the Crew's reply every time someone talks to it. The Messaging API cannot change LINE's response settings, so you turn them off yourself.
-
-1. Open LINE Official Account Manager with **Open LINE Official Account Manager**
-2. Under **Settings** > **Response settings**, turn off **Auto-reply messages** and **Greeting messages**. Leave **Webhooks** on
-3. Go back to Cockpit and press **I turned them off**
-
-Cockpit cannot check whether they are off. **I turned them off** moves you to the next step.
-
-### 4. Add it as a friend yourself
+### 3. Add it as a friend yourself
 
 The screen says **Talk to it yourself**.
 
 Last, the person who will be the owner presses **Add (name) as a friend**, adds the Crew as a friend in LINE, and sends it a message from their own LINE account. On a computer, scan the QR code that appears with your phone. For the rest, see [Choose an owner](#choose-an-owner).
-
-If LINE sends a canned message back, auto-reply messages are still on. Turn them off in **Response settings** in LINE Official Account Manager.
 
 ### What reaches the Crew in LINE
 
@@ -271,6 +260,10 @@ Messages sent while Cockpit was closed reach the Crew the next time Cockpit runs
 - Text is sent as it is; LINE does not show formatting such as bold. Tables, charts, cards, and buttons are not sent
 - In 1:1, group, and multi-person chats, the Crew can send JPEG and PNG images, with text or alone. An image can be up to 10 MB and 40 million pixels. One send carries up to 5 messages, counting each image and each 5,000 characters of text as one. These 5 are not the monthly message count: a push message counts once for each person in the chat, however many images it carries. In group and multi-person chats, a reply quotes the message it answers with the first part of its text; LINE cannot quote with an image, so a reply of images alone has no quote. AGI Lab holds the images for 24 hours so that LINE can load them. Files other than JPEG and PNG images are not sent
 - There are no threads or reactions, and the Crew cannot edit or delete what it sent. Ask DMs are not sent in LINE; answer Asks in Cockpit
+
+### Verification scope for LINE images
+
+Image delivery in 1:1 and group chats and the 24-hour image expiry have been verified. Multi-person chat image delivery has automated mock coverage only; it has not been verified in a real LINE chat.
 
 The monthly message limit depends on the account's plan (prices before tax, as of December 2026; check LINE's own pages for the latest):
 

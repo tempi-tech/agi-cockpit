@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -348,6 +348,12 @@ Organization membership and manager relationships do not change Crew permissions
 Temporary organization caches stay in memory. History retains operations, sources, field names, and affected IDs for 180 days, but cannot restore deleted values. Membership expiry stops reads and writes; organizations are deleted after 90 days. Account deletion deletes organizations and history. Listed third parties cannot delete themselves through Cockpit; contact the registering owner or support with the organization name or ID. `org apply` replaces the entire document, deleting omitted members and relationships. CLI deletion does not show another confirmation. Check the target and content before running it. See the [org CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/org) for details.
 
 Windows Store packages declare a firewall rule allowing inbound TCP traffic to the Cockpit executable on all network profiles. Remote Access authentication and connection-scope settings still apply. This declaration does not guarantee that Windows will omit prompts on installation or update; real-device verification remains incomplete.
+
+## LINE credentials, webhook, and image delivery
+
+LINE connections require AGI Lab membership and a dedicated LINE Official Account. Cockpit stores the channel ID, channel secret, and access token in the OS secure store. AGI Lab also receives the channel secret to verify LINE's webhook signature; incoming messages are then encrypted for this computer. Replacing another service's webhook redirects this account's messages to the Crew, so confirm the replacement first. Disconnect restores the previous webhook unless it was changed in the meantime; an unconfirmed restoration leaves sending and receiving stopped for recovery.
+
+Sending a LINE image uploads it to AGI Lab, which serves it at an unguessable HTTPS address for 24 hours and then deletes it. Anyone holding that address can retrieve the image during that time. Cockpit strips image metadata such as EXIF location and camera details before uploading. LINE may keep its own copy after retrieval; the 24-hour expiry does not delete that copy. An image first opened after expiry may no longer load. If LINE rejects a send, Cockpit deletes the uploaded images immediately; sent or unconfirmed sends retain them until expiry. LINE connections send no Ask DMs or secret-input notices; use Cockpit to answer. See [LINE setup and limits](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#connect-to-line).
 
 ## Send feedback to AGI Lab
 

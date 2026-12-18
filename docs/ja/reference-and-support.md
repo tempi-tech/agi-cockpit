@@ -4,7 +4,7 @@
 
 タスク状態、設定、保存場所、エージェント認証、Fleet、Remote Access、Browser Identity、App Surfaceの代表的なトラブル解決手順です。
 
-> AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
+> AGI Cockpit 5.5.0で2026-12-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/reference-and-support)
 
 現在の状態を正確に読み、問題を小さな境界へ切り分けるためのReferenceです。最初にタスク、エージェント、接続先、OS、アプリバージョンを確認し、その後に該当する復旧手順へ進みます。
 
@@ -176,6 +176,10 @@ AGIラボにサインインしている場合は、`cockpit feedback send --kind
 「設定」→「統計」で今年・月・全期間の利用状況を確認できます。タスク数、AIが作った割合、使ったハーネスとモデル、クルー、回答したAsk、時間帯などを集計します。Cockpit内の作業と、このコンピューターに記録されたCockpit外のClaude Code・Codexの会話を分けて数えます。残っている記録が少ない過去の期間は、実際より少なくなることがあります。利用枠や請求額の表示とは別です。
 
 CLIでは`cockpit stats`、`cockpit stats --month 2026-12`、`cockpit stats --all`で読めます。ローカル専用で、`--host`は使えません。初回は記録の読み取りに約20秒かかる場合があります。`cockpit open settings stats`で画面を開けます。`stats.hideNames`をオンにすると、統計のクルー名とモデル名を隠します。返す情報と集計範囲は[Statsリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)を参照してください。
+
+AI委任率は、作成元を判定できたタスクのうちAIが作った割合です。分母は人・AI・自動実行が作ったタスクで、統計とRecapには丸めた割合と、判定できた件数・総数を表示します。作成元不明のタスクは総数に残し、割合には含めません。判定できたタスクがなければ割合は不明です。自動実行のタスクは分母だけに含めます。
+
+作成イベントの台帳を、過去の自動実行・Fleetの新規タスク作成記録で補います。タスクに保存された作成元、親子関係、会話だけでは判定しません。古い保存値には誤りがあるためです。記録が矛盾する場合は不明のままにします。古い端末の集計元は不完全だったり、新しい集計形式を拒否したりするため、端末を比較する前に集計元の状態を確認してください。正確な集計条件は[統計リファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/stats)を参照してください。
 
 ## Cockpit Recapを開く
 

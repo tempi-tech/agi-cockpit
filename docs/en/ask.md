@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -54,6 +54,18 @@ A Crew's secret input request is never sent to chat. When HTTPS Remote Access is
 
 For Crew questions on Chatwork, reply to the numbered Ask message in the Crew's DM. See [Chatwork setup and answers](https://agi-labo.com/en/tools/cockpit/docs#connect-chatwork) for the connection and reply procedure. This is separate from the general Discord and Slack Ask relays.
 
+## Choose the harness, model, and effort before answering
+
+On Desktop (the Ask window and side-panel Ask tab) and in the PWA, a task's Ask shows its current harness, model, and effort above Submit. Select that line, choose the available settings, then choose **Switch this task** or **Specify for child tasks**.
+
+**Switch this task** is the default. It reserves the setting for the next send, just like the task composer: changing the harness schedules a switch, while changing only the model or effort updates that task's setting. The answer uses that reservation when it is sent, including after waiting in the queue. Choosing the current setting leaves it unchanged. Re-choosing or cancelling in the composer changes the same reservation. If a change is refused, the answer stays filled in and is not sent; check the displayed reason. Editing a queued answer restores its selection.
+
+**Specify for child tasks** leaves the asking task unchanged and adds an instruction to its answer asking it to use the chosen harness, model, and effort for child tasks. It does not create a child task or enforce its settings automatically. Review the sentence before submitting; use X to remove it. Crew tasks and tasks that cannot switch offer only this mode, with the reason shown.
+
+Only an owner can include these settings. Device approvals, Fleet gates, Crew owner questions, Remote Access reconnect questions, and Asks that do not deliver an answer to a task do not support them. Discord, Slack, and Crew owner DMs do not offer the picker.
+
+From the CLI, answer with `--child-agent-type <type> --child-model <model>` and optional `--child-effort <effort>`. Both required options must be supplied together. The instruction arrives as `note` beside `answers` in the resolved event. These values are not checked against the model catalog. The CLI cannot switch the asking task. See the [Ask reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for authentication and validation.
+
 ## Question and answer formats
 
 Ask can combine:
@@ -81,7 +93,7 @@ When switching to another Ask in the PWA, the question starts at the top and the
 
 In the PWA, choices use the same presentation as Desktop without a surrounding question frame. Free-text fields start as one line and expand as you type. The send button stays at the bottom, and **Close Ask** is on the right side of the header.
 
-Enlarged Ask images fit within the viewport on Desktop and the PWA. Close and navigation buttons stay inside the screen, including on narrow displays.
+Closing an enlarged image leaves the Ask list open. Ask deletion uses a trash icon. Enlarged Ask images fit within the viewport on Desktop and the PWA. Close and navigation buttons stay inside the screen, including on narrow displays.
 
 ### Read Markdown in an Ask
 
