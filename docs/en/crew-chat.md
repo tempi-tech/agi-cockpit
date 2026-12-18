@@ -2,11 +2,11 @@
 
 # Connect a chat
 
-Connect a Crew to Discord, Slack, Chatwork, or LINE, and switch an existing Google Chat connection to the new method. Chatwork, Google Chat, and LINE require membership.
+Connect a Crew to Discord, Slack, Chatwork, LINE, or LINE WORKS, and switch an existing Google Chat connection to the new method. All but Discord and Slack require membership.
 
 > Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
-Connect a Crew to Discord, Slack, Chatwork, Google Chat, or LINE to talk to it there. Chatwork, Google Chat, and LINE require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all five.
+Connect a Crew to Discord, Slack, Chatwork, Google Chat, LINE, or LINE WORKS to talk to it there. Chatwork, Google Chat, LINE, and LINE WORKS require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all six.
 
 You connect it in the **Connection** tab of the Crew's settings. Choose **Open settings** from the menu on the Crew's row, then pick the chat under **Connection**. If it is not connected yet, **Start setup** appears.
 
@@ -289,6 +289,92 @@ Use **Check again** (`cockpit crew setup googlechat <crew> --check`) to review t
 
 Cockpit requests a short-lived, Chat-only Google token for the Crew's service account. The account's actual permissions are controlled at Google. Revoking registration at AGI Lab stops new proofs, but already issued Google tokens remain valid until they expire. Keep the computer's clock automatic. The [Google Chat reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#on-google-chat) describes the security boundary and recovery details.
 
+## Connect to LINE WORKS
+
+**LINE WORKS is an AGI Lab member feature.** First, sign in to Cockpit with your AGI Lab member account. If you are not a member, a message starting with "LINE WORKS for Crews is an AGI Lab member feature." appears when you paste the values, and it does not connect.
+
+**You need an administrator of your company's LINE WORKS.** The Crew talks in LINE WORKS as a bot made for it, and only an administrator can make the app and the bot and add the bot to the company. Bots work on every LINE WORKS plan, including the free plan. A company can register up to 300 bots.
+
+**The Crew cannot talk in talk rooms that include LINE users or people of other companies.** LINE WORKS does not let bots into such talk rooms (with external LINE WORKS users). It works in 1:1 talks and in talk rooms of your own company.
+
+In the **LINE WORKS** tab, press **Start setup**. At the start of the steps, "Needs a LINE WORKS administrator account. An AGI Lab member feature. Takes about 15 minutes." appears. There are three steps: the app and bot values, the Callback URL, and the owner.
+
+### 1. Make the Crew's app and “Bot” and paste their values
+
+An administrator of your LINE WORKS does this part in LINE WORKS's screens.
+
+1. Open the Developer Console with **Open LINE WORKS Developer Console**. Under **API › ClientApp**, press **Add app** and make an app for the Crew. Add the OAuth scopes `bot` and `user.read`, and copy the **Client ID** and **Client Secret**. Issue a **Service Account** and download its **Private Key** (a `.key` file)
+2. In the Developer Console, under **Bot**, press **Register**. Enter the bot's name and description and choose its administrator. To use it in talk rooms with several people, allow inviting it to talk rooms under **Bot policy**. Leave **Callback URL** off for now; Cockpit gives the address in the next step. Save, then copy the **Bot ID** and **Bot Secret**
+3. Open the Admin console with **Open LINE WORKS Admin console**. Under **Service › Bot**, press **Add bot** and add the bot to your company. Under **Usage permission**, choose who can talk to it
+4. Go back to Cockpit and fill in the six fields: **Client ID**, **Client Secret**, **Service Account**, **Private key**, **Bot ID**, and **Bot Secret**. Paste the whole private key, including the BEGIN and END lines, or choose the `.key` file with **Choose the key file**. Press **Verify**
+
+If they are correct, "Verified as (name)" appears and you move to the next step. Cockpit keeps the values in this computer's secure storage and gets the access token from LINE WORKS with the Service Account itself, renewing it as needed, so nobody signs in for the Crew.
+
+In the PWA, the values can be sent only when you are connected over HTTPS or Tailscale. Otherwise, continue in the desktop app.
+
+### 2. Let LINE WORKS reach the Crew
+
+LINE WORKS's messages reach Cockpit through AGI Lab. AGI Lab checks each message's signature with the Bot Secret, and passes it on encrypted so that only this computer can read it. In this step, you set the bot's Callback URL to that receiving address.
+
+After "Preparing the receiving address and checking the Crew's “Bot” with LINE WORKS…", the steps appear.
+
+1. In the Developer Console, under **Bot**, choose the Crew's bot and press **Edit**
+2. Turn **Callback URL** on. In Cockpit, press **Show the address**, **Copy** the address that appears, and paste it
+3. Under the message types members can send, choose at least **Text**. Choose **Image** and **File** too if the Crew should receive them
+4. Save. Cockpit checks again every 15 seconds by itself. To check now, press **Check again**
+
+When the Callback URL is right, "The Callback URL is set. In LINE WORKS, send the Crew a message in a 1:1 talk; the setup finishes once AGI Lab receives it…" appears. Send the Crew a message, and "Connected" appears once AGI Lab has received it.
+
+**Only the person setting the Callback URL should handle the receiving address.** Do not leave it in a chat or a note. In the PWA, the address can be shown only over HTTPS or Tailscale.
+
+If the Callback URL points to another service's address, Cockpit says so with its host. Replacing it with the Crew's address means that service no longer gets this bot's messages.
+
+### 3. Talk to it yourself
+
+The screen says **Make yourself the owner**.
+
+Last, the person who will be the owner opens a 1:1 talk with the bot from their own LINE WORKS account and sends it a message. LINE WORKS has no invitation link; if you cannot find the bot, check that an administrator added it and that you may use it. As with a DM in the other chats, the first person to send one becomes the candidate. For the rest, see [Choose an owner](#choose-an-owner).
+
+### What reaches the Crew in LINE WORKS
+
+These messages reach the Crew. As in the other chats, whether they reach it depends on **people who may talk to it** and **Where it responds**.
+
+- Messages in a 1:1 talk with the bot
+- In talk rooms the bot was invited to, messages that mention it with @ and its name (every message, in a talk room set to **Everything**)
+- Images and files on messages
+
+Stamps and other kinds of messages do not reach the Crew. Messages sent while Cockpit was closed reach the Crew the next time Cockpit runs, as long as AGI Lab still holds them. LINE WORKS does not let a bot read past messages, so nothing else can be read again.
+
+### How the Crew replies in LINE WORKS
+
+- The Crew posts its replies as normal messages in the same 1:1 talk or talk room
+- A message holds up to 2,000 characters. Text is sent as it is; formatting such as bold is not shown
+- Files, tables, charts, cards, and buttons are not sent
+- There are no threads or reactions, and the Crew cannot edit or delete what it sent
+- Ask DMs are not sent in LINE WORKS; answer Asks in Cockpit. A person waiting for approval gets no ⏳
+- When LINE WORKS does not answer whether a message was sent, Cockpit does not send it again, so it is never sent twice
+- LINE WORKS limits each API to 60 requests a minute on the free plan and 240 on the Standard and Advanced plans. Past that, LINE WORKS refuses the Crew's requests for a short while
+
+### When LINE WORKS does not connect
+
+| Message | What to do |
+| --- | --- |
+| "LINE WORKS did not accept these values. …" | Copy the Client ID, Client Secret, Service Account, and private key again from the Crew's app, and check that the app has the `bot` and `user.read` scopes |
+| "The Crew's app lacks the OAuth scope “bot” or “user.read”. …" | Add both scopes to the app in the Developer Console, then try again |
+| "LINE WORKS has no “Bot” with this “Bot ID” that the Crew's app can use. …" | Check the Bot ID in the Developer Console, and connect LINE WORKS again |
+| "The Callback URL is off or empty. …" | Set the Callback URL to the address Cockpit shows |
+| "The Callback URL is filled in but turned off. …" | Turn Callback URL on and save |
+| "Members cannot send the Crew text messages yet. …" | Choose **Text** under the message types members can send, and save |
+| "AGI Lab turned away a callback from LINE WORKS because its signature did not match the “Bot Secret”. …" | The Bot Secret may have been issued again. Connect LINE WORKS again with the current one |
+| "The receiving address is gone from AGI Lab. …" | Retry to make a new address, and change the bot's Callback URL to it |
+
+### Points to watch in LINE WORKS
+
+- **Each Crew needs its own bot.** A bot already used by another Crew is refused with "This LINE WORKS bot is already used by another Crew."
+- **The Callback URL is set by hand.** Cockpit cannot change the bot's settings; set it in the Developer Console
+- When you disconnect LINE WORKS, the receiving address at AGI Lab is deleted, and the Callback URL stops working. The app, Service Account, and bot stay; turn off the Callback URL or delete the bot in the Developer Console when you no longer need them
+- Cockpit does not change the bot's name, picture, or description. Change them in the Developer Console
+
 ## Choose an owner
 
 For both Discord and Slack, in the last step, the person who will be the owner sends a DM to the Crew from their own account. Only that person can do this. In Slack, reply to the DM the Crew sent, or find the Crew by name and send it a message.
@@ -316,6 +402,9 @@ You can also ask the Crew to "connect to Discord." However, a person still does 
 | Create the app and get the token | A person. The Crew walks them through it |
 | Hand over the token | A person. The Crew shows a secure input field, and the person pastes the token there |
 | The Slack line and code | A person, in Cockpit's settings screen |
+| Make the Crew's LINE WORKS app and bot | An administrator of the company's LINE WORKS, in the Developer Console and the Admin console |
+| Hand over the LINE WORKS values | A person. The Crew shows a secure input field with the six values, and the person pastes them there |
+| The LINE WORKS Callback URL | The owner sets the address Cockpit shows in the Developer Console. The Crew cannot do it |
 | Make the Crew's Chatwork account | A person. Only a person can complete the identity checks when signing up |
 | Hand over the Chatwork API token | A person. The Crew shows a secure input field, and the person pastes the token there |
 | The Chatwork webhook | The owner, in Cockpit's settings screen. The Crew cannot do it |

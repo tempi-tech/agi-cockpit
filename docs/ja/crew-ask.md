@@ -16,6 +16,8 @@ Cockpit内でオーナーに聞く・選んでもらう・確かめる時は、�
 
 AskのDMは、初めからオンです。各オーナーに、クルー自身のDiscordやSlackのアプリ、Chatworkのクルーのアカウントから、DMが届きます。LINEには、AskのDMを送りません。1通ごとに、LINE公式アカウントの月の通数に数えるプッシュメッセージになるためです。LINEのオーナーは、Cockpitで答えます。
 
+LINE WORKSにはAskのDMを送りません。LINE WORKSのBotは、送った発言を直したり消したりできないためです。LINE WORKSのオーナーは、AskにCockpitで答えます。
+
 DiscordとSlackのDMでは、Cockpitと同じように答えられます。Chatworkでの答え方は[Chatworkで答える](#chatworkで答える)を見てください。
 
 - 選択肢をボタンかメニューで選びます

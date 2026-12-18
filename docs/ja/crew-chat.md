@@ -2,11 +2,11 @@
 
 # チャットにつなぐ
 
-クルーをDiscord・Slack・Chatwork・LINEにつなぐ手順と、Google Chatの既存接続を新方式に切り替える方法です。Chatwork・Google Chat・LINEは会員の機能です。
+クルーをDiscord・Slack・Chatwork・LINE・LINE WORKSにつなぐ手順と、Google Chatの既存接続を新方式に切り替える方法です。Chatwork・Google Chat・LINE・LINE WORKSは会員の機能です。
 
 > AGI Cockpit 5.5.0で2026-12-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
 
-クルーをDiscord・Slack・Chatwork・Google Chat・LINEにつなぐと、そこでクルーに話しかけられます。Chatwork・Google Chat・LINEはAGIラボの会員の機能です。チャットにつながなくても、Cockpitの中ではクルーと話せます。1体のクルーを、5つ全部につなぐこともできます。
+クルーをDiscord・Slack・Chatwork・Google Chat・LINE・LINE WORKSにつなぐと、そこでクルーに話しかけられます。Chatwork・Google Chat・LINE・LINE WORKSはAGIラボの会員の機能です。チャットにつながなくても、Cockpitの中ではクルーと話せます。1体のクルーを、6つ全部につなぐこともできます。
 
 つなぐのは、クルーの設定の「接続」タブです。クルーの行のメニューから「設定を開く」を選び、「接続」タブでチャットを選びます。まだつないでいなければ「設定を始める」が出ます。
 
@@ -289,6 +289,92 @@ AGIラボが登録する経路では、AGIラボへのサインインと、AGI�
 
 Cockpitは、クルーのサービスアカウント用に有効期間の短いChat専用のGoogleトークンを要求します。実際の権限はGoogle側の設定で決まります。AGIラボで登録を止めると新しい証明の発行は止まりますが、Googleが発行済みのトークンは期限まで有効です。パソコンの時計は自動設定にしてください。安全境界と復旧の詳細は[Google Chatのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew#on-google-chat)を参照してください。
 
+## LINE WORKSにつなぐ
+
+**LINE WORKSはAGIラボの会員の機能です。** 先に、CockpitでAGIラボの会員のアカウントにサインインしておきます。会員でないと、値を貼った所で「クルーの LINE WORKS は AGIラボの会員の機能です。」で始まる表示が出て、つながりません。
+
+**会社のLINE WORKSの管理者が要ります。** クルーは、クルー用に作ったBotとしてLINE WORKSで話します。アプリとBotを作り、Botを会社に追加できるのは管理者だけです。Botは、フリープランを含むLINE WORKSのすべてのプランで使えます。1つの会社で登録できるBotは300個までです。
+
+**LINEユーザーや社外の人がいるトークルームでは、クルーは話せません。** LINE WORKSの仕様で、LINEユーザーや社外のLINE WORKSユーザーを含むトークルームではBotを使えないためです。1:1のトークと、自社のメンバーのトークルームで話せます。
+
+「LINE WORKS」のタブで「設定を始める」を押します。手順の初めに「LINE WORKS の管理者のアカウントが要ります。AGIラボの会員の機能です。15 分ほどで終わります。」と出ます。段は、アプリとBotの値、Callback URL、オーナーの3つです。
+
+### 1. クルーのアプリと「Bot」を作り、値を貼る
+
+ここはLINE WORKSの管理者が、LINE WORKSの画面でします。
+
+1. 「LINE WORKS Developer Console を開く」でDeveloper Consoleを開きます。「API › ClientApp」で「アプリの新規追加」を押し、クルー用のアプリを作ります。OAuth Scopesに`bot`と`user.read`を足し、Client IDとClient Secretを控えます。Service Accountを発行し、Private Key（`.key`ファイル）をダウンロードします
+2. Developer Consoleの「Bot」で「登録」を押し、Bot名・説明・主担当を入れます。複数人のトークルームで使うなら、「Botポリシー」で「トークルームへの招待」を許可します。Callback URLは次の段でCockpitが示すので、いまはOffのままにします。保存したら、Bot IDとBot Secretを控えます
+3. 「LINE WORKS 管理者画面を開く」で管理者画面を開き、「サービス › Bot」で「Bot追加」を押して、Botを会社に追加します。「使用権限」で、Botと話せる人を選びます
+4. Cockpitに戻り、「Client ID」「Client Secret」「Service Account」「秘密鍵（Private Key）」「Bot ID」「Bot Secret」の6つの欄に入れます。秘密鍵は、BEGINとENDの行を含めて丸ごと貼るか、「鍵のファイルを選ぶ」で`.key`ファイルを選びます。「確かめる」を押します
+
+正しければ「（名前） として確認できました」と出て、次の段に進みます。値は、このパソコンの安全な保管場所にしまいます。アクセストークンはCockpitがService AccountでLINE WORKSから取り、切れる前に自分で取り直すので、クルーのためにサインインする人は要りません。
+
+PWAでは、値を送れるのはHTTPSかTailscaleでつないでいる時だけです。そうでなければ、デスクトップのアプリで続けます。
+
+### 2. LINE WORKSからクルーに届くようにする
+
+LINE WORKSの発言は、AGIラボを通ってCockpitに届きます。AGIラボはBot Secretで署名を確かめ、このパソコンだけが読めるように暗号化して渡します。この段では、BotのCallback URLをその受け取りの住所にします。
+
+「受け取りの住所を用意し、LINE WORKS でクルーの『Bot』を確かめています…」の後に、手順が出ます。
+
+1. Developer Consoleの「Bot」で、クルーのBotを選んで「修正」を押します
+2. Callback URLをOnにします。Cockpitで「住所を表示」を押し、出た住所を「コピー」して貼ります
+3. メンバーが送れるメッセージの種類で、少なくとも「テキスト」を選びます。画像やファイルもクルーに渡すなら、それも選びます
+4. 保存します。Cockpitが15秒ごとに自分で確かめます。すぐ確かめるなら「もう一度確かめる」を押します
+
+Callback URLが正しくなると「Callback URL は設定済みです。LINE WORKS でクルーに 1:1 のトークでメッセージを送ってください。AGIラボが受け取ると完了します…」と出ます。クルーにメッセージを送り、AGIラボが受け取ると「つながりました」と出ます。
+
+**受け取りの住所は、Callback URLを設定する人だけが扱ってください。** チャットやメモに残さないでください。PWAでは、住所を表示できるのはHTTPSかTailscaleでつないでいる時だけです。
+
+Callback URLがほかのサービスの住所を指している時は、Cockpitがそのホストを示して知らせます。クルーの住所に置き換えると、そのサービスにはこのBotの発言が届かなくなります。
+
+### 3. あなたが話しかける
+
+画面には「あなたをオーナーにする」と出ます。
+
+最後に、オーナーになる人が、自分のLINE WORKSのアカウントからBotとの1:1のトークを開いて、メッセージを送ります。LINE WORKSに招待リンクはありません。Botが見つからない時は、管理者がBotを追加したか、自分が使えるかを確かめます。ほかのチャットのDMと同じく、最初に送った人が候補になります。続きは[オーナーを決める](#オーナーを決める)を見てください。
+
+### LINE WORKSで届くもの
+
+次の発言がクルーに届きます。届くかどうかは、ほかのチャットと同じく「話せる人」と「反応する場所」で決まります。
+
+- Botとの1:1のトークの発言
+- Botを招いたトークルームで、@とBotの名前でメンションした発言（「すべて」にしたトークルームでは、すべての発言）
+- 発言に付いた画像やファイル
+
+スタンプなど、ほかの種類の発言は届きません。Cockpitを閉じていた間の発言は、AGIラボが預かっている間なら、次にCockpitが動いた時に届きます。LINE WORKSのBotは過去の発言を読めないので、それ以外は読み直せません。
+
+### LINE WORKSでの返事
+
+- 返事は、同じ1:1のトークやトークルームへの普通の発言として送ります
+- 1つの発言は2,000文字までです。文はそのまま送り、太字などの書式は出ません
+- ファイル、表、グラフ、カード、ボタンは送れません
+- スレッドとリアクションはなく、送った発言を直したり消したりもできません
+- AskのDMはLINE WORKSには送りません。AskにはCockpitで答えます。承認を待つ人の発言に⏳も付きません
+- LINE WORKSが送れたかどうかを返さない時、Cockpitは送り直さないので、二重には送りません
+- LINE WORKSのAPIは、APIごとに1分あたりフリープランで60回、スタンダードとアドバンストのプランで240回まで呼べます。超えると、しばらくLINE WORKSがクルーの要求を断ります
+
+### LINE WORKSがつながらない時
+
+| 表示 | すること |
+| --- | --- |
+| 「LINE WORKS がこの値を受け付けませんでした。…」 | クルーのアプリのClient ID・Client Secret・Service Account・秘密鍵をコピーし直し、アプリに`bot`と`user.read`のスコープがあるかを確かめます |
+| 「クルーのアプリに OAuth Scopes の『bot』か『user.read』がありません。…」 | Developer Consoleでアプリに両方のスコープを足してから、もう一度試します |
+| 「クルーのアプリで使える、この『Bot ID』の『Bot』が LINE WORKS にありません。…」 | Developer ConsoleでBot IDを確かめて、LINE WORKSをつなぎ直します |
+| 「Callback URL が Off か空です。…」 | Callback URLを、Cockpitが示す住所にします |
+| 「Callback URL は入っていますが、Off になっています。…」 | Callback URLをOnにして保存します |
+| 「メンバーがクルーにテキストのメッセージを送れない設定です。…」 | メンバーが送れるメッセージの種類で「テキスト」を選んで保存します |
+| 「署名が『Bot Secret』と合わないため、AGIラボが LINE WORKS からの Callback を断りました。…」 | Bot Secretを発行し直したのかもしれません。いまの値でLINE WORKSをつなぎ直します |
+| 「受け取りの住所が AGIラボからなくなっていました。…」 | 再試行して新しい住所を作り、BotのCallback URLをその住所に変えます |
+
+### LINE WORKSで気をつける点
+
+- **クルーごとに別のBotが要ります。** ほかのクルーが使っているBotは「この LINE WORKS の Bot は、ほかのクルーがもう使っています。」と断られます
+- **Callback URLは手で設定します。** CockpitはBotの設定を変えられないので、Developer Consoleで設定します
+- LINE WORKSの接続を外すと、AGIラボの受け取りの住所が消え、Callback URLは働かなくなります。アプリ・Service Account・Botは残るので、要らなければDeveloper ConsoleでCallback URLをOffにするか、Botを消してください
+- CockpitはBotの名前・画像・説明を変えません。Developer Consoleで変えてください
+
 ## オーナーを決める
 
 DiscordとSlackでは、最後の段で、オーナーになる人が自分のアカウントからクルーにDMを送ります。これは本人にしかできません。Slackでは、クルーから届いたDMに返すか、クルーの名前で探して送ります。
@@ -316,6 +402,9 @@ DMが届くと、Cockpitに「🔔 （名前） から DM が届きました。�
 | アプリを作り、トークンを出す | 人。クルーは手順を案内します |
 | トークンを渡す | 人。クルーが安全な入力欄を出し、人がそこに貼ります |
 | Slackの1行とコード | 人が、Cockpitの設定画面でします |
+| LINE WORKSのクルーのアプリとBotを作る | 会社のLINE WORKSの管理者が、Developer Consoleと管理者画面でします |
+| LINE WORKSの値を渡す | 人。クルーが6つの値の安全な入力欄を出し、人がそこに貼ります |
+| LINE WORKSのCallback URL | オーナーが、Cockpitが示す住所をDeveloper Consoleで設定します。クルーにはできません |
 | Chatworkのクルーのアカウントを作る | 人。登録の本人確認は、人にしかできません |
 | ChatworkのAPIトークンを渡す | 人。クルーが安全な入力欄を出し、人がそこに貼ります |
 | ChatworkのWebhook | オーナーが、Cockpitの設定画面でします。クルーにはできません |

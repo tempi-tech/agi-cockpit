@@ -6,7 +6,7 @@
 
 > AGI Cockpit 5.4.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-about)
 
-クルーは、AGI Cockpitに常駐するAIエージェントです。役割と記憶を持ち、頼まれた仕事を自分で進めるか、子タスクに任せて、結果を返します。チャットにつながなくても、Cockpitの中で話せます。Discord・Slack・Chatwork・Google Chat・LINE（Chatwork・Google Chat・LINEは会員）につなぐと、そこでも話せます。
+クルーは、AGI Cockpitに常駐するAIエージェントです。役割と記憶を持ち、頼まれた仕事を自分で進めるか、子タスクに任せて、結果を返します。チャットにつながなくても、Cockpitの中で話せます。Discord・Slack・Chatwork・Google Chat・LINE・LINE WORKS（Chatwork・Google Chat・LINE・LINE WORKSは会員）につなぐと、そこでも話せます。
 
 クルーはベータ版です。動きや設定は変わることがあります。
 
@@ -26,7 +26,7 @@
 
 ## クルーにできること
 
-- 依頼を受ける: Cockpitの会話か、Discord・Slack・Chatwork・Google Chat・LINE（Chatwork・Google Chat・LINEは会員）のDMやチャンネルで受けます
+- 依頼を受ける: Cockpitの会話か、Discord・Slack・Chatwork・Google Chat・LINE・LINE WORKS（Chatwork・Google Chat・LINE・LINE WORKSは会員）のDMやチャンネルで受けます
 - 作業する: 自分で進めるか、子タスク（Claude Code・Codexなど）に任せて、結果を受け取るまで見届けます
 - 見やすく返す: 比べる時などに、表・グラフ・カードをチャットに投稿します
 - 覚える: 役割と決まりを`CREW.md`に、覚えたことと作業の記録をホームに残します。詳しくは[ホームと記憶](https://agi-labo.com/tools/cockpit/docs/crew-home)を見てください
@@ -47,9 +47,9 @@ Terminalではクルーを動かせません。エージェントごとの違い
 | 思い込みやすいこと | 実際 |
 | --- | --- |
 | いつでも返事をする | クルーはオーナーのコンピューターの上で動きます。コンピューターが動いていて、Cockpitが動いている間だけ返事をします。スリープや電源オフの間は止まります。macOSとLinuxでは、ログインした時にCockpitを自動で起動できます |
-| 止まっている間の発言も後で読む | クルーを止めている間と、Cockpitを閉じている間の発言は、後から取りに行きません。Chatworkだけは、Cockpitを閉じていた間の発言も後から届きます |
+| 止まっている間の発言も後で読む | クルーを止めている間と、Cockpitを閉じている間の発言は、後から取りに行きません。ChatworkとLINE WORKSだけは、Cockpitを閉じていた間の発言も後から届きます |
 | 全部おまかせで動く | 承認モードによっては操作ごとに止まります。判断が要る時はAskで聞きます |
-| どのチャットにもつながる | つながるのは、Discord・Slack・Chatwork・Google Chat・LINE（Chatwork・Google Chat・LINEは会員）の5つだけです。つなぎ方は[チャットにつなぐ](https://agi-labo.com/tools/cockpit/docs/crew-chat)を見てください |
+| どのチャットにもつながる | つながるのは、Discord・Slack・Chatwork・Google Chat・LINE・LINE WORKS（Chatwork・Google Chat・LINE・LINE WORKSは会員）の6つだけです。つなぎ方は[チャットにつなぐ](https://agi-labo.com/tools/cockpit/docs/crew-chat)を見てください |
 | 話せる人が自分のアカウントで使う | ほかの人の依頼も、すべてオーナーのAIのアカウントで動きます |
 | 決まりを書けば安全 | クルーの決まりは誤りを防ぐためのもので、安全の境界ではありません。詳しくは[安全と、人ごとの扱い](https://agi-labo.com/tools/cockpit/docs/crew-safety)を見てください |
 
@@ -67,6 +67,7 @@ AIサービスには、アカウントを他人に使わせることを禁じる
 - [自動実行](https://agi-labo.com/tools/cockpit/docs/autorun): 決まった時刻にクルーへ仕事を頼みます
 - [リモートアクセス](https://agi-labo.com/tools/cockpit/docs/remote-access): スマートフォンやほかの端末からクルーを使います。ほかのコンピューターのクルーとのやり取りにも使います
 - [Chatworkにつなぐ](https://agi-labo.com/tools/cockpit/docs/crew-chat): クルーをChatworkで話せるようにします
+- [LINE WORKSにつなぐ](https://agi-labo.com/tools/cockpit/docs/crew-chat#line-worksにつなぐ): LINE WORKSの管理者が作るBotとして、クルーをLINE WORKSで話せるようにします
 - [Google Chatにつなぐ](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew#on-google-chat): クルーをGoogle Chatで話せるようにします
 - [LINEにつなぐ](https://agi-labo.com/tools/cockpit/docs/crew-chat#lineにつなぐ): クルーをLINE公式アカウントとしてLINEで話せるようにします
 

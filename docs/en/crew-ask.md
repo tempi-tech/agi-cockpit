@@ -16,6 +16,8 @@ In Cockpit, the Crew is instructed to use Ask whenever it asks the owner a quest
 
 Ask DMs are on from the start. Each owner receives a DM from the Crew's own Discord or Slack app, or from the Crew's Chatwork account. LINE gets no Ask DMs, because each would be a push message that counts toward the LINE Official Account's monthly limit; owners on LINE answer in Cockpit.
 
+LINE WORKS gets no Ask DMs, because a LINE WORKS bot cannot change or delete what it sent. Owners on LINE WORKS answer Asks in Cockpit.
+
 In Discord and Slack DMs, you can answer the same ways as in Cockpit. For how to answer in Chatwork, see [Answer in Chatwork](#answer-in-chatwork).
 
 - Choose an option with a button or menu
