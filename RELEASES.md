@@ -4,6 +4,49 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.5.0 — 2026-12-18
+
+**Type:** minor · **Platforms:** macOS
+
+- Added LINE Official Accounts as a Crew connection
+- Crews can now send images to LINE chats
+- Choose the task harness, model, and effort before answering an Ask
+- Add harness, model, and effort instructions for a child task to an Ask answer
+- Unified Ask delete buttons with a trash icon
+- LINE connection setup pages now open in your external browser
+- Antigravity usage now shows the five-hour limit alongside the weekly limit
+- Made the Ask list narrower
+- Recap now uses historical creation records for AI delegation rates and shows classified and total counts
+- Updated Connect guidance to reflect the limit of ten computers
+- Fixed an unresponsive Recap close button
+- Fixed closing an enlarged Ask image also closing the Ask list
+- Fixed buttons near the top of sidebar panels being blocked by the window drag region
+- Fixed Windows terminal resource cleanup and delayed termination targeting an old process ID after cancellation
+- Fixed Crew list synchronization building up pending sends and exhausting memory
+- Updated Electron to 43.9.2 to include Node.js security fixes
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Crew のつなぎ先に LINE 公式アカウントを追加しました
+- LINE のトークに Crew から画像を送れるようになりました
+- Ask に答える前に、タスクのハーネス・モデル・エフォートを選べるようになりました
+- Ask の答えに、子タスクで使うハーネス・モデル・エフォートの指定を追加できるようになりました
+- Ask を削除するボタンをゴミ箱のアイコンに統一しました
+- LINE の接続設定ページを外部ブラウザーで開くようにしました
+- Antigravity の使用量に、週の制限と並べて 5 時間の制限を表示するようにしました
+- Ask の一覧の横幅をコンパクトにしました
+- Recap の AI 委任率を過去の作成記録で補い、判定できた件数と総数を表示するようにしました
+- Connect で接続できるコンピューターの上限を 10 台として案内するようにしました
+- Recap の閉じるボタンを押せない不具合を修正しました
+- Ask の画像を拡大してから閉じたときに、Ask の一覧まで閉じる不具合を修正しました
+- サイドパネルの上端付近のボタンが、ウインドウのドラッグ領域と重なって押せない不具合を修正しました
+- Windows でターミナル終了後に資源が残る問題と、キャンセル後に古いプロセス ID へ遅れて終了処理を送る問題を修正しました
+- クルー一覧の同期で送信待ちが積み上がり、メモリ不足で終了する不具合を修正しました
+- Electron を 43.9.2 に更新し、Node.js のセキュリティ修正を取り込みました
+
+</details>
+
 ## v5.4.8 — 2026-12-17
 
 **Type:** patch · **Platforms:** macOS, Linux
