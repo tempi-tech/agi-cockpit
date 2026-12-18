@@ -9,21 +9,21 @@ English is the primary language for these generated release notes. Download the 
 **Type:** minor · **Platforms:** macOS
 
 - Added LINE Official Accounts as a Crew connection
-- Crews can now send images to LINE chats
-- Choose the task harness, model, and effort before answering an Ask
-- Add harness, model, and effort instructions for a child task to an Ask answer
-- Unified Ask delete buttons with a trash icon
-- LINE connection setup pages now open in your external browser
-- Antigravity usage now shows the five-hour limit alongside the weekly limit
-- Made the Ask list narrower
-- Recap now uses historical creation records for AI delegation rates and shows classified and total counts
-- Updated Connect guidance to reflect the limit of ten computers
+- Added image sending from Crews to LINE chats
+- Added harness, model, and effort selection before answering an Ask
+- Added harness, model, and effort instructions for child tasks to Ask answers
+- Changed Ask delete buttons to use a trash icon consistently
+- Changed LINE connection setup pages to open in your external browser
+- Added the five-hour limit alongside the weekly limit in Antigravity usage
+- Reduced the width of the Ask list
+- Improved Recap AI delegation rates with historical creation records and classified and total counts
+- Changed Connect guidance to reflect the limit of ten computers
 - Fixed an unresponsive Recap close button
 - Fixed closing an enlarged Ask image also closing the Ask list
 - Fixed buttons near the top of sidebar panels being blocked by the window drag region
 - Fixed Windows terminal resource cleanup and delayed termination targeting an old process ID after cancellation
 - Fixed Crew list synchronization building up pending sends and exhausting memory
-- Updated Electron to 43.9.2 to include Node.js security fixes
+- Improved security by updating Electron to 43.9.2 with Node.js security fixes
 
 <details>
 <summary>日本語のリリースノート</summary>
