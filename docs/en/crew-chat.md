@@ -229,14 +229,25 @@ Cockpit does this step itself: it sets the channel's webhook URL, has LINE test 
 Some settings are available only on LINE’s pages. The buttons open them in your default browser:
 
 - **Use webhook**: on, in the **Messaging API** tab of the channel in LINE Developers Console. While it is off, "The webhook is set, but Use webhook is off. …" appears; turn it on and press **Check again**
-- **Greeting messages** and **Auto-reply messages**: off, in LINE Official Account Manager, so the account does not answer besides the Crew
 - To use the Crew in group chats, **Allow bot to join group chats**: on, in the same Messaging API tab. It is off at first
 
-### 3. Add it as a friend yourself
+### 3. Stop LINE's automatic replies
+
+A new LINE Official Account has **Auto-reply messages** on. While they are on, LINE sends a canned message along with the Crew's reply every time someone talks to it. The Messaging API cannot change LINE's response settings, so you turn them off yourself.
+
+1. Open LINE Official Account Manager with **Open LINE Official Account Manager**
+2. Under **Settings** > **Response settings**, turn off **Auto-reply messages** and **Greeting messages**. Leave **Webhooks** on
+3. Go back to Cockpit and press **I turned them off**
+
+Cockpit cannot check whether they are off. **I turned them off** moves you to the next step.
+
+### 4. Add it as a friend yourself
 
 The screen says **Talk to it yourself**.
 
 Last, the person who will be the owner presses **Add (name) as a friend**, adds the Crew as a friend in LINE, and sends it a message from their own LINE account. On a computer, scan the QR code that appears with your phone. For the rest, see [Choose an owner](#choose-an-owner).
+
+If LINE sends a canned message back, auto-reply messages are still on. Turn them off in **Response settings** in LINE Official Account Manager.
 
 ### What reaches the Crew in LINE
 
