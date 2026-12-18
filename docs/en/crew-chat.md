@@ -205,7 +205,7 @@ You also answer Ask DMs by replying with a number. For details, see [Asks and Cr
 
 In the **LINE** tab, press **Start setup**. At the start of the steps, "Needs a LINE Official Account for the Crew; a personal LINE account cannot be used. An AGI Lab member feature. Takes about 10 minutes, including making the account." appears.
 
-Starting a LINE connection opens LINE Official Account Manager in the Crew’s built-in browser. The Settings buttons and `cockpit crew setup line <crew> --console` / `--manager` use the same browser. The agent can continue ordinary settings steps there, pausing for the owner’s sign-in, MFA, and consent. Give the channel secret through secure input; never read it into a page dump or chat. On a phone, continue in Cockpit on the PC. If restoring the previous webhook cannot be confirmed, disconnect fails and receiving and sending stay stopped, with credentials and recovery information retained. Retry the same disconnect command.
+Starting a LINE connection opens LINE Official Account Manager in the Crew’s built-in browser. `cockpit crew setup line <crew> --console` / `--manager` from a task use the same browser; the Settings buttons open these pages in your default browser. The agent can continue ordinary settings steps there, pausing for the owner’s sign-in, MFA, and consent. Give the channel secret through secure input; never read it into a page dump or chat. On a phone, continue in Cockpit on the PC. If restoring the previous webhook cannot be confirmed, disconnect fails and receiving and sending stay stopped, with credentials and recovery information retained. Retry the same disconnect command.
 
 ### 1. Make the Crew's LINE Official Account and paste its channel ID and secret
 
