@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.5.0 — 2026-12-18
 
-**Type:** minor · **Platforms:** macOS
+**Type:** minor · **Platforms:** macOS, Linux
 
 - Added LINE Official Accounts as a Crew connection
 - Added image sending from Crews to LINE chats
