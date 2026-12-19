@@ -110,7 +110,7 @@ Cockpit can write **Profile description**, including the owner’s name, to Slac
 
 Sent and received message cards on Desktop and the PWA can open the original Slack message. Slack posts can notify User Groups, `@here`, and `@channel`; turns involving a member suppress mass notifications.
 
-Crews can post tables, charts, and cards to Discord and Slack. Supply structured content to `cockpit crew post` or `reply` with `--ui-file` or `--ui-stdin`. Conversion to images or messages differs by platform. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for supported formats and limits.
+Crews can post tables, charts, and cards to the chats they are connected to. Supply structured content to `cockpit crew post` or `reply` with `--ui-file` or `--ui-stdin`. Conversion to images or messages differs by platform. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for supported formats and limits.
 
 ### View the organization chart
 

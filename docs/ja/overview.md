@@ -110,7 +110,7 @@ Slackの「プロフィールの説明」とオーナー名は、Cockpitで作�
 
 DesktopとPWAの送受信メッセージのカードから元のSlackメッセージを開けます。Slackではユーザーグループ・`@here`・`@channel`へ通知できますが、メンバーが関わるターンでは一斉通知を抑制します。
 
-クルーはDiscordとSlackへ表・グラフ・カードを投稿できます。`cockpit crew post`または`reply`へ`--ui-file`か`--ui-stdin`で構造化した内容を渡します。プラットフォームによって画像やメッセージへの変換が異なります。対応形式と制限は[Crewリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)を参照してください。
+クルーは、つないだチャットへ表・グラフ・カードを投稿できます。`cockpit crew post`または`reply`へ`--ui-file`か`--ui-stdin`で構造化した内容を渡します。プラットフォームによって画像やメッセージへの変換が異なります。対応形式と制限は[Crewリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)を参照してください。
 
 ### 組織図を確認する
 

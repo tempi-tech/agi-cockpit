@@ -132,7 +132,7 @@ A changed style is used from the Crew's next session. It can be changed by askin
 
 ### Replying with tables, charts, and cards
 
-When comparing options or listing numbers, the Crew can post tables, charts, and cards to Discord, Slack, and Chatwork. You can ask "compare them in a table" or "make it a chart." In Discord and Slack they appear as images or blocks, in Chatwork as images and framed text, and in the Cockpit conversation they appear as, for example, **1 table**. When text is enough, the Crew replies in text.
+When comparing options or listing numbers, the Crew can post tables, charts, and cards to Discord, Slack, Chatwork, and LINE. You can ask "compare them in a table" or "make it a chart." In Discord and Slack they appear as images or blocks, in Chatwork as images and framed text, in LINE as images and cards side by side, and in the Cockpit conversation they appear as, for example, **1 table**. When text is enough, the Crew replies in text.
 
 ### When it corrects its own posts
 
