@@ -16,12 +16,14 @@
 
 | コマンド | すること | 頼み方の例 |
 | --- | --- | --- |
-| `cockpit crew list` | クルーの一覧 | 「クルーの一覧を見せて」 |
+| `cockpit crew list [--archived]` | クルーの一覧。`--archived`でアーカイブ済みだけ | 「クルーの一覧を見せて」 |
 | `cockpit crew get <crew>` | 設定と動いている様子。資格情報は返しません | 「経理のクルーの設定を教えて」 |
 | `cockpit crew status [<crew>]` | 待っていること、子タスク、Ask、キューを1画面にまとめる | 「いま何を待っているか教えて」 |
 | `cockpit crew create --name <name>` | 新しいクルーを作る | 「経理のクルーを作って」 |
 | `cockpit crew create --from-task <task-id>` | 今のタスクを、会話を保ったままクルーにする | タスクのメニューの「クルーにする」と同じ |
-| `cockpit crew remove <crew>` | クルーを削除する。ホームはゴミ箱へ移る | オーナーだけ |
+| `cockpit crew archive <crew>` | 会話とホームを残したまま、クルーを止めて一覧から片付ける | オーナーだけ |
+| `cockpit crew restore <crew>` | アーカイブしたクルーを一覧に戻し、前の状態で動かす | オーナーだけ |
+| `cockpit crew remove <crew>` | クルーを削除する。会話ログは消え、ホームはゴミ箱へ移る | オーナーだけ |
 
 ## 設定と動かし方
 

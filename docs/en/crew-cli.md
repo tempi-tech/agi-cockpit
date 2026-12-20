@@ -16,12 +16,14 @@ For `<crew>`, enter the Crew's ID or name.
 
 | Command | What it does | Example request |
 | --- | --- | --- |
-| `cockpit crew list` | Lists Crews | "Show me the list of Crews" |
+| `cockpit crew list [--archived]` | Lists Crews. `--archived` lists only archived ones | "Show me the list of Crews" |
 | `cockpit crew get <crew>` | Shows settings and how it is running. Credentials are not returned | "Tell me the accounting Crew's settings" |
 | `cockpit crew status [<crew>]` | Gathers what it is waiting for, child tasks, Asks, and the Queue on one screen | "Tell me what you are waiting for right now" |
 | `cockpit crew create --name <name>` | Creates a new Crew | "Create an accounting Crew" |
 | `cockpit crew create --from-task <task-id>` | Turns the current task into a Crew, keeping its conversation | Same as **Turn into a Crew** in the task menu |
-| `cockpit crew remove <crew>` | Deletes a Crew. The home moves to the Trash | Owner only |
+| `cockpit crew archive <crew>` | Stops the Crew and puts it away from the list, keeping its conversation and home | Owner only |
+| `cockpit crew restore <crew>` | Returns an archived Crew to the list and runs it as before | Owner only |
+| `cockpit crew remove <crew>` | Deletes a Crew. Its conversation is deleted and the home moves to the Trash | Owner only |
 
 ## Settings and running
 
