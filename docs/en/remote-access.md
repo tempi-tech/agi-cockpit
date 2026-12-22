@@ -2,11 +2,11 @@
 
 # Remote access
 
-Use Tailscale and HTTPS to supervise AGI Cockpit from the PWA or another Desktop and operate supported CLI commands from another computer.
+Connect to AGI Cockpit from a browser while away using Cockpit Connect, or Tailscale and HTTPS.
 
-> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.6.0 on 2026-12-22. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
-Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. This guide uses the recommended Tailscale and HTTPS configuration and ends with a working task view in the PWA.
+Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. Cockpit Connect works without Tailscale. You can also choose Tailscale and HTTPS.
 
 ## How remote access works
 
@@ -26,9 +26,17 @@ Remote access pauses when you sign out of AGI Lab, your sign-in expires, or your
 
 In Tailscale-only mode, the Desktop Remote access button warns when Tailscale is disconnected or its status cannot be verified, even if the server is still running. The tooltip distinguishes these states. Select the warning to open the Tailscale guidance in Remote access; it does not turn the server off. Restore Tailscale or retry its status check before relying on remote connectivity.
 
-## Connect computer limit
+## Connect with Cockpit Connect
 
-In v5.5.0, Connect controls are hidden unless Connect is already enabled or has been unlocked locally. This release does not make the controls visible by default.
+From v5.6.0, Desktop Remote Access shows Cockpit Connect controls. Sign in with an AGI Lab member account, turn Connect on, and open the fixed HTTPS URL shown there in the remote browser. Connect by signing in with the same AGI Lab account as the target PC. Connect is off by default and starts and stops with Remote Access. Cockpit must remain running on the target PC.
+
+The Connect URL is reachable from the public internet. Cloudflare terminates HTTPS, so this is not end-to-end encryption between your devices. Use Tailscale HTTPS for secure input and Crew credential entry. Connections issued by the previous pairing-code system, or carried over an update restart, must sign in again to use Connect.
+
+### Revoke connections
+
+Revoke individual devices in the Remote Access paired-device list. **Revoke all**, or `cockpit remote-access paired revoke --all --confirm`, revokes saved browser, CLI, and mobile-app connections and disconnects connected devices, including the remote connection issuing the action. Removing Connect or changing its URL does not revoke saved connections. After losing a device, also protect its AGI Lab sign-in.
+
+### Connect computer limit
 
 Connect is an optional AGI Lab member feature that provides this computer with a managed HTTPS URL. Unlike the Tailscale procedure below, this URL can be reached through the public internet; connecting still requires the same AGI Lab account. One account can set up Connect on up to **10 computers**. At the limit, remove Connect from another computer before adding one. A computer that stays offline for 45 days is released automatically. Registering a Tailscale HTTPS computer without a Connect tunnel does not consume this allowance. See the [Remote Access reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/remote-access) for setup, removal, and connection boundaries.
 

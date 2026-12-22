@@ -270,6 +270,8 @@ Local `task create` and `task send` can attach files through repeatable `--media
 
 ## Protect Remote Access
 
+Cockpit Connect exposes a fixed HTTPS URL to the public internet and requires the same AGI Lab account as the host PC. Cloudflare terminates HTTPS; use Tailscale HTTPS for secure input and Crew credential entry. Old code-issued connections remain usable over Tailscale or the local network but require sign-in again through Connect. **Revoke all**, or `cockpit remote-access paired revoke --all --confirm`, revokes all saved connections and disconnects them immediately. Removing Connect or rotating its tunnel secret does not revoke those connections.
+
 When the Desktop device filter displays another PC, it receives task-list metadata from a PC authenticated as the same Tailscale owner, including task names, states, agents, working paths, instruction previews, timestamps, and whether an Ask is pending. Crew summaries also include their avatar, Crew state and connection status, and child-task relationships. This dedicated list connection does not synchronize conversation bodies or attachments and does not control tasks. Received lists are cleared when the connection drops.
 
 Opening a remote task from that list creates a separate PWA connection to the other PC's Remote Access page. This connection uses the same authentication boundary as the PWA. After authentication, it can read the conversation and task detail and send messages, Ask answers, stop, and completion actions to the target PC. Confirm the displayed device name, and protect Tailscale devices and paired connections as authority to operate that Cockpit.

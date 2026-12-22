@@ -272,6 +272,8 @@ Fleetのcommand gateはstdout / stderr全量をRunの`fleet-runs/<runId>/gates/`
 
 ## Remote Accessを保護する
 
+Cockpit Connectの固定HTTPS URLには公開インターネットから到達できます。接続にはホストPCと同じAGIラボアカウントが必要です。CloudflareでHTTPSを終端するため、秘密の入力とCrewの認証情報の入力にはTailscale HTTPSを使ってください。以前のコードで作った接続はTailscaleやローカルネットワークでは使えますが、Connectでは再サインインが必要です。「すべて解除」、または `cockpit remote-access paired revoke --all --confirm` で、保存済み接続をまとめて解除し、即時に切断できます。Connectの削除やトンネルの秘密の更新だけでは、これらの接続は解除されません。
+
 Desktopのデバイスフィルターで他のPCを表示すると、同じTailscale所有者として認証されたPCから、タスク名、状態、エージェント、作業パス、指示のプレビュー、時刻、未回答Askの有無などの一覧用情報を受け取ります。クルーの概要にはアバター、クルーの状態、チャット接続の状態、子タスクの関係も含みます。この一覧専用接続では会話本文や添付を同期せず、タスクを操作しません。接続が切れると取得済みの一覧を消去します。
 
 一覧のリモートタスクを開くと、DesktopはそのPCのRemote Accessページへ別のPWA接続を作ります。この接続はPWAと同じ認証境界を使い、認証後は会話とタスク詳細を読み取り、メッセージ送信、Askへの回答、停止、完了を対象PCへ送信できます。対象端末名を確認し、Tailscale端末とペアリング済み接続を、そのCockpitを操作できる権限として保護してください。

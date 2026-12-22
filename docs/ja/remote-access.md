@@ -2,11 +2,11 @@
 
 # リモートアクセス
 
-TailscaleとHTTPSを使って、PWAや別のDesktopからAGI Cockpitのタスクを監督し、対応CLIコマンドを操作する手順です。
+Cockpit Connect、またはTailscaleとHTTPSで、外出先のブラウザーからAGI Cockpitへ接続する手順です。
 
-> AGI Cockpit 5.5.0で2026-12-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.6.0で2026-12-22に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
-リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。この手順では、推奨構成のTailscaleとHTTPSを使い、PWAでタスクを確認できるところまで進めます。
+リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。Cockpit ConnectならTailscaleなしで接続できます。TailscaleとHTTPSを使う方法も選べます。
 
 ## 仕組み
 
@@ -26,9 +26,17 @@ AGIラボからサインアウトした場合、サインインの期限が切�
 
 Tailscale限定では、サーバーが動いていても、Tailscaleが未接続または状態を確認できないとDesktopのリモートアクセスボタンに警告を表示します。ツールチップで未接続と未確認を区別します。警告を選ぶとリモートアクセス内のTailscaleの案内を開き、サーバーはオフにしません。リモート接続を利用する前にTailscaleを復旧するか、状態確認を再試行してください。
 
-## Connectのコンピューター上限
+## Cockpit Connectで接続する
 
-v5.5.0では、Connectが既に有効か、このコンピューターで表示を解除している場合だけ、Connectの操作欄が表示されます。このリリースで既定の表示に変わったわけではありません。
+v5.6.0から、DesktopのリモートアクセスにCockpit Connectの操作欄を表示します。AGIラボ会員のアカウントでサインインし、Connectをオンにして、表示された固定のHTTPS URLを接続元のブラウザーで開いてください。接続先PCと同じAGIラボアカウントでサインインしてつなぎます。Connectは初期状態ではオフで、リモートアクセスと一緒に開始・停止します。接続先PCでCockpitを動かしておく必要があります。
+
+ConnectのURLには公開インターネットから到達できます。CloudflareがHTTPSを終端するため、端末間のエンドツーエンド暗号化ではありません。秘密の入力とCrewの認証情報の入力にはTailscale HTTPSを使ってください。以前のペアリングコードで作った接続や、更新再起動から引き継いだ接続は、Connectでは再サインインが必要です。
+
+### 接続を解除する
+
+リモートアクセスの接続した端末の一覧から個別に解除できます。「すべて解除」、または `cockpit remote-access paired revoke --all --confirm` は、ブラウザー・CLI・スマホアプリの保存済み接続をまとめて解除し、接続中の端末も切断します。操作をしている遠隔の接続も切れます。Connectの削除やURLの変更だけでは、保存済み接続は解除されません。端末を紛失した時は、接続の解除に加えてAGIラボ側のサインインも保護してください。
+
+### Connectのコンピューター上限
 
 Connectは、このコンピューター専用の管理されたHTTPS URLを使えるAGIラボ会員向けの任意機能です。以下のTailscaleの手順とは異なり、このURLには公開インターネットから到達できます。接続には同じAGIラボアカウントが必要です。1アカウントでConnectを設定できるのは**10台まで**です。上限に達したら、別のコンピューターのConnectを削除してから追加してください。45日間オフラインのコンピューターは自動で解放されます。Connectトンネルを作らないTailscale HTTPSのコンピューター登録は、この枠を消費しません。設定・削除・接続の境界は[Remote Accessリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/remote-access)を参照してください。
 

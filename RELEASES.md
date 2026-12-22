@@ -9,27 +9,27 @@ English is the primary language for these generated release notes. Download the 
 **Type:** minor · **Platforms:** macOS
 
 - Added Cockpit Connect to Remote Access: connect from a browser or phone using a fixed HTTPS URL without Tailscale.
-- You can now revoke all paired Remote Access devices at once.
+- Added an option to revoke all paired Remote Access devices at once.
 - Added LINE WORKS as a Crew chat connection.
 - Added Read the room for Crews on Discord and Slack: check whether a message needs a reply before responding (for AGI Lab members).
-- You can guide Read the room with a note describing when the Crew should respond in each place.
+- Added place notes to guide when Read the room should respond.
 - Added GitHub Copilot CLI for new tasks created in the macOS desktop app.
-- Claude Code and Codex terminal tasks can now switch to the native UI while keeping the same conversation (one way).
-- You can archive a Crew while keeping its conversations and files, then restore it later.
-- Crews can now search past Discord messages by words, author, date range, and place.
-- Crews can now send buttons on LINE.
-- Crews can now send carousel cards on LINE.
-- Crews can now send tables and charts as images on LINE.
-- Ask relays to Discord, Slack, and Chatwork now include figures attached to choices.
-- Answers to Crew Asks and answers from the CLI can now switch the task agent, model, and effort.
-- Messages sent to another Crew now appear as cards showing their destination and result.
-- You can now choose the effort before starting a new Crew session.
-- The Ask list now shows priority.
-- The Ask list now shows when each Ask arrived and how long it has been waiting.
-- Deleting an Ask now requires confirmation.
-- On Discord and Slack, Crews now retrieve follow-up messages sent while a person was waiting for approval and deliver them after approval.
-- Crew instructions now use Ask for questions and confirmations to the owner, including in chat.
-- HTML surfaces now require a title, supplied through the HTML title element or when showing the surface.
+- Added one-way switching of Claude Code and Codex terminal tasks to the native UI while keeping the same conversation.
+- Added Crew archive and restore while keeping conversations and files.
+- Added Crew search for past Discord messages by words, author, date range, and place.
+- Added buttons to Crew messages on LINE.
+- Added carousel cards to Crew messages on LINE.
+- Added tables and charts as images in Crew messages on LINE.
+- Improved Ask relays to Discord, Slack, and Chatwork to include figures attached to choices.
+- Added agent, model, and effort switching through answers to Crew Asks and answers from the CLI.
+- Improved messages sent to another Crew with cards showing their destination and result.
+- Added effort selection before starting a new Crew session.
+- Improved the Ask list with priority indicators.
+- Improved the Ask list with arrival dates and elapsed time.
+- Added confirmation before deleting an Ask.
+- Improved Crews on Discord and Slack to retrieve follow-up messages sent while a person waited for approval and deliver them after approval.
+- Improved Crew instructions to use Ask for questions and confirmations to the owner, including in chat.
+- Changed HTML surfaces to require a title, supplied through the HTML title element or when showing the surface.
 - Fixed consecutive Ask answers being sent to a different Ask.
 - Fixed Ask windows returning to their original display after being dragged to another display.
 - Fixed Ask and Crew session cards opened from the sidebar closing before their buttons could be clicked.
