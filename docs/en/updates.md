@@ -59,7 +59,9 @@ The PWA attempts to reconnect automatically after restart. Linux hosts require m
 
 ### If the Terms of Use screen appears after restart
 
-v5.0.0 asks you to agree to the Terms of Use revised November 26, 2026 on the host PC. A later release that requires a new Terms version asks again. Until agreement is saved there, normal operation and Remote Access stay stopped, so a phone cannot reconnect or agree for you. Open the main AGI Cockpit window on the PC. An older installed CLI may report exit 7 or lack `terms status`; a connection error alone does not prove that agreement is required.
+v5.0.0 introduced agreement to the Terms of Use revised November 26, 2026. A later release that requires a new Terms version asks again. Normal operation waits until agreement is saved. First-time installations require agreement in the main AGI Cockpit window on the PC.
+
+If the PC has accepted an older version, is waiting for a new version (`new_version`), and previously had Remote Access enabled, an already paired device signed in as the owner can read the Japanese or English terms and explicitly agree in the PWA. The temporary consent page uses the saved access scope, port and HTTPS settings; Connect is not supported. It offers no new pairing, sign-in, normal APIs or WebSockets. After agreement on the PC or paired device, the temporary listener closes, normal startup resumes and the PWA reconnects. If owner verification or the saved connection settings are unavailable, use the PC's screen. The CLI cannot accept terms. An older installed CLI may report exit 7 or lack `terms status`; a connection error alone does not prove that agreement is required.
 
 If the record cannot be read or saved, check file access and choose **Load again**. If agreement was saved but startup failed, quit and reopen AGI Cockpit. See the [Terms status reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/terms).
 
