@@ -175,7 +175,7 @@ The Crew does not ask for confirmation for replies inside the conversation it wa
 | Publishing | Publishing to the web, share links | Always confirmed with the owner through an Ask |
 | Money, deleting data | Payments, deleting files | Confirmed with the owner through an Ask |
 
-The Crew acts as if it cannot tell the owner apart from other people who may talk to it in chat. So for actions outside the chat, it confirms through an Ask even when the request looks like it came from the owner. Asks are not visible from the chat, so the Crew also replies in that conversation that it is waiting for confirmation.
+For actions outside the chat, the Crew confirms through an Ask even when the owner asks for them in chat. When no Ask DM arrives, as on LINE, or Ask DMs are off, the Crew also says in that conversation that it sent an Ask.
 
 These are instructions to the Crew. The agent may not always follow them. For details, see [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask) and [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
 
