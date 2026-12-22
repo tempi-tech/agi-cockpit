@@ -10,7 +10,7 @@ When a Crew needs a decision, it asks an owner through an Ask. The same goes for
 
 Like other Asks, a Crew's Asks appear in the Desktop Ask window, the Ask tab of the right side panel, and the PWA **Inbox**. A card also appears in the Crew's conversation. On top of that, a Crew connected to a chat also sends its Asks to owners' Discord, Slack, or Chatwork DMs. You can answer from the DM even when you are away.
 
-In Cockpit, the Crew is instructed to use Ask whenever it asks the owner a question, offers a choice, or seeks confirmation, including in its first guidance. Questions to someone in an external chat continue in that chat. Ask is separate from tool approvals under the approval mode; it does not grant blanket access.
+The Crew is instructed to use Ask whenever it asks the owner a question, offers a choice, or seeks confirmation, both in the Cockpit conversation and in chat, including in its first guidance. It asks anyone other than an owner in that chat's text. When no Ask DM arrives, as on LINE, or when Ask DMs are off, the Crew adds a short note in the chat saying it posted an Ask. Ask is separate from tool approvals under the approval mode; it does not grant blanket access.
 
 ## Answer an Ask in a DM
 
@@ -25,6 +25,7 @@ In Discord and Slack DMs, you can answer the same ways as in Cockpit. For how to
 - When there are two or more questions, answer them all and press **📤 Submit**, or send one answer with **📝 Reply to the whole ask**. Questions left blank arrive unanswered
 - Long choices appear in full, numbered, in the message body. Read the body, then choose with the numbered controls
 - Images and videos in the Ask are also attached to the DM, up to 8 (up to 20 MB each)
+- An image or HTML attached to a choice arrives as a figure headed by the choice number and label, such as `1. A`: in the Ask message on Discord and Slack, and as a separate message for each figure on Chatwork. HTML is sent as an image. A figure that cannot be shown stays a numbered text reference
 
 When there are too many choices to fit in the DM, or the full text exceeds Discord's or Slack's character limit, answer in Cockpit. The DM controls work the same way as in [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask#relay-asks-to-discord-and-slack).
 
@@ -84,13 +85,13 @@ Use this when you want to keep your chat DMs tidy.
 | Device connection approvals, Fleet gate approvals | Not sent | Cockpit |
 | Approval of commands or file edits under the approval mode | Not sent, because it is not an Ask | Cockpit |
 | Secret input (passwords and tokens) | Only a notice that input is waiting | Cockpit's secure input screen |
-| HTML explanations attached to an Ask | Only one line saying it can be viewed in Cockpit | Cockpit |
+| HTML explanations attached to an Ask (except HTML attached to a choice) | Only one line saying it can be viewed in Cockpit | Cockpit |
 
 Widening what the Crew can do at an allowed person’s request requires an approval answered only in Cockpit. Verified owner-request turns proceed without this settings-confirmation Ask. Anyone who can use an owner’s chat account can make owner requests, so protect that account. See [Safety and treating people differently](https://agi-labo.com/en/tools/cockpit/docs/crew-safety).
 
 Secret input notices arrive only while HTTPS Remote Access is running. A notice contains only the PWA address. It does not contain the value, label, or summary. When the input request ends, Cockpit tells you that too. To enter it from the PWA, you need [Remote Access](https://agi-labo.com/en/tools/cockpit/docs/remote-access).
 
-Content written only in an HTML explanation cannot be read in a DM. Ask the Crew to also put what you need for the decision in the Ask's text or in the descriptions of its choices.
+HTML attached to a choice arrives in Discord, Slack, and Chatwork DMs as an image. Content written only in any other HTML explanation cannot be read in a DM. Ask the Crew to also put what you need for the decision in the Ask's text or in the descriptions of its choices.
 
 ## Asks about letting in people waiting for approval
 
@@ -152,7 +153,7 @@ An answer that is being sent or has been sent cannot be fixed. For how the queue
 
 | Message | What to do |
 | --- | --- |
-| "Owners get them once Discord or Slack is connected." | Connect a chat by following [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat) |
+| "Owners get them once Discord, Slack, Chatwork, or Google Chat is connected. LINE and LINE WORKS do not carry them." | Connect a chat by following [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat) |
 | "Nothing is sent because the Crew has no owner." | Choose an owner in **Who can talk** in the **Connection** tab |
 | "Nothing is sent because no owner is chosen." | Check an owner to send to, or go back to **Every owner** |
 | "Could not DM (name) (…). They may not accept DMs from server members in their Discord settings. …" | In Discord's settings, allow DMs from members of the servers the Crew is in |

@@ -4,7 +4,7 @@
 
 Learn how to choose who may talk to a Crew, where it responds, and its active hours, how owners differ from others, and how to let in people waiting for approval.
 
-> Verified with AGI Cockpit 5.1.1 on 2026-11-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
+> Verified with AGI Cockpit 5.6.0 on 2026-12-22. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
 
 Messages reach the Crew when both the person and place are allowed, or when an owner has allowed that person’s DMs individually. You set both in the **Connection** tab of the Crew's settings, separately for Discord, Slack, and Chatwork (Chatwork is for members). For the steps to connect a chat, see [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat). Inside Cockpit, owners can always talk to the Crew.
 
@@ -57,10 +57,18 @@ When someone who may not talk to the Crew sends it a DM, or mentions it in a pla
 Press **Allow** under **Waiting for approval** in the **Connection** tab, or choose **Approve** in the Ask, and the person is added to the people who may talk to it.
 
 - **The message marked ⏳ reaches the Crew.** Before delivering it, Cockpit checks again whether it may be delivered for that person and place
-- **Other messages sent while they waited do not reach it.** If needed, ask them to send them again
+- **On Discord and Slack, the later messages they sent in the same place while waiting follow it.** Only messages that would also have put them on the waiting list count (in a channel or thread, usually those that mention the Crew). Cockpit reads them again from the chat when you allow the person and delivers them after the message marked ⏳, in the order they were sent. Up to 10 messages reach the Crew, including the one marked ⏳; when there are more, the newest are delivered. Each one is checked the same way
+- **When Cockpit cannot read that far, only the message marked ⏳ reaches the Crew.** For example, on Discord when more than 100 messages followed it
+- **On other chat services, and for messages sent in another place, nothing else they sent while waiting reaches it.** If needed, ask them to send it again
 - **Allow lets them talk in DMs and every place the Crew listens to.** To limit them to one channel, do not allow them; add them to **Who can talk only in this channel** for that channel instead
 
-If the Crew is stopped, or an attachment has been deleted and cannot be fetched again, Cockpit only removes the ⏳ and delivers nothing. Choosing **Decline** or **Deny** removes the ⏳ and delivers nothing.
+If the Crew is stopped, or an attachment has been deleted and cannot be fetched again, Cockpit only removes the ⏳ and delivers nothing. The later messages are not delivered either. Choosing **Decline** or **Deny** removes the ⏳ and delivers nothing.
+
+The later messages have known limits.
+
+- On Discord, a notice that a normal message would ignore (an embed of two or more lines with no text, or an app command's reply) can be among them and count toward the 10
+- In a Slack thread of more than 1,000 messages, Cockpit may not notice that it did not read to the end, and the newest messages can be left out
+- A message received at the moment of approval, or right after it, can reach the Crew before the waiting ones
 
 **Waiting for approval** shows where they wrote, the first 100 characters of the message, and **Open message**. Anyone can change their name, so check the ID before allowing someone.
 
@@ -102,15 +110,18 @@ In **Where it responds**, choose how the Crew responds in each place.
 
 | Place | Options |
 | --- | --- |
-| Added channels | **When mentioned** / **Everything** / **Off** |
+| Added channels | **When mentioned** / **Read the room** / **Everything** / **Off** |
 | **Other channels** | **When mentioned** / **Off** |
 | **DM** | **Everyone who can talk** / **Owners only** / **Off** |
-| **Threads this Crew created** | **When mentioned** / **Everything** |
-| **Threads joined later** | **When mentioned** / **Everything** |
+| **Threads this Crew created** | **When mentioned** / **Read the room** / **Everything** |
+| **Threads joined later** | **When mentioned** / **Read the room** / **Everything** |
+
+**Read the room** is available on Discord and Slack, for AGI Lab members only.
 
 Each works as follows.
 
 - **When mentioned:** Messages that mention the Crew reach it
+- **Read the room:** Messages without a mention also reach the Crew, after AI checks whether a reply is needed. When in doubt, they are not delivered. See [Read the room](https://agi-labo.com/en/tools/cockpit/docs/crew-people#read-the-room) below
 - **Everything:** Every message from people who may talk to it reaches the Crew, even without a mention. This also increases what is sent to the AI service
 - **Everyone who can talk for DMs:** The Crew receives DMs from people who may talk to it. Not everyone's DMs reach it
 - **Owners only for DMs:** The Crew receives only owners' DMs. Without an owner, this is the same as **Off**
@@ -119,6 +130,8 @@ Each works as follows.
 A new Crew's DMs start at **Owners only**. The settings of existing Crews do not change. With **Everyone who can talk**, a request from anyone who can talk runs on your AI account and this computer, and the attachments they send are received too, so Cockpit asks you to confirm first, and the CLI needs `--confirm`.
 
 The DM setting does not affect the Ask DMs the Crew sends to owners.
+
+When you newly connect Discord or Slack, **Threads this Crew created** starts at **Read the room** and **Threads joined later** at **When mentioned**. The settings of existing connections do not change.
 
 ### Allow DMs from one person
 
@@ -145,6 +158,41 @@ These messages reach the Crew as mentions of it.
 
 Mentions of other roles, @everyone, and @here are not mentions of the Crew. TO ALL alone in Chatwork is not a mention of the Crew either.
 
+### Read the room
+
+In a place set to **Read the room**, messages without a mention also reach the Crew, after AI checks whether the Crew should respond. You can choose it for added channels and threads on Discord and Slack. It is for AGI Lab members; while membership is unavailable, a saved **Read the room** works the same as **When mentioned**.
+
+Messages are sorted in this order.
+
+1. Direct calls to the Crew (mentions, replies, DMs, buttons) and fixed short approval or stop words are delivered without AI
+2. Mentions of only other people, Crews, roles, or groups are skipped without AI. @here, @channel, and @everyone go on to the next checks
+3. Greetings and thanks get only a 👍 and are not delivered. When the place has a note and AI judges that a reply is needed, a greeting is delivered too
+4. Other messages are delivered only when AI clearly judges that a reply is needed and that the message is not for someone else. A question to everyone in the place can reach the Crew even without its name
+5. Everything else is skipped. When in doubt, the Crew is not woken
+6. When AI cannot check (time limit, usage limit, or network failure), the message is delivered
+
+A message delivered by Read the room that is not addressed to the Crew does not interrupt its current work. Who can talk, active hours, and other limits still apply.
+
+A skipped message does not wake the Crew. The next time the Crew works in that place, it is told how many were skipped and can read them if needed. The Crew's conversation in Cockpit shows "Skipped (count) in (place)". Open it to see each message's reason (such as **Mentions someone else** or **Greeting or thanks**), its confidence, and **Open message**.
+
+For what is sent to AI during the check and what is recorded, see [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#what-read-the-room-sends-to-ai). Tell the people there too.
+
+#### Notes for this place
+
+Owners can write, in up to 500 characters, when the Crew should respond in each channel or thread. In **Where it responds**, open **Notes for this place** for that place, write the note, and press **Save note**.
+
+- A thread without a note uses its parent channel's note
+- A note is guidance for the Crew. It does not widen any permission
+- The Crew cannot change notes itself
+
+In the CLI, `--mode judge` sets Read the room and `--note` writes the note. An empty note clears it.
+
+```bash
+cockpit crew place set <crew> --platform discord --channel <id> --mode judge --note "Answer questions and problems. Stay out of small talk"
+cockpit crew place set <crew> --platform slack --thread <link> --mode judge
+cockpit crew place threads <crew> --platform discord --origin joined --mode judge
+```
+
 ### Add a channel
 
 Choose from the list with **Add a channel**.
@@ -165,7 +213,7 @@ Only the owner can answer. These Asks can arrive by DM when Ask DMs are enabled.
 
 ### Set how an individual thread receives messages
 
-From v4.140.0, **Per-thread settings** in the connection's **Where it responds** lets you choose **Follow defaults**, **All messages**, **Mentions only**, or **Off** for one Discord thread or forum post, or one Slack thread. Add a thread by its link or place ID. Chatwork, Google Chat, and LINE do not support these settings. Each connection can keep up to 500 explicit thread settings; returning one to **Follow defaults** removes that setting.
+From v4.140.0, **Per-thread settings** in the connection's **Where it responds** lets you choose **Follow defaults**, **All messages**, **Read the room** (AGI Lab members only), **Mentions only**, or **Off** for one Discord thread or forum post, or one Slack thread. Add a thread by its link or place ID. Chatwork, Google Chat, and LINE do not support these settings. Each connection can keep up to 500 explicit thread settings; returning one to **Follow defaults** removes that setting.
 
 **Follow defaults** follows later changes to the shared settings. Without an individual setting, Discord forum posts and Slack threads under an **Everything** parent receive all messages from allowed people. Other Discord threads follow the created/joined defaults; threads the Crew has not joined and older threads with an unknown origin require mentions.
 
@@ -173,9 +221,9 @@ A parent channel set to **Off** stops its threads even if a thread is set to **A
 
 The screen shows the effective mode and its reason. **All messages** still accepts only people allowed to talk to the Crew, and existing active-hours and other restrictions remain. Changes affect future arrivals; earlier messages are not delivered again. Slack thread labels use the channel and root-message time, not message text.
 
-When the Crew handles a request from someone other than the owner, widening a thread to receive every message needs owner approval. This includes **Follow defaults** when it would receive everything, and a parent-channel change that re-enables a thread set to **All messages**. The owner's Ask identifies affected threads. If settings change before the answer so that more threads would receive everything, Cockpit refuses the stale approval and asks again. `--confirm` cannot replace owner approval. Narrowing to **Off** applies immediately; changes to mentions follow the existing rules for who may change places.
+When the Crew handles a request from someone other than the owner, widening a thread to receive every message, or to **Read the room**, needs owner approval. This includes **Follow defaults** when it would receive everything, and a parent-channel change that re-enables a thread set to **All messages**. The owner's Ask identifies affected threads. If settings change before the answer so that more threads would receive everything, Cockpit refuses the stale approval and asks again. `--confirm` cannot replace owner approval. Narrowing to **Off** applies immediately; changes to mentions follow the existing rules for who may change places.
 
-For CLI operations, use `cockpit crew place set <crew> --thread <link-or-place-id> --mode all|mention|off|inherit`, then inspect `cockpit crew place get <crew> --place <link-or-place-id>`. With multiple connections, specify the platform when the ID does not identify it. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).
+For CLI operations, use `cockpit crew place set <crew> --thread <link-or-place-id> --mode all|judge|mention|off|inherit`, then inspect `cockpit crew place get <crew> --place <link-or-place-id>`. With multiple connections, specify the platform when the ID does not identify it. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).
 
 ### When messages in a channel do not reach it
 
@@ -218,7 +266,7 @@ However, changes that widen access follow these rules.
 | --- | --- |
 | Removing, turning off, setting DMs to **Owners only** | Anyone's |
 | Adding one user, allowing a person waiting for approval, adding a channel as **When mentioned** | Owners and people who may talk to it. If you set **Changes asked for in chat** in the settings to **Only the owner**, only owners |
-| Adding roles, user groups, everyone, or apps, setting **Everything**, allowing Crews, apps, or webhooks waiting for approval | Applies directly for an owner request. An allowed person’s request needs the owner’s approval in Cockpit |
+| Adding roles, user groups, everyone, or apps, setting **Everything** or **Read the room**, allowing Crews, apps, or webhooks waiting for approval | Applies directly for an owner request. An allowed person’s request needs the owner’s approval in Cockpit |
 
 For changes that need an owner's approval, an approval Ask appears in Cockpit. This Ask is not sent to Discord, Slack, or Chatwork DMs.
 
@@ -227,6 +275,8 @@ For changes that need an owner's approval, an approval Ask appears in Cockpit. T
 The Crew sends the messages it receives to the agent's AI service. Tell the people in the servers and channels where the Crew is. Discord's developer policy requires telling users how their data is used. Tell people the same way in Slack, and follow Slack's API terms. For example, pin a message like this.
 
 > This server has (name), an AI assistant run by (owner). Messages that mention (name), and messages in channels where (name) answers, are sent to (AI service) so it can answer. If you want it removed, or do not want it to read a channel, tell (owner).
+
+In places set to **Read the room**, messages without a mention are also sent to AI through AGI Lab to check whether the Crew should respond. Add that for the people there. What is sent is listed in [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#what-read-the-room-sends-to-ai).
 
 ## Related pages
 

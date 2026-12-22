@@ -53,7 +53,7 @@ PowerShellの`cockpit`ランチャーは、応答をUTF-8として読み取り�
 `--stdin`はPowerShellのパイプ入力を受け取ります。PowerShellがファイルを文字列へ変換してからCLIへ渡すため、`Get-Content`では文字コードを明示してください。複数の文字列は改行で結合されます。ファイル本文をそのまま渡す必要がある場合は、対応する`--*-file`オプションを使います。空のパイプ入力は`stdin_no_input`で失敗します。
 
 ```powershell
-Get-Content report.html -Raw -Encoding UTF8 | cockpit html show --stdin
+Get-Content report.html -Raw -Encoding UTF8 | cockpit html show --stdin --title "週次レポート"
 ```
 
 日本語などの非ASCII文字を含む引数とパイプ入力は、Windows PowerShell 5.1でもUTF-8で渡します。PowerShellでファイルを読む場合は、引き続き`-Encoding UTF8`を指定してください。
@@ -86,7 +86,7 @@ cockpit task goal start <task-id> --objective-file goal.md
 
 ## Ask、display、HTMLを使い分ける
 
-`cockpit ask`は人の回答を待ち、回答後に同じタスクを再開します。`cockpit display`は情報を前面表示するだけで回答を待ちません。`cockpit html`は生成したHTML Surfaceをタスクへ保存します。
+`cockpit ask`は人の回答を待ち、回答後に同じタスクを再開します。`cockpit display`は情報を前面表示するだけで回答を待ちません。`cockpit html`は生成したHTML Surfaceをタスクへ保存します。表示には、`--title`かHTMLの`<title>`による題名が必要です（ないと`html_title_required`）。
 
 Askを作成した後は、そのターンを終了して回答を待ちます。回答をpollしたり、回答に依存する処理を続けたりしません。Askへの回答はOSや外部サービスの実行権限そのものではありません。
 

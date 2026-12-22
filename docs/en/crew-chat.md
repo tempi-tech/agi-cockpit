@@ -489,7 +489,7 @@ For how to fix missing channel permissions, see [People and places](https://agi-
 | Joining a server or workspace | With the invite link. Needs permission to manage the server | Joins when connected. There is no invite link | No invitation step. You create a webhook instead |
 | Talking in a channel or room | The Crew only needs permissions in the channel | Invite it with `/invite` in the channel | The Crew's account only needs to be a member of the room (read-only does not work) |
 | Replies to mentions | Replies in a new thread | Replies in the thread of that message (the same in DMs) | Replies with a Chatwork reply. There are no threads |
-| Threads in channels set to **Everything** | Need a mention at first | Arrive without a mention | There are no threads |
+| Threads in channels set to **Everything** | At first, threads the Crew created use **Read the room** (members only; works as mention-only otherwise), and threads it joined later need a mention | Arrive without a mention | There are no threads |
 | Replies to the Crew's messages | Treated the same as a mention | Not treated as a mention | Treated the same as a mention |
 | Notifying many people at once from the Crew | @everyone, @here, roles | @channel, @here, user groups | TO ALL |
 | While working | Shows the typing indicator | Shows one line in the thread with the kind of work it is doing now | Nothing |

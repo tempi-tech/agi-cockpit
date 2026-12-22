@@ -101,6 +101,8 @@ An item with unconfirmed delivery does not by itself block a new interruption or
 
 If you press **Send now** while an approval or question is waiting, Cockpit asks whether it may cancel the waiting approval or question.
 
+For a Codex Crew, when its conversation is open in another app (the ChatGPT or Codex app, codex in a terminal, and so on), Cockpit cannot resume it. After 3 tries, Cockpit marks the message **Delivery failed** and shows the reason and what to do in the Queue. The messages behind it wait meanwhile, also across a Cockpit restart. Close the other app and press **Retry delivery**, or choose **Mark as handled without resending** or **Remove queued message**. If you cannot close the other app, start the session over. The failed message goes back to its place, but the new conversation does not carry over the old one.
+
 When a chat message from someone or a child task notice is waiting in the Queue, the owner can also edit or remove it. If you edit and save it, it arrives as your message. The sender's name stays. Removing it does not tell the sender.
 
 ## How to make a request
@@ -240,7 +242,7 @@ Shared notes are stored in Cockpit's data folder, outside the Crew's home. The o
 
 ## Choose a session’s harness and model
 
-In a place session or a Cockpit-only session, open the composer’s model menu to choose its harness and model. When starting **New session**, choose them before sending the first message. Without a separate choice, the session follows the Crew’s settings. The main conversation’s model menu changes the Crew’s settings; other sessions with their own choices keep them.
+In a place session or a Cockpit-only session, open the composer’s model menu to choose its harness and model. When starting **New session**, choose them, and the reasoning effort as well, before sending the first message. The effort starts at the Crew's setting and falls back to the model's default when the chosen harness or model cannot use it. The new session starts at the effort shown. Without a separate choice, the session follows the Crew’s settings. The main conversation’s model menu changes the Crew’s settings; other sessions with their own choices keep them.
 
 A model change applies from the next turn. A harness change waits for the current turn to finish and starts a new conversation with shared notes; the full previous context is not carried over. The session keeps the Crew’s account and approval constraints. The menu supports Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit. Muse Code can run a Crew but is not offered as a destination in this switch menu.
 

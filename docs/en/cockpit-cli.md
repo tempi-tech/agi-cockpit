@@ -49,7 +49,7 @@ The PowerShell `cockpit` launcher decodes responses as UTF-8 and prints exactly 
 `--stdin` accepts PowerShell pipeline input. PowerShell converts a file to text before the CLI receives it, so specify the encoding with `Get-Content`. Multiple piped strings are joined with line feeds. Use the corresponding `--*-file` option when the exact file text must be preserved. An empty pipeline fails with `stdin_no_input`.
 
 ```powershell
-Get-Content report.html -Raw -Encoding UTF8 | cockpit html show --stdin
+Get-Content report.html -Raw -Encoding UTF8 | cockpit html show --stdin --title "Weekly report"
 ```
 
 Japanese and other non-ASCII command arguments and pipeline input are passed as UTF-8, including from Windows PowerShell 5.1. For files, keep specifying `-Encoding UTF8` when PowerShell reads them.
@@ -70,7 +70,7 @@ Completion and deletion are separate. Completing a task can affect its temporary
 
 ## Distinguish Ask, display, and HTML
 
-`cockpit ask` waits for a human answer and resumes the same task after that answer. `cockpit display` presents information without waiting. `cockpit html` stores a generated HTML Surface for the task.
+`cockpit ask` waits for a human answer and resumes the same task after that answer. `cockpit display` presents information without waiting. `cockpit html` stores a generated HTML Surface for the task. Showing one needs a title, from `--title` or the HTML's `<title>` (otherwise `html_title_required`).
 
 After creating an Ask, end the current turn and wait. Do not poll for the answer or continue work that depends on it. An Ask answer is not itself permission from the operating system or an external service.
 

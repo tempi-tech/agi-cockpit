@@ -8,7 +8,7 @@ Operate the selected task's project folders, conversation, follow-ups, queue, in
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
-On Desktop, use the **…** button beside the task name in task details to open the same menu as the list: rename, pin, move to a project, complete, copy the ID, or delete. It is also available in Terminal and Terminal UI details. Available actions depend on the task, and deletion requires confirmation.
+On Desktop, use the **…** button beside the task name in task details to open the same menu as the list: rename, pin, move to a project, complete, switch to the native UI, copy the ID, or delete. It is also available in Terminal and Terminal UI details. Available actions depend on the task, and deletion requires confirmation.
 
 ## Resume a blocked Codex Goal
 
@@ -92,6 +92,8 @@ Usage indicators keep an exhausted allowance visible as 0% remaining. An unavail
 
 Muse Code has no account switching. Its native conversations resume from the saved Muse Code session; terminal tasks reopen their recorded session with `muse resume`. In Native UI, project folder changes apply on the next message because Muse Code receives additional workspace roots each turn. Its terminal UI receives no extra project folders.
 
+A GitHub Copilot task runs with the GitHub account confirmed when it was created. If GitHub Copilot is signed in to a different account when a message is about to be sent, Cockpit sends nothing, stops the session, and shows both accounts on the task screen. Choose **Continue with (account name)** to continue with the new account. See [Use GitHub Copilot](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models#use-github-copilot).
+
 ## Switch agents with conversation history
 
 In a supported Native UI task, choose another agent's model and send the next message to apply the switch. Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit Agent are supported. The preview explains how history will be transferred and any omissions. Choosing a model of the current agent cancels a pending switch. Fleet, Autorun, Master Agent, and terminal UI tasks cannot switch; finish any running turn, approval, or question first.
@@ -99,6 +101,35 @@ In a supported Native UI task, choose another agent's model and send the next me
 Earlier messages, tool inputs and outputs, file changes, images, and compaction summaries can be sent to the new agent's provider. Thinking and encrypted reasoning are excluded. Some targets receive a single history message, and long histories may have tool output shortened or middle exchanges omitted; review the preview before sending. If a switch fails, the message is not sent, the previous agent stays active, and the pending switch can be retried or canceled.
 
 The Default/Plan interaction-mode picker and the `/plan` and `/default` actions are no longer available. Describe any planning request in your message.
+
+## Switch a terminal task to the native UI
+
+A Claude Code or Codex task in the terminal can switch to the native UI and keep the same conversation. On Desktop, choose **Switch to native UI** from the row menu in the task list or from the **…** button beside the task name in task details. To switch several tasks at once, select them in the task list with Command-click (Ctrl-click on Windows and Linux) or Shift-click, then choose **Switch to native UI** in the bar that appears above the list. The bar lists the tasks that switched, the tasks already in the native UI, and the tasks that did not switch with their reasons. The PWA has no switch action.
+
+The switch goes one way, from the terminal to the native UI. The menu marks it **One-way**, and a task switched to the native UI cannot go back to the terminal. No confirmation dialog appears, so decide before you choose it. To work in the terminal, create a new task. Antigravity, Cursor, Qoder, Grok Build, and Muse Code cannot switch, because their terminal and native UI cannot be confirmed to continue the same conversation. A Crew's own conversation cannot switch either.
+
+The task keeps its ID, name, parent and child tasks, pin, project, account, Autorun target, and Crew and Fleet links, and the agent continues the same session. The switch stops the agent running in the terminal, and the next message, resume, or Autorun delivery starts it in the native UI. When the task has no native UI history yet, Cockpit builds it from the session when the task opens or the agent starts in the native UI.
+
+Only a task that is not waiting on anything can switch. Otherwise the menu item is disabled with a short reason, or the switch is skipped with a reason:
+
+- Working: the agent is working, connecting, or a message is being delivered. Switch after it finishes.
+- Waiting: an approval, a question, or an Ask is waiting for your answer. Answer it first.
+- Queued: a message is waiting in the Queue. Send or cancel it first.
+- Pending: an agent switch is scheduled. Send the next message or cancel the agent switch.
+- Scheduled: the task will continue on its own after a usage limit. Cancel that or let it continue first.
+- No chat: the conversation cannot be made available where the native UI reads it. Switching would start a new conversation, so the task does not switch.
+- A completed task cannot switch.
+
+If the check after the agent stopped refuses the switch, the agent stays stopped and does not start again on its own. The terminal view says so, and says whether reopening the task resumes the same conversation.
+
+Access never grows automatically. After the switch, the approval mode is the more careful of the task's saved approval mode (**Supervised** when none is saved) and its Crew's limit. Flags added to the agent command are not carried over.
+
+In the CLI, use `cockpit task ui-mode <id> visual`. Pass several IDs to switch them together. `terminal` is refused with `ui_mode_terminal_unsupported`, and nothing changes. See the [task reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/task#switch-task-display-mode).
+
+```bash
+cockpit task ui-mode <id> visual
+cockpit task ui-mode <id> <id> <id> visual
+```
 
 ## Enter a message
 

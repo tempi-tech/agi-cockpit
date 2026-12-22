@@ -113,7 +113,7 @@ The list of Missions (title, status, due date, now, next step, and so on) is kep
 | `HEARTBEAT.md`, `memory/MEMORY.md` | When Cockpit tidies up the home, it creates the initial template |
 | Individual memories in `memory/`, files in `missions/` | Can be restored if they remain in the Git history |
 | `work/`, `archive/` | Not in Git, so Git cannot restore them |
-| The Crew | Deletes its settings and its list of Missions, and moves the home to the Trash. If the home cannot be moved, Cockpit tells you where it is. **For a Crew created from a task, the original task is deleted too** |
+| The Crew | Deletes its settings, conversation, reports, uploads, HTML views, and list of Missions, and moves the home to the Trash. If the home cannot be moved, Cockpit tells you where it is. **For a Crew created from a task, the original task is deleted too.** To keep the conversation and home, use **Archive** instead of deleting |
 
 ## Having it work in a project
 

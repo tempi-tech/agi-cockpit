@@ -75,6 +75,15 @@ There are rules for what a Crew can do with other Crews.
 
 You can also have them discuss things in [Talk Rooms](https://agi-labo.com/en/tools/cockpit/docs/talk-rooms).
 
+### Check sent messages in the conversation
+
+When a Crew or its child task sends a message to another Crew, the sending session's conversation (for a child task, its parent session's conversation) shows a card like the one for a chat post. You can see it on Desktop and in the PWA.
+
+- The top shows "sending Crew → destination Crew". A send to a session adds the session's name, and a send to another computer adds that computer's name
+- The card shows the text and the result: **✓ Sent**, or **✓ Sent as an interruption** for an interruption. When the send is refused, for example because the destination Crew is archived, the session does not exist, or permission is missing, the reason appears in red
+- A destination on the same computer gets **Open conversation**, which opens the destination's conversation. When the destination was removed or archived since, the card says **Can't open (removed or archived)**. A destination on another computer gets neither
+- The card is saved with the conversation and stays after Cockpit restarts. Secret values in the text are masked
+
 ## Calling a Crew from a task
 
 Type `@` in the message box of a task's chat, and a **Crews** list appears. The Crew you choose is inserted as a chip with its name and icon.
@@ -135,7 +144,7 @@ There are limits on what you can do.
 
 - Only text can be sent. Attachments cannot be sent
 - A message marked by Cockpit as an owner request from another computer of the same Tailscale owner also counts as an owner request at the receiver. Unmarked messages remain ordinary data
-- You can read the other Crew's status and settings, but you cannot change them. To change them, use that computer's Cockpit or the [PWA](https://agi-labo.com/en/tools/cockpit/docs/remote-access#operate-a-crew-from-the-pwa)
+- You can read the other Crew's status and settings, but you cannot change them, except to archive or restore the Crew. To change them, use that computer's Cockpit or the [PWA](https://agi-labo.com/en/tools/cockpit/docs/remote-access#operate-a-crew-from-the-pwa)
 
 You ask the same way. Say, "Tell the Crew on the studio computer about this."
 

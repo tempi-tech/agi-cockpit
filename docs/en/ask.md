@@ -35,7 +35,7 @@ An Ask answer is not itself permission to operate on the OS or an external servi
 
 ## How password input requests differ
 
-A request from `cockpit secret request` appears in a dedicated Desktop window, the right side panel's Ask tab, and the PWA **Inbox**. Its dedicated window opens automatically under the same setting as the Ask window, and **Open in a separate window** in the Ask tab opens it even when that setting is off. The request uses the Ask notification sound and a Normal priority badge. As soon as input completes, fails, is cancelled, or expires, its input surface disappears everywhere. Check the result through `cockpit secret status` or the notification sent to the requesting task.
+A request from `cockpit secret request` appears in a dedicated Desktop window, the right side panel's Ask tab, and the PWA **Inbox**. Its dedicated window opens automatically under the same setting as the Ask window, and **Open in a separate window** in the Ask tab opens it even when that setting is off. The request uses the Ask notification sound and counts as Normal priority, so no priority badge is shown. As soon as input completes, fails, is cancelled, or expires, its input surface disappears everywhere. Check the result through `cockpit secret status` or the notification sent to the requesting task.
 
 Use the source-task button in the secure input screen to open the requesting task or Crew without submitting the secret. It becomes unavailable if the source has been removed.
 
@@ -60,11 +60,15 @@ On Desktop (the Ask window and side-panel Ask tab) and in the PWA, a task's Ask 
 
 **Switch this task** is the default. It reserves the setting for the next send, just like the task composer: changing the harness schedules a switch, while changing only the model or effort updates that task's setting. The answer uses that reservation when it is sent, including after waiting in the queue. Choosing the current setting leaves it unchanged. Re-choosing or cancelling in the composer changes the same reservation. If a change is refused, the answer stays filled in and is not sent; check the displayed reason. Editing a queued answer restores its selection.
 
-**Specify for child tasks** leaves the asking task unchanged and adds an instruction to its answer asking it to use the chosen harness, model, and effort for child tasks. It does not create a child task or enforce its settings automatically. Review the sentence before submitting; use X to remove it. Crew tasks and tasks that cannot switch offer only this mode, with the reason shown.
+For a Crew's task, **Switch this task** switches the Crew, or the Crew session that asked, when you answer, with the same refusals as switching it in the composer. The answer then waits in the queue and is sent with that setting once the switch has finished. If the switch fails, or the Crew's harness, model, or effort changes again before the answer is sent, the answer is not sent and the queued answer shows why; use **Edit answer in the Ask** to answer again.
+
+**Specify for child tasks** leaves the asking task unchanged and adds an instruction to its answer asking it to use the chosen harness, model, and effort for child tasks. It does not create a child task or enforce its settings automatically. Review the sentence before submitting; use X to remove it. Tasks that cannot switch offer only this mode, with the reason shown.
 
 Only an owner can include these settings. Device approvals, Fleet gates, Crew owner questions, Remote Access reconnect questions, and Asks that do not deliver an answer to a task do not support them. Discord, Slack, and Crew owner DMs do not offer the picker.
 
-From the CLI, answer with `--child-agent-type <type> --child-model <model>` and optional `--child-effort <effort>`. Both required options must be supplied together. The instruction arrives as `note` beside `answers` in the resolved event. These values are not checked against the model catalog. The CLI cannot switch the asking task. See the [Ask reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for authentication and validation.
+To specify settings for child tasks from the CLI, answer with `--child-agent-type <type> --child-model <model>` and optional `--child-effort <effort>`. Both required options must be supplied together. The instruction arrives as `note` beside `answers` in the resolved event. These values are not checked against the model catalog.
+
+To switch the asking task from the CLI, answer with `--agent-type <type> --model <model>` and optional `--effort <effort>`. Both required options must be supplied together, and they cannot be combined with `--child-agent-type`. The switch is checked when you answer, under the same rules as `cockpit task model`: a model or effort that is not in the agent's list, or a switch the composer would refuse now (such as moving a running task to another harness), is refused. A refused answer is not recorded, and the Ask stays open. The answer is delivered only after the switch, with that setting. A Crew's task switches when you answer; any other task switches when the answer's turn comes in the queue. **Send now** cannot interrupt with an answer that switches its task. See the [Ask reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for authentication and validation.
 
 ## Question and answer formats
 
@@ -93,7 +97,11 @@ When switching to another Ask in the PWA, the question starts at the top and the
 
 In the PWA, choices use the same presentation as Desktop without a surrounding question frame. Free-text fields start as one line and expand as you type. The send button stays at the bottom, and **Close Ask** is on the right side of the header.
 
-Closing an enlarged image leaves the Ask list open. Ask deletion uses a trash icon. Enlarged Ask images fit within the viewport on Desktop and the PWA. Close and navigation buttons stay inside the screen, including on narrow displays.
+Closing an enlarged image leaves the Ask list open.
+
+In the Desktop Ask window, the trash icon (**Delete**) deletes the Ask without answering it. It first asks "Delete this Ask? It will be removed without sending an answer." Cancel keeps the Ask and the answer you were writing.
+
+Enlarged Ask images fit within the viewport on Desktop and the PWA. Close and navigation buttons stay inside the screen, including on narrow displays.
 
 ### Read Markdown in an Ask
 
@@ -113,11 +121,13 @@ For CLI authors, register a file with `--media <path> --media-ref <name>` or HTM
 
 In Discord, Slack, Chatwork, and Google Chat, placed items are identified with numbered text references and choice labels. Supported files may be attached subject to each service's limits. Google Chat attaches no files and directs the owner to Cockpit; HTML bodies are never sent to these services. Keep essential decision information in the text too.
 
+An image or HTML attached to a choice (`--choice-media`, `--choice-html`) is shown whole on Discord, Slack, and Chatwork as a figure with a heading of the choice number and label, such as `1. A` (`Q2 · 1. A` for a later question). HTML arrives as a PNG image, at most 900 pixels wide, drawn under the same limits as the Ask window, with no scripts and nothing loaded from outside. Discord puts the figures in the Ask message above the buttons, Slack adds titled images to the Ask message, and Chatwork posts each image separately with its heading as the message. An image that is not a still image, a figure that does not fit the message or the service's attachment limit, a figure that cannot be drawn in time, and every figure on a relay that does not send Ask images keep the numbered text reference. Google Chat always keeps the text reference. Items placed in the summary, a question, or a choice description are still sent as references and attachments.
+
 ### Review an HTML explanation
 
 An Ask can include an HTML explanation when a comparison table, design options, or a before-and-after preview makes the choice easier to understand. The dedicated Desktop Ask window, the right-side-panel Ask tab, and the PWA **Inbox** show unplaced HTML in a bounded, independently scrolling area between the summary and choices; named HTML can also appear at its specified position. If loading fails, the question and answer controls remain available and the explanation can be retried.
 
-The explanation is not an answer surface. Scripts, forms, and `data-cockpit-action` do not run, CSS stays isolated, and only HTTP or HTTPS links open in the system browser. Submit the answer through the existing Ask choices and inputs. Discord, Slack, Hooks, and `cockpit ask list` do not receive the HTML body, so put anything essential to the decision in the summary or choice descriptions too.
+The explanation is not an answer surface. Scripts, forms, and `data-cockpit-action` do not run, CSS stays isolated, and only HTTP or HTTPS links open in the system browser. Submit the answer through the existing Ask choices and inputs. Discord, Slack, Hooks, and `cockpit ask list` do not receive the HTML body (only HTML attached to a choice reaches Discord and Slack, as an image). Put anything essential to the decision in the summary or choice descriptions too.
 
 From the CLI, use `--html`, `--html-file`, or `--html-stdin`. HTML has a combined 512 KiB UTF-8 limit per Ask; use `--html-ref` to register multiple named items. Cockpit copies the content when the Ask is created, and keeps it with the open Ask across restarts. After the Ask is answered, the HTML and media are kept as long as its answered record (30 days, at most the latest 500 finished Asks) and are deleted at the next start after the record is gone. A closed Ask's copies are deleted when it closes; an expired Ask's are deleted once the expiry notice is delivered to the task. See the [`cockpit ask` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/ask) for exact input rules.
 
@@ -132,7 +142,7 @@ Each Ask has a priority that describes how urgently its answer is needed, not ho
 | `high` | High | A late answer misses a deadline or holds up several tasks or people |
 | `xhigh` | Urgent | A late answer lets an outage, data loss, or financial loss grow |
 
-The Desktop Ask tab and shared Ask window, the PWA **Inbox**, Discord, and Slack show the priority label. The Ask window, side-panel Ask tab, and PWA **Inbox** list questions newest first, regardless of priority. The PWA Inbox also orders Display notices and password input requests by newest first. Low never skips or auto-answers an Ask and does not change how the task resumes.
+The Desktop Ask tab and shared Ask window, the PWA **Inbox**, and a task's Ask in the PWA show a priority label left of the title only for High and Urgent Asks; Normal and Low have no label. Discord, Slack, Chatwork, and Google Chat show the priority every time, Normal included. The Ask window lists questions by priority, newest first within the same priority. The side-panel Ask tab and the PWA **Inbox** use the same **Priority first** order by default and can switch to **Newest first** or **Oldest first**. The PWA Inbox orders Display notices and password input requests the same way. Low never skips or auto-answers an Ask and does not change how the task resumes.
 
 Do not use High or Urgent merely because the agent's own task is waiting. For either level, begin the question with a short reason such as the deadline or the impact of delay.
 
@@ -154,7 +164,7 @@ Selections, free-form input, a whole-Ask reply, and attachments are shared betwe
 
 ### Find an Ask in the Desktop right sidebar
 
-The Ask tab starts with a compact list ordered by priority, newest first within each priority. Choose priority, newest-first, or oldest-first order; the choice is saved per device. Each row identifies the sender, title, time, priority, and whether the Ask was updated. Select a row to open it without answering or closing it. Multiple Asks can stay open at once; select an open Ask’s heading to collapse it. Use **Expand all** and **Collapse all** to open or close the list together. You can still expand or collapse each Ask individually.
+The Ask tab starts with a compact list ordered by priority, newest first within each priority. Use **Sort order** to choose **Priority first**, **Newest first**, or **Oldest first**; the choice is saved per device. Each row shows the title, with a priority label to its left for High and Urgent, the sender, the date and time the Ask arrived with the elapsed time in parentheses, and whether the Ask was updated. The elapsed time keeps updating while it is shown. An open Ask's heading, the Desktop Ask window, and the PWA **Inbox** show the same date, time, and elapsed time. Select a row to open it without answering or closing it. Multiple Asks can stay open at once; select an open Ask’s heading to collapse it. Use **Expand all** and **Collapse all** to open or close the list together. You can still expand or collapse each Ask individually.
 
 **Search Asks** matches the sender name, title, summary, questions, choices, and choice descriptions as one phrase, ignoring case. It does not search HTML explanations, attachments, drafts, or secure input requests. Combine search with **Sender** and **Priority** filters. Search and filters last until Cockpit restarts and do not hide secure input requests or Display notices.
 
@@ -261,6 +271,8 @@ cockpit ask --summary-file summary.md --questions-file questions.json
 
 Pass a multiline summary or text that the shell could interpret with `--stdin` or `--summary-file`. A multi-question JSON array can also come from `--questions-stdin` or `--questions-file`. Only one value can consume standard input, so use a file for one part when both the summary and questions need external input. Do not combine command-line, standard-input, and file sources for the same value.
 
+In a questions JSON array, write each question's text in `summary`. Every question is checked before the Ask is sent: a question without text, or an item that is not an object, creates no Ask and exits with `question_summary_missing`, naming the question by its position.
+
 When JSON is passed through `--summary`, `--summary-file`, or `--stdin`, Cockpit recovers a structured Ask only from a strict supported shape. It accepts a Cockpit Ask object with `summary` and `choices`, or a Claude Code `AskUserQuestion` object or bare `questions` array, including fenced JSON. JSON whose types or structure cannot recover choices, descriptions, and single- or multi-select mode remains visible as the summary instead of being converted. Prefer explicit `--choice` or `--questions-stdin` input for ordinary use.
 
 When the command succeeds, it returns an Ask ID. The agent ends its turn at that point and does not poll for the answer.
@@ -288,6 +300,8 @@ Run `cockpit ask pair --host <host-or-alias> --sign-in`. In the browser confirma
 Local CLI answers require a running task credential from the issuing Cockpit; current launchers send it automatically. Older scripts that send only a shared Ask token or task ID, task-external CLIs, and Hooks cannot answer that way. A task cannot answer its own Ask, and its answers remain attributed to the task. Paired PWA and remote CLI answers have owner identity, so giving a task a pairing token grants owner authority.
 
 `list` inspects the question, choices, and attached-media metadata. `answer` acts on the user's behalf and resumes the task that created the Ask. For one question, combine `--choice` or `--choice-index` with `--input` to send a selection and supplementary text together. For several questions, group answers under `--question <id>` and add `--whole-answer` when one reply should apply to the Ask as a whole. `--attachment` imports a local file into the originating task's managed uploads and delivers it in the same format as a UI answer attachment. In a multi-question answer, place the attachment after its target `--question`; an attachment before the first group belongs to the whole-Ask reply.
+
+`answer` answers the version of the Ask it read. If the Ask was updated before the answer arrives, nothing is recorded and it exits with `ask_updated`; run `list` again and answer the current question.
 
 Use proxy answering only when the answering agent has both the context and the authority to relay the decision, such as a voice agent conveying an explicit answer from the user. Do not answer an Ask with media until the user or proxy has actually inspected that media.
 

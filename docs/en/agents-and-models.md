@@ -2,11 +2,11 @@
 
 # Agents and models
 
-Compare nine agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
+Compare ten agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
 > Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
-AGI Cockpit lets you choose from nine agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
+AGI Cockpit lets you choose from ten agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
 ## Choose an agent
 
@@ -19,10 +19,11 @@ AGI Cockpit lets you choose from nine agents on the same task creation surface. 
 | Qoder | Qoder native conversation and terminal mode, system prompts, and turn-limited Goals |
 | Grok Build | Grok Build native conversation and terminal mode with resume of active workflows |
 | Muse Code | Meta's Muse Code native conversation and terminal mode on macOS and Linux, with models and reasoning levels retrieved from Muse Code |
+| GitHub Copilot | GitHub Copilot CLI native conversation on Desktop for macOS |
 | Terminal | An arbitrary shell command in a terminal |
 | Cockpit | Supported OpenRouter, OpenCode Go, OpenCode Zen, and LM Studio models in Cockpit's native UI |
 
-Agent types that depend on an external CLI appear on the creation screen only when Cockpit can detect that CLI. Cockpit and Terminal do not require external agent CLI detection.
+Agent types that depend on an external CLI appear on the creation screen only when Cockpit can detect that CLI. Cockpit and Terminal do not require external agent CLI detection. GitHub Copilot appears only in **New task** on Desktop for macOS; when it is not installed, it still appears with installation guidance, but you cannot send.
 
 ## Choose the default harness
 
@@ -30,11 +31,11 @@ Open **Settings → Harnesses → Common** and choose **Default harness** from t
 
 ## Limit the harnesses in use
 
-Open **Settings → Harnesses → Common → Harnesses in use** to turn each of the nine agents on or off. A turned-off agent is removed from new-chat choices on Desktop, Quick Task, and Remote Access, as well as Smart Routing, chat branching, and the agent-switch menu of an open chat. Cockpit does not start that agent's CLI for model discovery or refresh its saved model list in the background.
+Open **Settings → Harnesses → Common → Harnesses in use** to turn each of the ten agents on or off. A turned-off agent is removed from new-chat choices on Desktop, Quick Task, and Remote Access, as well as Smart Routing, chat branching, and the agent-switch menu of an open chat. Cockpit does not start that agent's CLI for model discovery or refresh its saved model list in the background.
 
 Chats that already use the agent continue to run and show it as their current agent. At least one installed agent must stay on. If you turn off the default agent, the first installed agent that is still on becomes the new default.
 
-The same setting is available from the CLI as `agents.enabled.<agent>`. It controls creation choices and model discovery; it does not revoke permission to run that agent. An explicit `cockpit task create --agent-type <agent>` can still start a turned-off agent.
+The same setting is available from the CLI as `agents.enabled.<agent>`. It controls creation choices and model discovery; it does not revoke permission to run that agent. An explicit `cockpit task create --agent-type <agent>` can still start a turned-off agent. GitHub Copilot cannot be created from the CLI, even when it is on.
 
 ```bash
 cockpit settings set agents.enabled.qoder false
@@ -44,7 +45,7 @@ cockpit settings reset agents.enabled.qoder
 
 ## Choose with Smart routing
 
-Smart routing is for AGI Lab members. If you select it from Desktop **New task** or Quick Task while signed out, Cockpit explains the feature and offers **View membership plans** and **Sign in with a member account**. After signing in as a member and enabling it, Cockpit chooses a valid combination from the instruction, configured agents, discovered models and reasoning levels, recent and active project workspaces, the Master workspace, and temporary or persistent workspaces. External agents use Native UI; Antigravity stays on the fixed default account while other supported agents use Auto. Supported candidates are Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, Muse Code, and Cockpit. Terminal and Creative Studio are not routed automatically.
+Smart routing is for AGI Lab members. If you select it from Desktop **New task** or Quick Task while signed out, Cockpit explains the feature and offers **View membership plans** and **Sign in with a member account**. After signing in as a member and enabling it, Cockpit chooses a valid combination from the instruction, configured agents, discovered models and reasoning levels, recent and active project workspaces, the Master workspace, and temporary or persistent workspaces. External agents use Native UI; Antigravity stays on the fixed default account while other supported agents use Auto. Supported candidates are Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, Muse Code, and Cockpit. Terminal, GitHub Copilot, and Creative Studio are not routed automatically.
 
 Use **Routing policy** for free-form preferences, such as prioritizing Codex for implementation and Claude for research or writing. The policy and on/off state are stored in Cockpit's local data area for each signed-in AGI account, and the new-task screen and local CLI use the same values. They do not sync to another device. Manually selecting a workspace fixes only the workspace. Turn off Smart routing when you want to choose the agent or model directly.
 
@@ -67,7 +68,9 @@ If the service cannot accept a request (`invalid_routing_request` in the CLI), u
 
 Native UI lets Cockpit display conversation, tool execution, usage, model, and approval state as structured data. Terminal UI operates the selected CLI directly in a PTY. Their internal and CLI values are `visual` and `terminal`.
 
-Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code support both modes. Terminal supports terminal mode only, and Cockpit supports native UI only. Changing defaults does not migrate the mode of an existing task.
+Claude Code, Codex, Antigravity, Cursor, Qoder, Grok Build, and Muse Code support both modes. Terminal supports terminal mode only, and Cockpit and GitHub Copilot support native UI only. Changing defaults does not migrate the mode of an existing task.
+
+A Claude Code or Codex task in the terminal can switch to the native UI and keep the same conversation. The switch goes one way, from the terminal to the native UI; the task cannot go back to the terminal. To work in the terminal, create a new task. Antigravity, Cursor, Qoder, Grok Build, and Muse Code cannot switch, because their terminal and native UI cannot be confirmed to continue the same conversation. See [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details#switch-a-terminal-task-to-the-native-ui) for where to switch, the conditions, and how the approval mode is set.
 
 On Windows, the Antigravity and Grok Build launch-command fields under **Agents** accept a full executable path that contains spaces. Cockpit accepts the path quoted, prefixed with PowerShell's `&`, or unquoted when that executable exists. Working and additional project folders passed to Antigravity also remain one argument each when their paths contain spaces. Launch behavior on macOS and Linux is unchanged.
 
@@ -76,6 +79,20 @@ Antigravity Native UI supports task execution with the default account and comma
 Antigravity Native UI uses official `agy acp` through the shared ACP runtime. It explicitly applies approval modes at start and resume; running-turn steer sends a native prompt without canceling or restarting the turn.
 
 After you interrupt an Antigravity Native UI turn, a delayed result from that interrupted turn does not complete or change the next turn.
+
+## Use GitHub Copilot
+
+GitHub Copilot runs GitHub Copilot CLI in the native UI on Desktop for macOS. It is not available on Windows or Linux. New GitHub Copilot tasks can be created only from **New task** on Desktop for macOS. The PWA, `cockpit task create`, `cockpit task run`, Autoruns, Crews, and Smart routing cannot create them; the CLI answers `agent_type_unsupported`. You can still open and continue an existing GitHub Copilot task in the PWA.
+
+Install the CLI with `npm install -g @github/copilot`, and sign in by running `copilot login` in a terminal. Cockpit starts the CLI with automatic updates turned off and does not include it in **Agent CLIs** under **Settings → Updates**.
+
+When you choose a working folder in **New task**, Cockpit checks which GitHub account GitHub Copilot actually uses in that folder, shows it, and saves it with the task. If the account cannot be confirmed, is signed out, or the CLI is not installed, you cannot send; follow the guidance and choose **Check again**. Cockpit also checks the account before a session starts and before every message. If it differs from the task's account, Cockpit sends nothing, stops the session, and keeps your message. The task screen shows both accounts; choose **Continue with (account name)** to continue with the new one. GitHub Copilot has no named profiles and no Auto account switching.
+
+At first the model list shows only **Auto**; after a session starts, you can choose the models GitHub Copilot offers. Reasoning levels, service tiers, custom system prompts, Goals, chat branching, agent switching, and external session import are not supported. The Cockpit skill and HTML Mode are not installed into GitHub Copilot. Image attachments are passed natively.
+
+Approval modes are **Supervised**, **Auto-accept edits**, and **Full access**; `auto` (Auto review) is not available. Cockpit always runs GitHub Copilot in Agent mode and keeps its allow-all setting off. Each approval is granted once only; a request that could only be allowed permanently ("Always allow") is declined with a visible reason. A message sent with `cockpit task send` during a turn waits in the task's Queue and arrives in order after the current turn ends. A saved session resumes without replaying its history.
+
+Usage shows only what GitHub Copilot reports while it answers. The composer and the Usage panel show **Plan AI credits** and the AI credits of the last send for each GitHub account. These values are kept in memory only, so after Cockpit restarts they appear again only when GitHub Copilot next answers. A value that was not reported is shown as unknown, never as zero.
 
 ## Use folders across a project
 
@@ -126,7 +143,7 @@ cockpit system-prompt add reviewer --prompt "Review changes for correctness and 
 cockpit system-prompt list
 ```
 
-Custom prompts are stored as user-owned Markdown in the AGI Tools data area. Their content is sent to the selected agent, so do not include credentials or secrets. Cursor, Grok Build, Muse Code, Antigravity, Terminal, and terminal UI modes do not accept them.
+Custom prompts are stored as user-owned Markdown in the AGI Tools data area. Their content is sent to the selected agent, so do not include credentials or secrets. Cursor, Grok Build, Muse Code, Antigravity, GitHub Copilot, Terminal, and terminal UI modes do not accept them.
 
 ### Check agent CLI versions and update status
 
@@ -182,7 +199,7 @@ For a Codex model missing from the retrieved list whose capabilities are unknown
 
 Claude named profiles can choose subscription sign-in or a dedicated Anthropic API key for Native UI. Dedicated-key profiles require explicit selection and are excluded from Native UI Auto; Terminal UI keeps using Claude Code sign-in. See [Claude profile authentication](https://agi-labo.com/en/tools/cockpit/docs/accounts#choose-authentication-for-a-claude-profile) for billing, key status, and inherited settings.
 
-Claude, Codex, Cursor, Qoder, and Grok Build support Auto account selection and usage-limit rotation. Antigravity uses a fixed default or manually selected account; additional profiles are available only on macOS.
+Claude, Codex, Cursor, Qoder, and Grok Build support Auto account selection and usage-limit rotation. Antigravity uses a fixed default or manually selected account; additional profiles are available only on macOS. GitHub Copilot confirms the GitHub account for each task and never switches it automatically (see [Use GitHub Copilot](#use-github-copilot)).
 
 When you choose Auto or a fixed account at task creation, Cockpit saves that selection and the current runtime account with the task, then uses the same state for its display and next runtime. A fixed account does not switch automatically. Switching an active Claude, Codex, Antigravity, Cursor, Qoder, or Grok Build task stops its current runtime and carries the saved conversation into the selected profile before resuming. A missing, busy, unreadable, or ambiguous source fails safely; different target history is archived before replacement. Exhausted Claude usage credits and Codex workspace credits are treated as usage limits.
 

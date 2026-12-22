@@ -138,6 +138,7 @@ A Crew sends messages to AI services. Tell the people in the places where the Cr
 - That a Crew is there, and who runs it
 - Which messages are sent to which AI service
 - Whom to tell if they want it removed
+- In places set to **Read the room**, that messages without a mention are also sent to AI to check whether the Crew should respond. What is sent and recorded is in [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#what-read-the-room-sends-to-ai)
 
 An example message to pin is in [People and places](https://agi-labo.com/en/tools/cockpit/docs/crew-people). Discord's Developer Policy also requires not using message content to train AI models and not posting automatically just to make a server look active. In Slack too, tell the same things to the people in channels where the Crew listens, and follow Slack's API terms.
 

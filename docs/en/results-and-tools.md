@@ -68,7 +68,11 @@ A Surface containing `<meta name="cockpit-scripts" content="isolated">` can run 
 
 An isolated script cannot access Cockpit, Node, local files, authentication, cookies, or app storage. Network requests, external resources, embedded pages, navigation, downloads, and popups are also blocked. Data reaches the task only when a person genuinely selects a declared action or validated submit control. Script-generated clicks and messages cannot send, and `--non-interactive` permits local behavior without task messages. Updating, switching, or reopening a Surface starts fresh script state. If a script stops, reopen the Surface or ask the task to fix its HTML. See the [HTML reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/html) for the complete limits and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data) for the data boundary.
 
-From the CLI, `cockpit html show --stdin` stores HTML and `cockpit side-panel html` displays it. See the [`cockpit html` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/html) for the exact contract.
+From the CLI, `cockpit html show --stdin --title "Weekly report"` stores HTML and `cockpit side-panel html` displays it. See the [`cockpit html` reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/html) for the exact contract.
+
+Every Surface needs a title: `--title`, or else the HTML's `<title>`. When both are present, `--title` wins; headings are never used as the title. Without a title, `html show` fails with `html_title_required`, and nothing is saved, shown, or added to the conversation. Add a title and show it again. History, the conversation list, and `show`, `get`, and `list` use the saved title. Surfaces saved earlier without a title still open.
+
+In a Surface shown in a Crew conversation, actions from Desktop and the PWA go through the same queue as the conversation input. They reach the main conversation or session that showed the Surface as a user message, and wait while the Crew is working. When the Crew is stopped, archived, or unavailable, the Surface shows a short error. Start or restore the Crew, then try again. HTML fields cannot choose a different conversation or Crew.
 
 ### Open an unseen HTML Surface
 

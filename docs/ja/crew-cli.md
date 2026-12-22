@@ -50,7 +50,7 @@
 | `cockpit crew setup slack <crew>` | Slackのアプリを作る手順を進める |
 | `cockpit crew invite-url <crew>` | Discordのサーバーへの招待リンクを出す |
 | `cockpit crew setup chatwork <crew> --start` | Chatworkの受け取りをAGIラボに用意する（AGIラボ会員） |
-| `cockpit crew setup chatwork <crew> --webhook-url` | ChatworkのWebhookに貼る受け取りの住所を出す |
+| `cockpit crew setup chatwork <crew> --webhook-url` | ChatworkのWebhookに貼る受け取り用のURLを出す |
 | `cockpit crew setup chatwork <crew> --webhook-key-stdin` | Webhookのトークンを渡す |
 | `cockpit crew setup chatwork <crew>` | Chatworkの設定がどこまで進んだかを見る |
 | `cockpit crew setup owner <crew> --yes <user-id>` | DM（Chatworkではコンタクトの申請）を送った人をオーナーにする |
@@ -82,6 +82,7 @@
 | `cockpit crew react` | リアクションを付ける・外す。Chatworkでは使えない |
 | `cockpit crew thread` | スレッドを作る・名前を変える。Discordのフォーラムではタグの読み取り・変更と投稿を閉じる・開き直す操作もできる。Chatworkでは使えない |
 | `cockpit crew history` | 場所の最近の発言や、リンク先の発言を読む |
+| `cockpit crew search` | Discordの過去の発言を、言葉・発言者・期間・場所で探す（[下](#discordの過去の発言を探す)） |
 | `cockpit crew threads` | 読めるスレッドの一覧。Chatworkでは使えない |
 
 Discordのバナーは`cockpit crew update <crew> --banner <画像のパス>`、取り外す時は`--banner none`です。画像の制限と一部だけ反映する場合は[Discordのプロフィールのバナーを変える](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのプロフィールのバナーを変える)を見てください。
@@ -98,6 +99,23 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 
 複数のタグは`--tag`・`--add`・`--remove`を繰り返して指定できます。正確なタグ名かタグIDを使えます。場所・権限・投稿の再開に関する制限は[Discordのフォーラムのタグと投稿を閉じる操作](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのフォーラムのタグと投稿を閉じる操作)を見てください。
 
+### Discordの過去の発言を探す
+
+クルーは、Discordの過去の発言を、言葉・発言者・期間・場所を組み合わせて探せます。「先週、共有フォルダの話をしていた発言を探して」のように頼めます。
+
+```bash
+cockpit crew search <crew> --query "共有フォルダ" --since 2026-12-01 --until 2026-12-06
+cockpit crew search <crew> --author discord:123 --place <place-id> --limit 50
+```
+
+- 使えるのはDiscordだけです。ほかのチャットでは`search_not_supported`になります
+- 発言者は、`history`の結果にある`author.id`で指定します。`--since`の日時は含み、`--until`の日時は含みません。日付だけの時はUTCの日付です。件数は1〜100で、初めは25です
+- サーバーの発言を探すには、クルーのアプリのMessage Content Intentと、「メッセージ履歴を読む」の権限が要ります
+- DMは`--place`で指定した時だけ探します。DMでは、新しいほうから500件までを読みます
+- 読める範囲は`history`と同じです。オーナーの依頼でないターンでは、読める場所と、依頼した人とのDMだけを探します。検索で読める範囲は広がりません
+- 結果に`partial: true`が付いた時は、探し終えていません。0件でも、その発言がなかったとは限りません。DMでは、期間を前にずらして探し直せます
+- 返るのは一致した発言だけです。前後の流れは`history --link`で読みます
+
 ## ミッション
 
 | コマンド | すること |
@@ -110,7 +128,7 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 
 ## ほかのコンピューター
 
-`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`、`session list`、`session send`、`session rename`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
+`--host <host>`を付けると、同じTailscaleの持ち主の別のコンピューターのクルーを扱えます。使えるのは`list`、`get`、`status`、`invite-url`、`channels`、`groups`、`send`、`archive`、`restore`、`session list`、`session send`、`session rename`だけです。相手のCockpitのリモートアクセスがオンである必要があります。
 
 | コマンド | すること |
 | --- | --- |

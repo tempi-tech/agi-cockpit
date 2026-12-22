@@ -82,6 +82,7 @@ The Crew itself uses these when it replies in chat.
 | `cockpit crew react` | Adds or removes a reaction. Not available in Chatwork |
 | `cockpit crew thread` | Creates or renames a thread; Discord forum posts also support reading and changing tags, closing, and reopening. Not available in Chatwork |
 | `cockpit crew history` | Reads recent messages in a place, or a linked message |
+| `cockpit crew search` | Searches past Discord messages by words, author, date range, and place ([below](#search-past-discord-messages)) |
 | `cockpit crew threads` | Lists the threads it can read. Not available in Chatwork |
 
 For a Discord banner, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. See [Change the Discord profile banner](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#change-the-discord-profile-banner) for image limits and partial-update behavior.
@@ -98,6 +99,23 @@ cockpit crew thread archive <crew> --place <post-place-id> --unarchive
 
 Repeat `--tag`, `--add`, or `--remove` for several tags. Exact tag names or tag IDs are accepted. See [Tags and closing Discord forum posts](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#tags-and-closing-discord-forum-posts) for access, permission, and reopening constraints.
 
+### Search past Discord messages
+
+A Crew can search past Discord messages by combining words, author, date range, and place. Ask, for example, "Find the messages from last week about the shared folder."
+
+```bash
+cockpit crew search <crew> --query "shared folder" --since 2026-12-01 --until 2026-12-06
+cockpit crew search <crew> --author discord:123 --place <place-id> --limit 50
+```
+
+- Only Discord is supported. Other chats answer `search_not_supported`
+- Specify the author with `author.id` from the `history` result. `--since` is inclusive and `--until` is exclusive. A date alone is a UTC date. The limit is 1–100, 25 by default
+- Searching server messages needs Message Content Intent on the Crew's app and the **Read Message History** permission
+- DMs are searched only when named with `--place`. In a DM, up to 500 messages are read, newest first
+- The read scope is the same as `history`. In a turn that is not the owner's request, only readable places and the DM with the person who asked are searched. Searching never widens what the Crew can read
+- When the result has `partial: true`, the search did not finish. Zero results do not mean the message never existed. In a DM, search again with an earlier period
+- Only matching messages are returned. Read the surrounding conversation with `history --link`
+
 ## Missions
 
 | Command | What it does |
@@ -110,7 +128,7 @@ Repeat `--tag`, `--add`, or `--remove` for several tags. Exact tag names or tag 
 
 ## Other computers
 
-With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, `send`, `session list`, `session send`, and `session rename` can be used. Remote access must be on in the other Cockpit.
+With `--host <host>`, you can work with Crews on another computer owned by the same Tailscale owner. Only `list`, `get`, `status`, `invite-url`, `channels`, `groups`, `send`, `archive`, `restore`, `session list`, `session send`, and `session rename` can be used. Remote access must be on in the other Cockpit.
 
 | Command | What it does |
 | --- | --- |

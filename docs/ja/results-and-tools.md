@@ -68,7 +68,11 @@ HTML Surfaceは一般のWebブラウザーではありません。エージェ�
 
 分離されたスクリプトはCockpit、Node、ローカルファイル、認証情報、Cookie、アプリのストレージへアクセスできず、外部通信、外部リソース、埋め込みページ、画面遷移、ダウンロード、ポップアップも利用できません。タスクへ値を送れるのは、所定のアクションまたは検証済みの送信コントロールを人が実際に選んだ場合だけです。スクリプトから生成したクリックやメッセージは送信されず、`--non-interactive`ではローカル操作だけが動きます。Surfaceを更新・切り替え・開き直すとスクリプトの状態は初期化されます。スクリプトが停止した場合はSurfaceを開き直すか、タスクへHTMLの修正を依頼してください。完全な制約は[HTML Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/html)、データ境界は[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
 
-CLIからは`cockpit html show --stdin`でHTMLを保存し、`cockpit side-panel html`で表示できます。正確な契約は[`cockpit html` Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/html)を参照してください。
+CLIからは`cockpit html show --stdin --title "週次レポート"`でHTMLを保存し、`cockpit side-panel html`で表示できます。正確な契約は[`cockpit html` Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/html)を参照してください。
+
+Surfaceには題名が必要です。`--title`か、HTMLの`<title>`で付けます。両方ある時は`--title`を使い、見出しは題名に使いません。題名がないと`html_title_required`で失敗し、保存・表示・会話への追加は行いません。題名を付けて表示し直してください。履歴、会話の一覧、`show`・`get`・`list`は保存した題名を使います。以前に題名なしで保存したSurfaceも、そのまま開けます。
+
+クルーの会話に出たSurfaceでは、DesktopとPWAの操作は会話の入力と同じキューに入り、そのSurfaceを表示したメインの会話またはセッションへ、利用者の発言として届きます。クルーが作業中なら、終わるまで待ちます。クルーが停止中、アーカイブ済み、または使えない時は、Surfaceに短いエラーが出ます。クルーを開始するか元に戻してから、もう一度操作してください。HTMLの入力で、届け先の会話やクルーを変えることはできません。
 
 ### 未確認のHTML Surfaceを開く
 

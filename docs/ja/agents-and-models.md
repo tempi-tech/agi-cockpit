@@ -2,11 +2,11 @@
 
 # エージェントとモデル
 
-9種類のエージェント、ネイティブUIとターミナル、モデル、推論レベル、アカウント、承認、再開、使用量の違いを説明します。
+10種類のエージェント、ネイティブUIとターミナル、モデル、推論レベル、アカウント、承認、再開、使用量の違いを説明します。
 
 > AGI Cockpit 5.4.5で2026-12-14に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/agents-and-models)
 
-AGI Cockpitでは、同じタスク作成面から9種類のエージェントを選べます。ただし、UIモード、モデル、推論レベル、アカウント、承認、再開などの対応は同一ではありません。表示された設定だけが、そのエージェントと実行面で利用できる現在の選択肢です。
+AGI Cockpitでは、同じタスク作成面から10種類のエージェントを選べます。ただし、UIモード、モデル、推論レベル、アカウント、承認、再開などの対応は同一ではありません。表示された設定だけが、そのエージェントと実行面で利用できる現在の選択肢です。
 
 ## エージェントを選ぶ
 
@@ -19,10 +19,11 @@ AGI Cockpitでは、同じタスク作成面から9種類のエージェント�
 | Qoder | Qoderのネイティブ会話とターミナル、システムプロンプト、turn数付きGoalを使う |
 | Grok Build | Grok Buildのネイティブ会話とターミナル、進行中ワークフローを再開する |
 | Muse Code | macOSとLinuxでMetaのMuse Codeをネイティブ会話とターミナルで使い、モデルと推論レベルをMuse Codeから取得する |
+| GitHub Copilot | macOSのDesktopで、GitHub Copilot CLIをネイティブ会話で使う |
 | Terminal | 任意のシェルコマンドをターミナルとして実行する |
 | Cockpit | OpenRouter、OpenCode Go、OpenCode Zen、LM Studioの対応モデルをCockpit内のネイティブUIで使う |
 
-エージェントCLIを必要とする種類は、CockpitがCLIを検出できる場合だけ作成画面へ表示されます。CockpitとTerminalは外部エージェントCLIの検出を必要としません。
+エージェントCLIを必要とする種類は、CockpitがCLIを検出できる場合だけ作成画面へ表示されます。CockpitとTerminalは外部エージェントCLIの検出を必要としません。GitHub CopilotはmacOSのDesktopの「新しいタスク」にだけ表示され、未インストールでもインストール方法の案内とともに表示されます。この場合は送信できません。
 
 ## デフォルトハーネスを選ぶ
 
@@ -30,11 +31,11 @@ AGI Cockpitでは、同じタスク作成面から9種類のエージェント�
 
 ## 使用するハーネスを絞る
 
-**設定 → ハーネス → 共通設定 → 使用するハーネス**で、9種類のエージェントを個別にオン・オフできます。オフにしたエージェントは、Desktop、Quick Task、Remote Accessの新規チャット、スマートルーティング、チャットの分岐、実行中チャットのエージェント切り替え候補から外れます。CockpitはそのエージェントのCLIをモデル取得のために起動せず、保存済みのモデル一覧もバックグラウンドで更新しません。
+**設定 → ハーネス → 共通設定 → 使用するハーネス**で、10種類のエージェントを個別にオン・オフできます。オフにしたエージェントは、Desktop、Quick Task、Remote Accessの新規チャット、スマートルーティング、チャットの分岐、実行中チャットのエージェント切り替え候補から外れます。CockpitはそのエージェントのCLIをモデル取得のために起動せず、保存済みのモデル一覧もバックグラウンドで更新しません。
 
 そのエージェントをすでに使っているチャットは引き続き実行でき、現在のエージェントとして表示されます。インストール済みのエージェントは少なくとも一つオンにする必要があります。デフォルトハーネスをオフにすると、オンになっている最初のインストール済みエージェントが新しいデフォルトになります。
 
-同じ設定はCLIの`agents.enabled.<agent>`から読み書きできます。これは作成画面とモデル取得を整理する設定であり、実行権限を取り消すものではありません。オフのエージェントも`cockpit task create --agent-type <agent>`で明示すれば起動できます。
+同じ設定はCLIの`agents.enabled.<agent>`から読み書きできます。これは作成画面とモデル取得を整理する設定であり、実行権限を取り消すものではありません。オフのエージェントも`cockpit task create --agent-type <agent>`で明示すれば起動できます。ただし、GitHub CopilotはオンでもCLIからは作成できません。
 
 ```bash
 cockpit settings set agents.enabled.qoder false
@@ -44,7 +45,7 @@ cockpit settings reset agents.enabled.qoder
 
 ## スマートルーティングで選ぶ
 
-スマートルーティングはAGIラボ会員向けです。未ログインでDesktopの「新しいタスク」またはQuick Taskから選ぶと、機能説明と「会員プランを見る」「会員アカウントでサインイン」が表示されます。会員としてサインインしてオンにすると、Cockpitは指示文、セットアップ済みエージェント、取得できたモデルと推論レベル、最近または現在使っているプロジェクト、Master workspace、一時・永続ワークスペースから有効な組み合わせを選びます。外部エージェントはネイティブUIで作成し、Antigravityは既定アカウントに固定します。ほかの対応エージェントはAutoを使います。候補はClaude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Code、Cockpitです。TerminalとCreative Studioは自動選択しません。
+スマートルーティングはAGIラボ会員向けです。未ログインでDesktopの「新しいタスク」またはQuick Taskから選ぶと、機能説明と「会員プランを見る」「会員アカウントでサインイン」が表示されます。会員としてサインインしてオンにすると、Cockpitは指示文、セットアップ済みエージェント、取得できたモデルと推論レベル、最近または現在使っているプロジェクト、Master workspace、一時・永続ワークスペースから有効な組み合わせを選びます。外部エージェントはネイティブUIで作成し、Antigravityは既定アカウントに固定します。ほかの対応エージェントはAutoを使います。候補はClaude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Code、Cockpitです。Terminal、GitHub Copilot、Creative Studioは自動選択しません。
 
 「ルーティング方針」には、たとえば実装ではCodex、調査や文章ではClaudeを優先するなど、選択の希望を自由文で指定できます。方針とオン・オフはサインイン中のAGIアカウントごとにCockpitのローカルデータ領域へ保存され、新規タスク画面とローカルCLIが同じ値を使います。別端末へは同期しません。作業場所を手動で選ぶと作業場所だけが固定されます。エージェントやモデルを直接選びたい場合はスマートルーティングをオフにします。
 
@@ -67,7 +68,9 @@ cockpit task run --instruction-file instruction.md --smart-routing
 
 ネイティブUIは、Cockpitが会話、ツール実行、使用量、モデル、承認状態を構造化して表示するモードです。ターミナルは、選択したCLIをPTY内で直接操作するモードです。内部値とCLIではそれぞれ`visual`、`terminal`として表されます。
 
-Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Codeは両方のモードに対応します。Terminalはターミナルだけ、CockpitはネイティブUIだけです。設定変更後に作成済みタスクのモードが自動で変わることはありません。
+Claude Code、Codex、Antigravity、Cursor、Qoder、Grok Build、Muse Codeは両方のモードに対応します。Terminalはターミナルだけ、CockpitとGitHub CopilotはネイティブUIだけです。設定変更後に作成済みタスクのモードが自動で変わることはありません。
+
+Claude CodeとCodexのターミナルのタスクは、同じ会話のままネイティブUIへ切り替えられます。切り替えはターミナルからネイティブUIへの片道で、ターミナルへは戻せません。ターミナルで作業する場合は新しいタスクを作成します。Antigravity、Cursor、Qoder、Grok Build、Muse Codeは、ターミナルとネイティブUIで同じ会話を続けられることを確認できないため、切り替えられません。操作、条件、承認モードの扱いは[タスク詳細](https://agi-labo.com/tools/cockpit/docs/task-details#ターミナルのタスクをネイティブuiへ切り替える)を参照してください。
 
 Windowsでは、設定の「ハーネス」にあるAntigravityとGrok Buildの起動コマンドへ、空白を含む実行ファイルのフルパスを指定できます。引用符で囲む、PowerShellの`&`を付ける、または実在する実行ファイルを引用符なしで指定する形式に対応します。Antigravityへ渡す作業フォルダと追加のプロジェクトフォルダも、空白を含んでいてもそれぞれ一つの引数として扱います。macOSとLinuxの起動方法は変わりません。
 
@@ -76,6 +79,20 @@ AntigravityのネイティブUIでは、既定のアカウントでタスクを�
 AntigravityのネイティブUIは公式の `agy acp` を共有ACPランタイムで動かします。開始と再開時に承認モードを明示し、実行中のsteerはターンをキャンセルしたり再起動したりせずネイティブのpromptとして送ります。
 
 AntigravityのネイティブUIでターンを中断した後、中断したターンの結果が遅れて届いても、次のターンを完了させたり、その状態を変更したりしません。
+
+## GitHub Copilotを使う
+
+GitHub Copilotは、macOSのDesktopでGitHub Copilot CLIをネイティブUIで使うエージェントです。WindowsとLinuxでは選択できません。新しいタスクは、macOSのDesktopの「新しいタスク」からだけ作成できます。PWA、`cockpit task create`、`cockpit task run`、自動実行、クルー、スマートルーティングでは作成できず、CLIでは`agent_type_unsupported`になります。作成済みのタスクはPWAでも開いて続けられます。
+
+CLIは`npm install -g @github/copilot`でインストールし、ターミナルで`copilot login`を実行してサインインします。CockpitはCLIの自動更新を無効にして起動し、「設定」→「更新」の「エージェント CLI」の一覧には含めません。
+
+「新しいタスク」で作業フォルダを選ぶと、Cockpitはそのフォルダで実際に使われるGitHubアカウントを確認して表示し、タスクへ保存します。アカウントを確認できない、未サインイン、または未インストールの場合は送信できないため、案内に従ってから「もう一度確認」を選びます。Cockpitはセッションの開始前と毎回の送信前にもアカウントを確認し、タスクのアカウントと異なる場合はメッセージを送らずにセッションを止めます。メッセージは失われません。タスク画面に両方のアカウントが表示されるので、新しいアカウントで続ける場合は「（アカウント名）で続ける」を選びます。GitHub Copilotには名前付きプロファイルやAutoによるアカウント切り替えはありません。
+
+モデルは最初は「Auto」だけが表示され、セッションの開始後にGitHub Copilotが示すモデルを選べるようになります。推論レベル、速度tier、カスタムシステムプロンプト、Goal、チャットの分岐、エージェント切り替え、外部セッション取り込みには対応しません。Cockpit skillとHTML ModeもGitHub Copilotへはインストールしません。画像の添付はネイティブに渡します。
+
+承認モードは「監視あり」「編集自動承認」「フルアクセス」に対応し、`auto`（自動審査）には対応しません。Cockpitは常にAgentモードで実行し、すべてを許可する設定はオフに保ちます。承認は毎回1回限りで許可し、「常に許可」でしか許可できない承認要求は理由を表示して取り消します。回答中に`cockpit task send`で届いたメッセージはタスクのキューに入り、現在のターンの終了後に順番に届きます。保存済みセッションは履歴を再送せずに再開します。
+
+利用状況は、GitHub Copilotが回答中に報告した値だけを表示します。入力欄付近と使用量パネルに「プランの AI クレジット」と直近の送信で使ったAIクレジットを、GitHubアカウントごとに表示します。値はメモリ上にだけ保持するため、Cockpitの再起動後はGitHub Copilotが次に回答するまで表示されません。報告がなかった値は0ではなく「不明」と表示します。
 
 ## プロジェクトの複数フォルダを使う
 
@@ -126,7 +143,7 @@ cockpit system-prompt add reviewer --prompt "変更の正しさと分かりや�
 cockpit system-prompt list
 ```
 
-カスタムプロンプトは利用者所有のMarkdownとしてAGI Toolsのデータ領域に保存されます。内容は選択したエージェントへ送られるため、認証情報や秘密を含めないでください。Cursor、Grok Build、Muse Code、Antigravity、Terminal、ターミナルUIでは選択できません。
+カスタムプロンプトは利用者所有のMarkdownとしてAGI Toolsのデータ領域に保存されます。内容は選択したエージェントへ送られるため、認証情報や秘密を含めないでください。Cursor、Grok Build、Muse Code、Antigravity、GitHub Copilot、Terminal、ターミナルUIでは選択できません。
 
 ### エージェントCLIのバージョンと更新状況を確認する
 
@@ -182,7 +199,7 @@ Codexのアカウントで`config.toml`の`model_catalog_json`を使っている
 
 Claudeの名前付きプロファイルは、ネイティブUIでサブスクリプション認証か専用Anthropic APIキーを選べます。専用キー方式は明示的な選択が必要で、ネイティブUIのAutoの対象外です。ターミナルUIはClaude Codeログインを使い続けます。課金、キー状態、共通設定の継承は[Claudeプロファイルの認証方式](https://agi-labo.com/tools/cockpit/docs/accounts#claudeプロファイルの認証方式を選ぶ)を参照してください。
 
-Claude、Codex、Cursor、Qoder、Grok BuildはAutoによるアカウント選択と利用上限での自動切り替えに対応します。Antigravityは既定または手動選択したアカウントに固定し、追加プロファイルはmacOSだけで利用できます。
+Claude、Codex、Cursor、Qoder、Grok BuildはAutoによるアカウント選択と利用上限での自動切り替えに対応します。Antigravityは既定または手動選択したアカウントに固定し、追加プロファイルはmacOSだけで利用できます。GitHub CopilotはタスクごとにGitHubアカウントを確認し、自動では切り替えません（[GitHub Copilotを使う](#github-copilotを使う)）。
 
 タスク作成時にAutoまたは固定アカウントを選ぶと、その選択と現在の実行先がタスクへ保存され、画面表示と次のランタイムに同じ状態が使われます。固定アカウントは自動切り替えを行いません。実行中のClaude、Codex、Antigravity、Cursor、Qoder、Grok Buildタスクで切り替える場合は現在のランタイムを停止し、保存済み会話を選択したプロファイルへ引き継いで再開します。移行元がない、処理中、読み取れない、または曖昧な場合は安全側で失敗し、切り替え先の異なる履歴は置換前にアーカイブします。Claudeの利用クレジット枯渇とCodexのワークスペースクレジット枯渇も利用上限として扱われます。
 
