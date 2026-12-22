@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.6.0 — 2026-12-22
 
-**Type:** minor · **Platforms:** macOS
+**Type:** minor · **Platforms:** macOS, Linux
 
 - Added Cockpit Connect to Remote Access: connect from a browser or phone using a fixed HTTPS URL without Tailscale.
 - Added an option to revoke all paired Remote Access devices at once.
