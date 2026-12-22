@@ -4,6 +4,77 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.6.0 — 2026-12-22
+
+**Type:** minor · **Platforms:** macOS
+
+- Added Cockpit Connect to Remote Access: connect from a browser or phone using a fixed HTTPS URL without Tailscale.
+- You can now revoke all paired Remote Access devices at once.
+- Added LINE WORKS as a Crew chat connection.
+- Added Read the room for Crews on Discord and Slack: check whether a message needs a reply before responding (for AGI Lab members).
+- You can guide Read the room with a note describing when the Crew should respond in each place.
+- Added GitHub Copilot CLI for new tasks created in the macOS desktop app.
+- Claude Code and Codex terminal tasks can now switch to the native UI while keeping the same conversation (one way).
+- You can archive a Crew while keeping its conversations and files, then restore it later.
+- Crews can now search past Discord messages by words, author, date range, and place.
+- Crews can now send buttons on LINE.
+- Crews can now send carousel cards on LINE.
+- Crews can now send tables and charts as images on LINE.
+- Ask relays to Discord, Slack, and Chatwork now include figures attached to choices.
+- Answers to Crew Asks and answers from the CLI can now switch the task agent, model, and effort.
+- Messages sent to another Crew now appear as cards showing their destination and result.
+- You can now choose the effort before starting a new Crew session.
+- The Ask list now shows priority.
+- The Ask list now shows when each Ask arrived and how long it has been waiting.
+- Deleting an Ask now requires confirmation.
+- On Discord and Slack, Crews now retrieve follow-up messages sent while a person was waiting for approval and deliver them after approval.
+- Crew instructions now use Ask for questions and confirmations to the owner, including in chat.
+- HTML surfaces now require a title, supplied through the HTML title element or when showing the surface.
+- Fixed consecutive Ask answers being sent to a different Ask.
+- Fixed Ask windows returning to their original display after being dragged to another display.
+- Fixed Ask and Crew session cards opened from the sidebar closing before their buttons could be clicked.
+- Fixed queued instructions restoring an earlier approval mode when sent or edited.
+- Fixed Antigravity turns stopped by an error being shown as completed.
+- Fixed long Codex sleeps being treated as stalls and interrupted.
+- Fixed Codex Crews failing to resume with a conversation-in-use error and leaving messages stuck in the queue.
+- Fixed actions from a Crew HTML surface not reaching the conversation that showed it.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- リモートアクセスに Cockpit Connect を追加。Tailscale なしで、固定の HTTPS URL から外出先のブラウザーやスマートフォンで接続できます。
+- リモートアクセスで接続した端末をまとめて解除できるようになりました。
+- Crew のつなぎ先に LINE WORKS を追加しました。
+- Discord・Slack の Crew に「空気読み」を追加。返事が必要な発言か確かめてから応じます（AGIラボ会員向け）。
+- Crew の「空気読み」で、どのような時に応じるかを場所ごとのメモで指定できるようになりました。
+- macOS デスクトップの新しいタスクから GitHub Copilot CLI を使えるようになりました。
+- Claude Code・Codex のターミナルのタスクを、同じ会話のままネイティブ UI へ切り替えられるようになりました（片道）。
+- Crew を会話やファイルを残してアーカイブし、あとで復元できるようになりました。
+- Crew が Discord の過去の発言を、言葉・発言者・期間・場所で検索できるようになりました。
+- Crew が LINE でボタンを送れるようになりました。
+- Crew が LINE で横送りのカードを送れるようになりました。
+- Crew が LINE で表やグラフを画像として送れるようになりました。
+- Ask を Discord・Slack・Chatwork に送る時、選択肢に付けた図も届くようになりました。
+- Crew の Ask や CLI からの回答でも、タスクのハーネス・モデル・エフォートを切り替えられるようになりました。
+- Crew がほかの Crew へ送った文を、宛先と結果が分かるカードで表示するようになりました。
+- Crew の新しいセッションを始める前に、エフォートを選べるようになりました。
+- Ask の一覧に優先度を表示するようになりました。
+- Ask の一覧に受付日時と経過時間を表示するようになりました。
+- Ask を削除する前に確認するようになりました。
+- Discord・Slack で Crew への参加承認を待つ間に届いた続きの発言も、承認後に読み取って届けるようになりました。
+- Crew がオーナーに質問・確認する時は、チャットでも Ask を使うよう案内をそろえました。
+- HTML 画面の表示に題名が必要になりました。HTML の title または表示時の題名を指定してください。
+- Ask の連続回答が別の Ask に入る不具合を修正しました。
+- Ask の窓を別のディスプレイへ動かすと元に戻る不具合を修正しました。
+- 左のリストから開いた Ask や Crew セッションのカードが閉じて、ボタンを押せない不具合を修正しました。
+- キューに入れた指示の送信や編集で、承認モードが以前の値に戻る不具合を修正しました。
+- Antigravity がエラーで止まった時に「完了」と表示される不具合を修正しました。
+- Codex の長い待機が、応答停止と判断されて打ち切られる不具合を修正しました。
+- Codex の Crew が、同じ会話の使用中エラーで再開できず、発言がキューに溜まる不具合を修正しました。
+- Crew の HTML 画面からの操作が、表示元の会話へ届かない不具合を修正しました。
+
+</details>
+
 ## v5.5.0 — 2026-12-18
 
 **Type:** minor · **Platforms:** macOS, Linux
