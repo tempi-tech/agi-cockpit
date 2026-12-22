@@ -316,20 +316,20 @@ PWAでは、値を送れるのはHTTPSかTailscaleでつないでいる時だけ
 
 ### 2. LINE WORKSからクルーに届くようにする
 
-LINE WORKSの発言は、AGIラボを通ってCockpitに届きます。AGIラボはBot Secretで署名を確かめ、このパソコンだけが読めるように暗号化して渡します。この段では、BotのCallback URLをその受け取りの住所にします。
+LINE WORKSの発言は、AGIラボを通ってCockpitに届きます。AGIラボはBot Secretで署名を確かめ、このパソコンだけが読めるように暗号化して渡します。この段では、BotのCallback URLをその受け取り用のURLにします。
 
-「受け取りの住所を用意し、LINE WORKS でクルーの『Bot』を確かめています…」の後に、手順が出ます。
+「受け取り用の URL を用意し、LINE WORKS でクルーの『Bot』を確かめています…」の後に、手順が出ます。
 
 1. Developer Consoleの「Bot」で、クルーのBotを選んで「修正」を押します
-2. Callback URLをOnにします。Cockpitで「住所を表示」を押し、出た住所を「コピー」して貼ります
+2. Callback URLをOnにします。Cockpitで「URL を表示」を押し、出たURLを「コピー」して貼ります
 3. メンバーが送れるメッセージの種類で、少なくとも「テキスト」を選びます。画像やファイルもクルーに渡すなら、それも選びます
 4. 保存します。Cockpitが15秒ごとに自分で確かめます。すぐ確かめるなら「もう一度確かめる」を押します
 
 Callback URLが正しくなると「Callback URL は設定済みです。LINE WORKS でクルーに 1:1 のトークでメッセージを送ってください。AGIラボが受け取ると完了します…」と出ます。クルーにメッセージを送り、AGIラボが受け取ると「つながりました」と出ます。
 
-**受け取りの住所は、Callback URLを設定する人だけが扱ってください。** チャットやメモに残さないでください。PWAでは、住所を表示できるのはHTTPSかTailscaleでつないでいる時だけです。
+**受け取り用のURLは、Callback URLを設定する人だけが扱ってください。** チャットやメモに残さないでください。PWAでは、URLを表示できるのはHTTPSかTailscaleでつないでいる時だけです。
 
-Callback URLがほかのサービスの住所を指している時は、Cockpitがそのホストを示して知らせます。クルーの住所に置き換えると、そのサービスにはこのBotの発言が届かなくなります。
+Callback URLがほかのサービスのURLになっている時は、Cockpitがそのホストを示して知らせます。クルーのURLに置き換えると、そのサービスにはこのBotの発言が届かなくなります。
 
 ### 3. あなたが話しかける
 
@@ -364,17 +364,17 @@ Callback URLがほかのサービスの住所を指している時は、Cockpit�
 | 「LINE WORKS がこの値を受け付けませんでした。…」 | クルーのアプリのClient ID・Client Secret・Service Account・秘密鍵をコピーし直し、アプリに`bot`と`user.read`のスコープがあるかを確かめます |
 | 「クルーのアプリに OAuth Scopes の『bot』か『user.read』がありません。…」 | Developer Consoleでアプリに両方のスコープを足してから、もう一度試します |
 | 「クルーのアプリで使える、この『Bot ID』の『Bot』が LINE WORKS にありません。…」 | Developer ConsoleでBot IDを確かめて、LINE WORKSをつなぎ直します |
-| 「Callback URL が Off か空です。…」 | Callback URLを、Cockpitが示す住所にします |
+| 「Callback URL が Off か空です。…」 | Callback URLを、Cockpitが示すURLにします |
 | 「Callback URL は入っていますが、Off になっています。…」 | Callback URLをOnにして保存します |
 | 「メンバーがクルーにテキストのメッセージを送れない設定です。…」 | メンバーが送れるメッセージの種類で「テキスト」を選んで保存します |
 | 「署名が『Bot Secret』と合わないため、AGIラボが LINE WORKS からの Callback を断りました。…」 | Bot Secretを発行し直したのかもしれません。いまの値でLINE WORKSをつなぎ直します |
-| 「受け取りの住所が AGIラボからなくなっていました。…」 | 再試行して新しい住所を作り、BotのCallback URLをその住所に変えます |
+| 「受け取り用の URL が AGIラボからなくなっていました。…」 | 再試行して新しいURLを作り、BotのCallback URLをそのURLに変えます |
 
 ### LINE WORKSで気をつける点
 
 - **クルーごとに別のBotが要ります。** ほかのクルーが使っているBotは「この LINE WORKS の Bot は、ほかのクルーがもう使っています。」と断られます
 - **Callback URLは手で設定します。** CockpitはBotの設定を変えられないので、Developer Consoleで設定します
-- LINE WORKSの接続を外すと、AGIラボの受け取りの住所が消え、Callback URLは働かなくなります。アプリ・Service Account・Botは残るので、要らなければDeveloper ConsoleでCallback URLをOffにするか、Botを消してください
+- LINE WORKSの接続を外すと、AGIラボの受け取り用のURLが消え、Callback URLは働かなくなります。アプリ・Service Account・Botは残るので、要らなければDeveloper ConsoleでCallback URLをOffにするか、Botを消してください
 - CockpitはBotの名前・画像・説明を変えません。Developer Consoleで変えてください
 
 ## オーナーを決める
@@ -406,7 +406,7 @@ DMが届くと、Cockpitに「🔔 （名前） から DM が届きました。�
 | Slackの1行とコード | 人が、Cockpitの設定画面でします |
 | LINE WORKSのクルーのアプリとBotを作る | 会社のLINE WORKSの管理者が、Developer Consoleと管理者画面でします |
 | LINE WORKSの値を渡す | 人。クルーが6つの値の安全な入力欄を出し、人がそこに貼ります |
-| LINE WORKSのCallback URL | オーナーが、Cockpitが示す住所をDeveloper Consoleで設定します。クルーにはできません |
+| LINE WORKSのCallback URL | オーナーが、Cockpitが示すURLをDeveloper Consoleで設定します。クルーにはできません |
 | Chatworkのクルーのアカウントを作る | 人。登録の本人確認は、人にしかできません |
 | ChatworkのAPIトークンを渡す | 人。クルーが安全な入力欄を出し、人がそこに貼ります |
 | ChatworkのWebhook | オーナーが、Cockpitの設定画面でします。クルーにはできません |

@@ -2,29 +2,29 @@
 
 # Asks and Crews
 
-How owners answer Asks from Crews and child tasks in Discord, Slack, or Chatwork (for members) DMs, choose recipients, clean up answered DMs, and what never goes to DMs.
+How owners answer Crew Asks in Discord, Slack, Chatwork, or Google Chat DMs (the last two for members), choose recipients, and clean up answered DMs.
 
 > Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
 
 When a Crew needs a decision, it asks an owner through an Ask. The same goes for Asks from child tasks the Crew hands work to, from the Crew's Autorun tasks, and from Fleets the Crew runs. For how Ask itself works, see [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask).
 
-Like other Asks, a Crew's Asks appear in the Desktop Ask window, the Ask tab of the right side panel, and the PWA **Inbox**. A card also appears in the Crew's conversation. On top of that, a Crew connected to a chat also sends its Asks to owners' Discord, Slack, or Chatwork DMs. You can answer from the DM even when you are away.
+Like other Asks, a Crew's Asks appear in the Desktop Ask window, the Ask tab of the right side panel, and the PWA **Inbox**. A card also appears in the Crew's conversation. On top of that, a Crew connected to a chat also sends its Asks to owners' Discord, Slack, Chatwork, or Google Chat DMs. You can answer from the DM even when you are away.
 
 The Crew is instructed to use Ask whenever it asks the owner a question, offers a choice, or seeks confirmation, both in the Cockpit conversation and in chat, including in its first guidance. It asks anyone other than an owner in that chat's text. When no Ask DM arrives, as on LINE, or when Ask DMs are off, the Crew adds a short note in the chat saying it posted an Ask. Ask is separate from tool approvals under the approval mode; it does not grant blanket access.
 
 ## Answer an Ask in a DM
 
-Ask DMs are on from the start. Each owner receives a DM from the Crew's own Discord or Slack app, or from the Crew's Chatwork account. LINE gets no Ask DMs, because each would be a push message that counts toward the LINE Official Account's monthly limit; owners on LINE answer in Cockpit.
+Ask DMs are on from the start. Each owner receives a DM from the Crew's own Discord, Slack, or Google Chat app, or from the Crew's Chatwork account. LINE gets no Ask DMs, because each would be a push message that counts toward the LINE Official Account's monthly limit; owners on LINE answer in Cockpit.
 
 LINE WORKS gets no Ask DMs, because a LINE WORKS bot cannot change or delete what it sent. Owners on LINE WORKS answer Asks in Cockpit.
 
-In Discord and Slack DMs, you can answer the same ways as in Cockpit. For how to answer in Chatwork, see [Answer in Chatwork](#answer-in-chatwork).
+In Discord and Slack DMs, you can answer the same ways as in Cockpit. For how to answer in Chatwork, see [Answer in Chatwork](#answer-in-chatwork); for Google Chat, see [Answer in Google Chat](#answer-in-google-chat).
 
 - Choose an option with a button or menu
 - Answer in text with **✏️ Free input**
 - When there are two or more questions, answer them all and press **📤 Submit**, or send one answer with **📝 Reply to the whole ask**. Questions left blank arrive unanswered
 - Long choices appear in full, numbered, in the message body. Read the body, then choose with the numbered controls
-- Images and videos in the Ask are also attached to the DM, up to 8 (up to 20 MB each)
+- Images and videos in the Ask are also attached to the DM, up to 8 (up to 20 MB each). Google Chat gets none; a line asks you to check them in Cockpit
 - An image or HTML attached to a choice arrives as a figure headed by the choice number and label, such as `1. A`: in the Ask message on Discord and Slack, and as a separate message for each figure on Chatwork. HTML is sent as an image. A figure that cannot be shown stays a numbered text reference
 
 When there are too many choices to fit in the DM, or the full text exceeds Discord's or Slack's character limit, answer in Cockpit. The DM controls work the same way as in [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask#relay-asks-to-discord-and-slack).
@@ -43,6 +43,14 @@ Chatwork has no buttons, so you answer by replying with a number.
 - Up to 4 attachments are included. View anything over 5 MB in Cockpit
 
 When a number does not match, a reply such as "Reply with the number of a choice." comes back. Answer again.
+
+### Answer in Google Chat
+
+In Google Chat DMs, the Ask arrives as a card.
+
+- Press the button for a choice. In a question that takes several choices, each press turns that choice on or off
+- The last card has **Submit**, **Redo**, and **Close**
+- To answer in words, reply in the card's thread
 
 **Only the owner who received the DM can answer it there.** If that person is no longer an owner, they can no longer answer.
 

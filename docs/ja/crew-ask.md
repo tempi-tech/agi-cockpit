@@ -2,29 +2,29 @@
 
 # Askとクルー
 
-クルーと子タスクが判断を聞くAskを、オーナーがDiscord・Slack・Chatwork（Chatworkは会員）のDMで受けて答える方法です。送り先の選び方、答えたDMの片付け、DMに出ないものも説明します。
+クルーと子タスクが判断を聞くAskを、オーナーがDiscord・Slack・Chatwork・Google Chat（Chatwork・Google Chatは会員）のDMで受けて答える方法です。送り先の選び方、答えたDMの片付け、DMに出ないものも説明します。
 
 > AGI Cockpit 5.2.4で2026-12-02に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-ask)
 
 クルーは、判断が要る時にAskでオーナーに聞きます。クルーが振った子タスク、クルーの自動実行のタスク、クルーが動かすFleetのAskも同じです。Askの仕組みそのものは[Ask](https://agi-labo.com/tools/cockpit/docs/ask)を見てください。
 
-クルーのAskは、ほかのAskと同じく、DesktopのAskウィンドウと右サイドパネルのAskタブ、PWAの「受信箱」に出ます。クルーの会話にもカードが出ます。そのうえで、チャットにつないだクルーは、AskをオーナーのDiscord・Slack・ChatworkのDMにも送ります。外にいても、DMから答えられます。
+クルーのAskは、ほかのAskと同じく、DesktopのAskウィンドウと右サイドパネルのAskタブ、PWAの「受信箱」に出ます。クルーの会話にもカードが出ます。そのうえで、チャットにつないだクルーは、AskをオーナーのDiscord・Slack・Chatwork・Google ChatのDMにも送ります。外にいても、DMから答えられます。
 
 オーナーに聞く・選んでもらう・確かめる時は、初回の案内も含め、Cockpitの会話でもチャットでも、クルーはAskを使うよう指示されています。オーナー以外の話し相手には、そのチャットの文で聞きます。LINEなどAskのDMが届かない時や、AskのDMをオフにしている時は、クルーがチャットに「Askを出しました」と一言添えます。Askは承認モードによるツールの承認とは別で、包括的な操作権限を与えるものではありません。
 
 ## DMでAskに答える
 
-AskのDMは、初めからオンです。各オーナーに、クルー自身のDiscordやSlackのアプリ、Chatworkのクルーのアカウントから、DMが届きます。LINEには、AskのDMを送りません。1通ごとに、LINE公式アカウントの月の通数に数えるプッシュメッセージになるためです。LINEのオーナーは、Cockpitで答えます。
+AskのDMは、初めからオンです。各オーナーに、クルー自身のDiscordやSlack、Google Chatのアプリ、Chatworkのクルーのアカウントから、DMが届きます。LINEには、AskのDMを送りません。1通ごとに、LINE公式アカウントの月の通数に数えるプッシュメッセージになるためです。LINEのオーナーは、Cockpitで答えます。
 
 LINE WORKSにはAskのDMを送りません。LINE WORKSのBotは、送った発言を直したり消したりできないためです。LINE WORKSのオーナーは、AskにCockpitで答えます。
 
-DiscordとSlackのDMでは、Cockpitと同じように答えられます。Chatworkでの答え方は[Chatworkで答える](#chatworkで答える)を見てください。
+DiscordとSlackのDMでは、Cockpitと同じように答えられます。Chatworkでの答え方は[Chatworkで答える](#chatworkで答える)、Google Chatでの答え方は[Google Chatで答える](#google-chatで答える)を見てください。
 
 - 選択肢をボタンかメニューで選びます
 - 「✏️ 自由入力」で、文で答えます
 - 質問が2つ以上ある時は、全部答えてから「📤 送信」を押すか、「📝 Ask 全体に回答」から1つの答えで送ります。空欄の質問は、答えないまま届きます
 - 長い選択肢は、メッセージの本文に番号付きで全文が出ます。本文を読んでから、番号の操作で選びます
-- Askの画像と動画も、8件まで（1件20MBまで）DMに付きます
+- Askの画像と動画も、8件まで（1件20MBまで）DMに付きます。Google Chatには付かず、Cockpitで確かめるよう一言が添えられます
 - 選択肢に添えた画像やHTMLは、「1. A」のような選択肢の番号とラベルの見出しを付けた図として、DiscordとSlackではAskのメッセージに、Chatworkでは1件ずつのメッセージで届きます。HTMLは画像にして送ります。図にできない時は、番号付きの参照のままです
 
 選択肢が多すぎてDMに出しきれない時や、全文がDiscordやSlackの文字数の上限を超える時は、Cockpitで答えてください。DMの操作の詳しい形は、[Ask](https://agi-labo.com/tools/cockpit/docs/ask#discordとslackへ転送する)と同じです。
@@ -43,6 +43,14 @@ Chatworkにはボタンがないので、番号を返信して答えます。
 - 添付は4件までです。5MBを超えるものは、Cockpitで見ます
 
 番号が合わない時は、「選択肢の番号で返信してください。」のように返ってきます。答え直します。
+
+### Google Chatで答える
+
+Google ChatのDMには、Askがカードで届きます。
+
+- 選択肢ごとのボタンを押して選びます。いくつも選ぶ質問では、押すたびに選択が切り替わります
+- 最後のカードに「送信」「やり直す」「閉じる」があります
+- 文で答える時は、カードのスレッドに返信します
 
 **DMで答えられるのは、そのDMを受けたオーナーだけです。** その人がオーナーでなくなると、答えられなくなります。
 
