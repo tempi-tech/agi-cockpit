@@ -8,6 +8,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** minor · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, feature, feature, feature, feature, feature, feature, feature, feature, feature, feature, feature, improvement, feature, improvement, feature, improvement, improvement, improvement, improvement, improvement, change, fix, fix, fix, fix, fix, fix, fix, fix -->
+
 - Added Cockpit Connect to Remote Access: connect from a browser or phone using a fixed HTTPS URL without Tailscale.
 - Added an option to revoke all paired Remote Access devices at once.
 - Added LINE WORKS as a Crew chat connection.
@@ -79,6 +81,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** minor · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, feature, feature, feature, improvement, improvement, improvement, improvement, improvement, change, fix, fix, fix, fix, fix, security -->
+
 - Added LINE Official Accounts as a Crew connection
 - Added image sending from Crews to LINE chats
 - Added harness, model, and effort selection before answering an Ask
@@ -122,6 +126,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: fix, fix, fix, fix, improvement, fix, improvement -->
+
 - Fixed Codex account switching failing to find history stored in linked folders.
 - Fixed archived history being overwritten when switching Codex accounts.
 - Fixed Discord thread conversations to show the original request, Crew posts, and reply quotes.
@@ -146,6 +152,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.4.7 — 2026-12-16
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: fix, improvement, improvement, improvement, improvement, fix, fix, fix -->
 
 - Fixed final answers being replaced by progress messages and the reading position jumping when scrolling through long answers.
 - Added text size controls to Markdown previews for Crew home files, skills, attachments, and other preview surfaces.
@@ -174,6 +182,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, improvement, improvement, improvement, fix, fix, fix -->
+
 - Added text size controls to standalone Markdown file previews in the right side panel.
 - Changed completed Fleet Runs and all their tasks to move to Completed in the task list while preserving history.
 - Changed the regular task list to hide Crew child tasks while keeping them visible when pinned or searching.
@@ -199,6 +209,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, improvement -->
+
 - Added Auto approval mode for Antigravity tasks and Crews.
 - Improved version history readability by aligning change badges and text.
 
@@ -213,6 +225,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.4.4 — 2026-12-14
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: fix, fix, improvement, feature, feature, improvement, fix, security, fix, fix -->
 
 - Fixed Crew Auto switching and recovery when another account regains available usage.
 - Fixed Autorun delivery to idle existing tasks while an Ask remains open.
@@ -245,6 +259,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: fix -->
+
 - Fixed cockpit CLI failing in environments with an overridden home directory, including additional Antigravity accounts.
 
 <details>
@@ -257,6 +273,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.4.2 — 2026-12-12
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, feature, feature, feature, fix, fix, fix, fix, improvement -->
 
 - Added support for Codex Persistent mode and GPT-6.3 Astra.
 - Added change-type labels such as feature, improvement, and fix to the in-app and public version history.
@@ -288,6 +306,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.4.1 — 2026-12-11
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, feature, change, fix, feature, feature, feature, feature, feature, remove, feature, improvement, feature, improvement, fix, fix, feature, feature, change, fix, change, security -->
 
 - Added an Ask row in the task list to open all pending Asks.
 - Added hover previews to view and answer pending Asks beside tasks and Crew sessions.
@@ -346,6 +366,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** minor · **Platforms:** macOS, Linux
 
+<!-- changeTypes: improvement, feature, feature, feature, feature, feature, fix, feature, feature -->
+
 - Free AGI Lab accounts can now have up to three Crews (previously one). AGI Lab members still have no limit.
 - Added a harness and model choice for each Crew session, in the input area’s model menu and when creating a new session.
 - Added Cockpit Recap 2026 in Settings → Stats, with Special Thanks at the end. It is also available from the sidebar from December 15 through January 15.
@@ -374,6 +396,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.3.0 — 2026-12-09
 
 **Type:** minor · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, change, feature, feature, feature, feature, change, feature, feature, feature, feature, change, feature, security, feature, fix, change, fix, improvement, improvement, feature, fix, feature, feature, fix, change, fix, fix, remove, fix, change, feature, fix, fix, fix, improvement, improvement, improvement, improvement, fix -->
 
 - Added Stats in Settings to view usage for this year, a month, or all time.
 - Added a choice of conversations per place or a single shared conversation for each Crew.
@@ -468,6 +492,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: change, feature, improvement, fix -->
+
 - Changed progress to a single Working row from the moment a message is sent, replacing the Thinking indicator.
 - Added small preview cards for Markdown (.md) and PDF attachments. PDFs on Linux continue to show the filename.
 - Improved settings search in ⌘K to find settings by screen names such as Shortcuts and Crews.
@@ -486,6 +512,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.2.5 — 2026-12-04
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, change, change, remove, feature, feature, remove, improvement, change, change, fix, fix, feature, fix, fix, feature, improvement, fix, fix, fix, feature -->
 
 - Added settings search to ⌘K / Ctrl+K, with direct navigation to each setting.
 - Added shared Crew defaults with individual overrides for each Crew.
@@ -542,6 +570,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, feature, feature, feature, feature, fix, fix, improvement, fix, improvement, improvement, feature, security, security, fix, improvement, change -->
+
 - Added a searchable, filterable Ask list in the desktop right side panel, with links to each Ask in its original conversation.
 - Added updates to unanswered Asks while preserving draft answers.
 - Added optional Ask deadlines. Expired Asks close and notify the task or Crew.
@@ -587,6 +617,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: fix, improvement -->
+
 - Fixed an issue in Ask on mobile (PWA) where images, videos, and audio appeared together at the top instead of their specified positions in the text or choices.
 - Changed agent CLI installations and updates to run in the background, so you can keep using the app while they finish.
 
@@ -601,6 +633,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.2.2 — 2026-12-01
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, change, improvement, remove -->
 
 - Added images, video, audio and HTML within Ask text, individual questions and choices. Image choices can be clicked to select them, and choices adapt to the window width.
 - Changed the agent display name from Grok to Grok Build.
@@ -620,6 +654,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.2.1 — 2026-12-01
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: fix, change, feature, feature, change, feature -->
 
 - Fixed a regression in 5.2.0 that marked additional Codex accounts signed in with ChatGPT as signed out, stopping their Crews and tasks.
 - Changed conversations to fold work into one row after each turn finishes. Click the row to expand it.
@@ -643,6 +679,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.2.0 — 2026-11-30
 
 **Type:** minor · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, change, change, feature, security, security, change, change -->
 
 - Added Antigravity as a Crew agent, with a notice about Google’s terms when you select it.
 - Added support for Crew icons and banners in supported formats including GIF and WebP, preserving animation on Discord.
@@ -673,6 +711,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: feature, feature, feature, fix, improvement -->
+
 - Added support for Crews to reread their own messages in every context.
 - Added controls in Settings and the CLI to add or remove a Crew’s Discord profile banner.
 - Added Crew commands to read, add, and remove Discord forum post tags and close or reopen posts.
@@ -693,6 +733,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.1.1 — 2026-11-28
 
 **Type:** patch · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, fix, feature, improvement, improvement, feature, improvement -->
 
 - Added Send now for queued Ask answers in Crew conversations.
 - Fixed missing sign-in dialogs for sites requiring HTTP authentication in the in-app browser.
@@ -718,6 +760,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.1.0 — 2026-11-27
 
 **Type:** minor · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, improvement, fix, improvement, feature, improvement, fix, fix, improvement, fix, change, security, security, security, improvement, improvement -->
 
 - Added support for up to 10 open Asks per task.
 - Added a choice of subscription sign-in or API key authentication for each Claude account profile.
@@ -764,6 +808,8 @@ English is the primary language for these generated release notes. Download the 
 
 **Type:** patch · **Platforms:** macOS, Linux
 
+<!-- changeTypes: fix, fix -->
+
 - Fixed some tasks and Crews staying missing from the task list right after launch.
 - Fixed parts of tool output sometimes appearing twice when earlier conversation history is loaded.
 
@@ -778,6 +824,8 @@ English is the primary language for these generated release notes. Download the 
 ## v5.0.0 — 2026-11-26
 
 **Type:** major · **Platforms:** macOS, Linux
+
+<!-- changeTypes: feature, feature, feature, feature, improvement, change, fix, fix -->
 
 - Added Crews (beta): give work to Crews with their own roles and memory from AGI Cockpit, Discord, or Slack. You can use your first Crew with a free AGI Lab account.
 - Added Missions: hand long-term goals to Crews and check progress and pending decisions in one place.
