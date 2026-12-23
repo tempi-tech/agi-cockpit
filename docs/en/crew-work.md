@@ -204,11 +204,11 @@ When the Crew's agent reaches a usage limit, the Crew stops and a notice appears
 
 ## Choose a session mode
 
-In the Crew's settings, choose **Multi-session (per place)** or **Single session** under **Sessions**. New Crews start with multiple sessions. Crews created before this setting existed keep a single session until you change it.
+In the Crew's settings, choose **Separate for each place** (multi-session) or **All in one** (single session) under **Conversations**. New Crews start with multiple sessions. Crews created before this setting existed keep a single session until you change it.
 
 With multiple sessions, channels, threads, and DMs each have a separate conversation and can receive answers at the same time. Threads inside a DM use that DM's conversation. The main session receives requests from Cockpit, periodic checks, Autoruns without a specified destination session, and Cockpit notices. An Autorun can instead target an active subsession; see [Periodic checks and Autoruns](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule). Only the main session writes memory, the role, periodic-check rules, and skills. Place sessions record work under `work/` and share information through shared notes. Child-task reports and Ask answers return to the session that created them. Place and Cockpit-only sessions stop after an idle hour and resume the same conversation at the next message.
 
-With a single session, messages from every place go to the main session. Creating a Cockpit-only session requires **Multi-session (per place)**. In single-session mode, `cockpit crew session new` returns `sessions_single` without creating a session. Existing Cockpit-only sessions keep their conversations and remain accessible through the other session commands. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
+With a single session, messages from every place go to the main session. Creating a Cockpit-only session requires **Separate for each place** (multi-session). In single-session mode, `cockpit crew session new` returns `sessions_single` without creating a session. Existing Cockpit-only sessions keep their conversations and remain accessible through the other session commands. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
 
 ### Open a conversation from the list
 
