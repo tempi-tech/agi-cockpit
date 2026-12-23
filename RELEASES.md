@@ -4,6 +4,51 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.0 — 2026-12-23
+
+**Type:** minor · **Platforms:** macOS
+
+<!-- changeTypes: feature, feature, improvement, improvement, improvement, improvement, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix -->
+
+- Added headless mode for Linux so Crews can keep running on an always-on machine (cockpit setup headless).
+- Added moving a Crew to another computer signed in to the same AGI Lab account, with its memory, settings, and Discord, Slack, or Chatwork connections. If a device has stayed signed in since before this version, sign out and in again once before its first move.
+- Improved updated terms acceptance so that you can also accept them from a paired phone browser.
+- Improved the Crew Queue to show why it is stopped and how to resume it, and whether an autorun arrives as the owner's request.
+- Improved the account menu to show whether you have an AGI Lab membership or a free account.
+- Improved Crew settings with an explanation of single and multiple sessions and how to choose.
+- Fixed the app freezing for a while each time you send or stop in a long conversation.
+- Fixed Remote Access staying unreachable over Tailscale when it had started with Connect only and Tailscale came up later.
+- Fixed image generation failing with an added Codex account.
+- Fixed terminal Codex tasks sometimes resuming a different conversation.
+- Fixed messages sent with Send now during a Crew's compaction not being delivered when the compaction ended.
+- Fixed the conversation history notice returning after a restart once it was closed.
+- Fixed text between two single tildes being struck through in Asks and conversations.
+- Fixed background command rows appearing outside the working section.
+- Fixed the first line of a terminal task being hidden behind the header.
+- Fixed missing type labels on changes shown in the update notice.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Cockpit を画面のない Linux で動かせるようになりました。パソコンを閉じても、Crew を動かし続けられます（cockpit setup headless）。
+- Crew を、同じ AGIラボのアカウントでサインインした別のコンピューターへ引っ越せるようになりました。記憶・設定・Discord / Slack / Chatwork のつなぎも移ります。前からサインインしたままの端末は、最初の引っ越しの前に一度サインインし直してください。
+- 利用規約が新しくなった時の同意を、接続済みのスマートフォンのブラウザーからもできるようになりました。
+- Crew の Queue が止まっている理由と直し方を、会話に表示するようになりました。自動実行がオーナーの依頼として届くかも確かめられます。
+- アカウントのメニューに、AGIラボ会員か無料のアカウントかを表示するようになりました。
+- Crew のシングルセッションとマルチセッションの違いと選び方を、設定に表示するようになりました。
+- 長い会話を開いている時に、文を送ったり止めたりするたびに画面がしばらく止まる不具合を修正しました。
+- Tailscale が動いていない時に Connect だけで始まった Remote Access が、後から Tailscale がつながっても Tailscale から開けない不具合を修正しました。
+- 追加した Codex のアカウントで、画像の生成が失敗する不具合を修正しました。
+- ターミナルの Codex のタスクが、再開した時に別の会話へつながることがある不具合を修正しました。
+- Crew の会話の圧縮中に「今すぐ送信」を押した発言が、圧縮が終わっても送られない不具合を修正しました。
+- 「会話履歴のお知らせ」を閉じても、再起動すると戻る不具合を修正しました。
+- Ask や会話の文に「~」が 2 つあると、間の文字が取り消し線になる不具合を修正しました。
+- 裏で動くコマンドの行が、「作業中」の外に表示される不具合を修正しました。
+- ターミナルのタスクで、いちばん上の行が見出しに隠れる不具合を修正しました。
+- 更新の案内の変更内容に、種別のラベルが付かないことがある不具合を修正しました。
+
+</details>
+
 ## v5.6.0 — 2026-12-22
 
 **Type:** minor · **Platforms:** macOS, Linux
