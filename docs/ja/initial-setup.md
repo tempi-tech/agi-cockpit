@@ -4,7 +4,7 @@
 
 利用するAIエージェントを確認し、Cockpit skillとcockpitコマンドを準備して、最初のタスクを作れる状態にする手順です。
 
-> AGI Cockpit 5.3.0で2026-12-10に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
+> AGI Cockpit 5.7.0で2026-12-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
 
 この手順を終えると、利用するエージェントとCockpit連携が準備され、最初のタスクを作成できます。初回起動時に自動で開かなかった場合は、画面左下のアプリメニューから「セットアップ」→「初回セットアップ」を開きます。
 
@@ -79,13 +79,21 @@ CLIでは `cockpit settings get app.launchAtLogin` で確認し、`cockpit setti
 
 初回セットアップ後は、[エージェントとモデル](https://agi-labo.com/tools/cockpit/docs/agents-and-models)、[アカウントとAuto](https://agi-labo.com/tools/cockpit/docs/accounts)、[システムプロンプト](https://agi-labo.com/tools/cockpit/docs/system-prompts)で実行環境を調整できます。
 
-## Desktopなしで行うLinuxの限定セットアップ
+## 画面のないLinuxで動かす
 
-5.2.2にはLinux向けの限定セットアップ画面が含まれますが、通常のヘッドレスでのタスクやCrewの運用は利用できません。インストール済みのAppImageまたは展開した`AppRun`を`--headless --setup`付きで起動します。CLI導入済みなら`cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage`も使えます。root以外のユーザーで、Electronのサンドボックスを有効にして実行してください。同じプロファイルを別のCockpitプロセスが使用していないことも確認します。
+5.7.0から、画面のないLinuxでもタスクやクルーを動かせます。有効なAGIラボ会員資格が必要です。まず限定セットアップ画面でプロファイルを準備します。インストール済みのAppImageまたは展開した`AppRun`を`--headless --setup`付きで起動します。CLI導入済みなら`cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage`も使えます。root以外のユーザーで、Electronのサンドボックスを有効にして実行してください。同じプロファイルを別のCockpitプロセスが使用していないことも確認します。
 
-表示されたループバックURLを30分以内に自分で開きます。別のコンピューターから開く場合は、そのポートへ信頼できるSSHトンネルを使います。URLはセットアップへのアクセス権を持つため、フラグメントを共有したりログへ残したりしないでください。画面で同梱規約を読み同意し、マシンの暗号鍵を作成し、表示されたデバイスコードの認証を自分で完了します。CLIのフラグで規約に同意したり認証を省略したりはできません。Ctrl+Cまたは画面の終了操作でセットアップを終了します。保存してもタスクやCrewは起動せず、通常のヘッドレス起動は未提供です。[セットアップのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/setup)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
+表示されたループバックURLを30分以内に自分で開きます。別のコンピューターから開く場合は、そのポートへ信頼できるSSHトンネルを使います。URLはセットアップへのアクセス権を持つため、フラグメントを共有したりログへ残したりしないでください。画面で同梱規約を読み同意し、マシンの暗号鍵を作成し、表示されたデバイスコードの認証を自分で完了します。CLIのフラグで規約に同意したり認証を省略したりはできません。Ctrl+Cまたは画面の終了操作でセットアップを終了します。保存しただけではタスクやクルーは起動しません。セットアップを閉じ、同じアプリを`--headless`付きで起動します。規約への同意、使えるマシンの鍵、読み取れる保存済みサインイン、会員資格の確認、同じプロファイルを使う別のCockpitがないことが起動条件です。[セットアップのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/setup)と[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を参照してください。
 
 古い限定セットアップでデバイスコードを発行できない場合は、5.2.4へ更新して再試行してください。デバイス認証に失敗すると、限定セットアップ画面で取得できたHTTPステータスと既知のバックエンドエラーコードを確認できます。未対応の応答は不明として扱います。問い合わせにはこれらの診断情報を使ってください。`auth-session.jsonl`の診断記録には、生の応答本文、デバイスコード、トークンは含めません。
+
+### サービスとして動かし続ける
+
+ログアウトや再起動の後も動かすには、`cockpit setup service install --app /absolute/path/to/AGI-Cockpit.AppImage`で内容を確認し、`--confirm`を追加して適用します。ランチャーは恒久的な場所に置いてください。FUSEがない場合やAppArmorが非特権ユーザー名前空間を制限する場合は、deb版の`/opt/AGI Cockpit/AppRun`を使います。Electronのサンドボックスは無効にしないでください。`cockpit setup service status`で準備状態と最後の終了理由を確認でき、ログは`journalctl --user -u agicockpit.service`で読めます。
+
+ログアウト後も動かすにはユーザーのlinger設定が必要です。セットアップが示す`loginctl enable-linger <uid>`に従ってください。Cockpitはlingerを有効にせず、rootでも実行しません。一時的に会員資格を確認できない時は終了コード75となり、systemdが再試行します。起動拒否は78で再試行しないため、表示された規約・鍵・サインインの問題をセットアップで直してください。再試行の間隔とサービスの削除はセットアップのリファレンスを参照してください。
+
+ヘッドレスのRemote AccessはTailscaleとHTTPSだけに対応し、ConnectとローカルネットワークのHTTPは使えません。明示的に無効にしていなければ、本体の起動後に自動で開始します。TailscaleとHTTPS証明書を準備し、PWAかCLIで操作してください。デスクトップのウィンドウ・通知・音・グローバルショートカット・OSブラウザーでのサインインはありません。Askや承認待ちは遠隔で回答します。ブラウザーが必要なチャット接続手順など、セットアップのリファレンスで未検証とした機能は、実際のヘッドレス機で未検証です。
 
 ## 関連ページ
 

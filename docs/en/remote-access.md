@@ -4,7 +4,7 @@
 
 Connect to AGI Cockpit from a browser while away using Cockpit Connect, or Tailscale and HTTPS.
 
-> Verified with AGI Cockpit 5.6.0 on 2026-12-22. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. Cockpit Connect works without Tailscale. You can also choose Tailscale and HTTPS.
 
@@ -25,6 +25,8 @@ When Cockpit runs on several PCs under the same Tailscale account, the **Device*
 Remote access pauses when you sign out of AGI Lab, your sign-in expires, or your membership becomes inactive. Connections end, but connection scope, port, and HTTPS settings are retained. Credentials issued through AGI Lab sign-in are revoked when the PC signs out or its sign-in expires or is revoked; credentials issued through the previous pairing-code system remain valid. After you sign in again and membership verification succeeds, remote access resumes automatically with the saved settings. Selecting Off prevents automatic resume. If startup fails, for example because the port is in use, remote access remains paused; check its state in the Desktop Remote Access screen.
 
 In Tailscale-only mode, the Desktop Remote access button warns when Tailscale is disconnected or its status cannot be verified, even if the server is still running. The tooltip distinguishes these states. Select the warning to open the Tailscale guidance in Remote access; it does not turn the server off. Restore Tailscale or retry its status check before relying on remote connectivity.
+
+When Remote Access starts with Connect only while Tailscale is down, it shows that Tailscale cannot reach this computer. From 5.7.0, it automatically starts accepting Tailscale connections once Tailscale connects. Headless Linux instead requires Tailscale HTTPS and does not support Connect; see [Linux setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup#linux-without-a-desktop).
 
 ## Connect with Cockpit Connect
 

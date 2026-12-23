@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.3.0 on 2026-12-10. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -79,13 +79,21 @@ Use `cockpit settings get app.launchAtLogin`, `cockpit settings set app.launchAt
 
 After initial setup, use [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models), [Accounts and Auto](https://agi-labo.com/en/tools/cockpit/docs/accounts), and [System prompts](https://agi-labo.com/en/tools/cockpit/docs/system-prompts) to tune the runtime environment.
 
-## Limited Linux setup without a desktop
+## Linux without a desktop
 
-Version 5.2.2 includes a limited Linux setup page, not normal headless task or Crew operation. Run the installed AppImage or its extracted `AppRun` with `--headless --setup`, or use `cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage` when the CLI is installed. Run as a non-root user with Electron sandboxing enabled. Use the same profile only when no other Cockpit process is using it.
+From 5.7.0, Linux can run tasks and Crews without a display. An active AGI Lab membership is required. First prepare its profile with the limited setup page. Run the installed AppImage or its extracted `AppRun` with `--headless --setup`, or use `cockpit setup headless --app /absolute/path/to/AGI-Cockpit.AppImage` when the CLI is installed. Run as a non-root user with Electron sandboxing enabled. Use the same profile only when no other Cockpit process is using it.
 
-Open the printed loopback URL yourself within 30 minutes. From another computer, use a trusted SSH tunnel to that port. The URL grants setup access; do not share or log its fragment. Read and agree to the bundled terms in the page, create the machine encryption key, and complete the displayed device-code authorization yourself. There is no CLI flag to accept the terms or bypass authorization. Ctrl+C or **Close setup** ends this setup process. Saving setup does not start tasks or Crews; normal headless startup remains unavailable. See the [setup reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/setup) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
+Open the printed loopback URL yourself within 30 minutes. From another computer, use a trusted SSH tunnel to that port. The URL grants setup access; do not share or log its fragment. Read and agree to the bundled terms in the page, create the machine encryption key, and complete the displayed device-code authorization yourself. There is no CLI flag to accept the terms or bypass authorization. Ctrl+C or **Close setup** ends this setup process. Saving setup does not start tasks or Crews. Close setup, then launch the same application with `--headless`. Startup requires accepted terms, a working machine key, a readable saved sign-in, confirmed membership, and no other Cockpit using that profile. See the [setup reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/setup) and [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
 
 If an older limited setup cannot issue a device code, update to 5.2.4 and retry. If device authorization fails, the limited setup page shows the HTTP status and a recognized backend error code when available, or unknown for an unrecognized response. Use these diagnostics when reporting the failure; the diagnostic entry in `auth-session.jsonl` excludes raw response bodies, device codes, and tokens.
+
+### Keep it running as a service
+
+To keep it running after logout or reboot, preview `cockpit setup service install --app /absolute/path/to/AGI-Cockpit.AppImage`, then add `--confirm` to apply it. Keep the launcher at a permanent path. Use `/opt/AGI Cockpit/AppRun` for the deb package, especially without FUSE or where AppArmor restricts unprivileged user namespaces. Do not disable Electron sandboxing. Run `cockpit setup service status` to inspect readiness and the last exit; logs are in `journalctl --user -u agicockpit.service`.
+
+The service needs user lingering to run after logout. Follow the `loginctl enable-linger <uid>` command reported by setup; Cockpit does not enable it or run as root. A temporary membership-verification failure exits 75 and is retried by systemd. Refused startup exits 78 and is not retried; fix the reported terms, key, or sign-in problem with setup. See the setup reference for restart timing and service removal.
+
+Headless Remote Access uses Tailscale and HTTPS only; Connect and local-network HTTP are unavailable. It starts automatically after core startup unless explicitly disabled. Prepare Tailscale and its HTTPS certificate, then use the PWA or CLI. There are no desktop windows, notifications, sounds, global shortcuts, or OS-browser sign-ins. Pending Asks and approvals must be answered remotely. Browser-dependent chat setup and other features marked unverified in the setup reference have not been verified on real headless hardware.
 
 ## Related pages
 

@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.4.8 on 2026-12-17. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -210,6 +210,10 @@ With multiple sessions, channels, threads, and DMs each have a separate conversa
 
 With a single session, messages from every place go to the main session. Creating a Cockpit-only session requires **Separate for each place** (multi-session). In single-session mode, `cockpit crew session new` returns `sessions_single` without creating a session. Existing Cockpit-only sessions keep their conversations and remain accessible through the other session commands. Switching keeps the place conversations and closes them after their current turns finish. Waiting messages move to the main queue. Switching back resumes each place's conversation at its next message.
 
+### Choose for the places you use
+
+For one place to talk, choose **All in one**. It answers one message at a time and remembers the conversation across places. For several places, choose **Separate for each place** so they can work concurrently; other places' conversations reach a session only through shared notes. You can change the choice later; the conversations are kept as described above.
+
 ### Open a conversation from the list
 
 The Crew screen and main session label their operation menu **Crew actions**. Place and Cockpit-only conversations use their individual session actions.
@@ -249,6 +253,7 @@ A model change applies from the next turn. A harness change waits for the curren
 On Desktop, hovering over a multi-session Crew’s row opens its session list beside the row. Select a conversation there to open it. DM rows show the contact’s profile picture when available.
 
 In Desktop and PWA session lists, running sessions show their state without relative times such as “seconds ago.” Relative times appear for sessions that are no longer running.
+
 
 ## Related pages
 

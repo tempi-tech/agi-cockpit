@@ -4,7 +4,7 @@
 
 AGI CockpitがどこでAIエージェントを動かし、タスク一覧とタスク詳細を通じて人の判断と成果確認をつなぐのかを説明します。
 
-> AGI Cockpit 4.137.0で2026-11-19に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs)
+> AGI Cockpit 5.7.0で2026-12-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs)
 
 AGI Cockpitは、複数のAIエージェントへ仕事を渡し、進捗、判断要求、成果を一つの場所で監督するデスクトップアプリです。タスクを作るところから、結果を確認し、追加指示を送り、完了にするところまでを同じ作業単位で扱います。
 
@@ -172,3 +172,7 @@ AGIラボ会員は、クルーの「組織」タブで人・Crew・ほかのエ�
 ## 次に進む
 
 [AGI Cockpitをインストールする](https://agi-labo.com/tools/cockpit/docs/getting-started)、[初回セットアップ](https://agi-labo.com/tools/cockpit/docs/initial-setup)、[最初のタスク](https://agi-labo.com/tools/cockpit/docs/first-task)の順に進めます。
+
+## 常時稼働のLinuxで動かす
+
+5.7.0から、画面のないLinuxでもヘッドレスモードでタスクやクルーを動かせます。有効なAGIラボ会員資格が必要です。`cockpit setup headless`で準備し、`--headless`付きで起動するか、systemdのユーザーサービスを導入します。手順・遠隔操作・制約は[Linuxのセットアップ](https://agi-labo.com/tools/cockpit/docs/initial-setup)を参照してください。既存のクルーを移す場合は[クルーの引っ越し](https://agi-labo.com/tools/cockpit/docs/crew-multiple)へ進みます。

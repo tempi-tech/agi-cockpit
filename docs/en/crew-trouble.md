@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.4.1 on 2026-12-11. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -301,6 +301,12 @@ The full list is in the [Crew CLI reference](https://agi-labo.com/en/tools/cockp
 A queue item marked `uncertain` means Cockpit could not confirm delivery. It is never resent automatically. If this item alone causes `owner_request_required`, follow the error's guidance: the owner reviews it in the Crew's queue in Cockpit or the PWA and marks it handled without resending. An item unconfirmed for more than ten minutes no longer affects the authority of later requests. Input that interrupted or steered the running turn still affects that turn until it ends.
 
 For `destination_confirmation_required`, see [destination checks](https://agi-labo.com/en/tools/cockpit/docs/crew-safety). For `sending_check_stopped`, see [sending Hooks](https://agi-labo.com/en/tools/cockpit/docs/hooks).
+
+## Read why the Queue is waiting
+
+The conversation now shows the cause and the next action when delivery is held. Check whether the Queue is paused, the Crew is stopped, an account cannot be applied, a session cannot restart, or an earlier failed message is holding later ones. Resume a paused Queue first; start a stopped Crew in its settings. For an account hold, choose a usable account in the composer or sign in in desktop account settings. Fix a restart failure before starting a new session.
+
+When shown, the retry time is the next automatic attempt while delivery is enabled. A cause marked **whole Crew** may belong to another session; inspect Crew settings. For a blocking failed item, open the Queue and choose **Retry delivery** or **Mark as handled without resending** after checking the conversation. Unconfirmed delivery is never automatically resent.
 
 ## Related pages
 

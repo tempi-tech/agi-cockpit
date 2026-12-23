@@ -4,13 +4,13 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
 ## Terms of Use agreement on each computer
 
-From v5.0.0, a person must read and agree to the required Terms of Use for each PC before normal operation starts. This release bundles the November 26, 2026 revision. First-time installations require agreement in the PC's main window. Until agreement is saved, tasks, terminals, Crews, Autorun, Hooks, Fleet, and normal Remote Access stay stopped. The CLI can only read status with `cockpit terms status`; it cannot agree, withdraw, reset, or bypass the agreement.
+From v5.0.0, a person must read and agree to the required Terms of Use for each PC before normal operation starts. This release bundles the November 26, 2026 revision. First-time desktop installations require agreement in the PC's main window; Linux headless setup uses the limited local setup page described below. Until agreement is saved, tasks, terminals, Crews, Autorun, Hooks, Fleet, and normal Remote Access stay stopped. The CLI can only read status with `cockpit terms status`; it cannot agree, withdraw, reset, or bypass the agreement.
 
 Remote agreement is available only when the PC has accepted an older version, is waiting for a new version (`new_version`), and previously had Remote Access enabled. Only an already paired device signed in as the owner can explicitly accept the displayed required version through the PWA. The temporary listener uses the saved scope, port and HTTPS settings, with the existing credential and revocation checks. It serves the consent page, status, and Japanese and English terms; it does not allow normal APIs, WebSockets, new pairing or sign-in. Connect is not supported. If owner verification or the saved connection settings are unavailable, use the PC's screen. Agreement on either screen closes this listener before normal startup and PWA reconnection.
 
@@ -20,9 +20,13 @@ Links in the consent text open in the system browser. A contact-only correction 
 
 ## Limited Linux setup and the machine key
 
-The limited Linux setup page in 5.2.2 lets a person accept the bundled terms and authorize a device code through a loopback page; it does not enable normal headless tasks or Crews. Its setup URL expires after 30 minutes and grants setup access, so protect its fragment and use a trusted SSH tunnel for remote access. This is separate from a Remote Access client accepting terms for a desktop host. See [Initial setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup).
+In 5.7.0, the limited Linux setup page lets a person accept the bundled terms, create the machine key, and authorize a device code through a loopback page. Close setup before starting normal headless tasks and Crews with `--headless`; an active AGI Lab membership is required. Headless Remote Access permits only Tailscale HTTPS, with a token required even for requests from the same machine. Its setup URL expires after 30 minutes and grants setup access, so protect its fragment and use a trusted SSH tunnel for remote access. This is separate from a Remote Access client accepting terms for a desktop host. See [Initial setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup).
 
 Linux machine-key storage protects encrypted Cockpit credentials with a key readable only by the owning OS user. It does not protect them from that user or root. Keep the key separate from backups of encrypted credentials. A missing or damaged key causes an error rather than silent replacement. Existing keyring credentials migrate only after a successful read and a verified encrypted write; pending deletion stays blocked if the original keyring cannot confirm deletion. This is distinct from the additional Codex account storage described below.
+
+## Moving a Crew
+
+A move requires both devices to verify the same AGI Lab member account and registered device keys, as well as the same Tailscale owner and HTTPS Remote Access. Chat credentials travel directly between them over authenticated TLS, outside AGI Backend. Agent sign-ins and conversation history do not move. The stopped source is retained, and a committed handoff cannot be cancelled or moved back to a previous device. Do not rotate sign-in/device keys during a move. Follow [the move procedure](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple#move-a-crew-to-another-computer) for prerequisites, recovery, and the 30-day source retention rule.
 
 ## What stays local
 

@@ -4,7 +4,7 @@
 
 複数のエージェントアカウントを分離して登録し、Auto、固定アカウント、実行中の切り替え、利用上限からの復旧を使う方法です。
 
-> AGI Cockpit 5.5.0で2026-12-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
+> AGI Cockpit 5.7.0で2026-12-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/accounts)
 
 AGI Cockpitのアカウントプロファイルは、同じエージェントプロバイダーへ複数のログインを分離して登録し、タスク、自動実行、Fleetごとに使い分ける機能です。Claude、Codex、Antigravity、Cursor、Qoder、Grok Buildに対応します。
 
@@ -232,3 +232,7 @@ CLIは`account_in_use`と`details.tasks`（ID・名前）を返します。未�
 設定の「ハーネス」→「共通設定」の「利用の上限が戻ったら自動で続ける」は初期状態でオンです。利用できる量が戻ると、止まったターンを同じエージェントとアカウントで1回だけ続けます。順番待ちのメッセージを先に送ります。再び上限に達した場合は、Cockpitを再起動しても、新しいメッセージを送るまで自動で続けません。オフにすると手動で続けられます。通常のキュー配信は続きます。
 
 承認待ち、未回答のAsk、一時停止したキュー、停止したクルー、契約プランの制限は、この設定では再開しません。CLIでは`cockpit settings get agents.usageLimitAutoResumeEnabled`で読み、`cockpit settings set agents.usageLimitAutoResumeEnabled false`でオフにできます。
+
+## AGIラボのアカウントを確認する
+
+アカウントのメニューに「AGIラボ会員」「無料のアカウント」、または会員資格を確認できなかった状態を表示します。確認できないことは、無料アカウントという意味ではありません。これはCockpitの会員資格であり、ClaudeやCodexなどのAIアカウントのプランや残り使用量とは別です。

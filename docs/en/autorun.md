@@ -4,7 +4,7 @@
 
 Learn how Autorun starts a new task or sends an instruction to an existing task or Crew from a one-time, interval, or cron schedule.
 
-> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
 
 Autorun starts a new task or sends an instruction to an existing task or Crew at a specified time, interval, or cron schedule. It does not coordinate several agents inside one run. It is an independent way to start or continue the same kind of work when it is needed.
 
@@ -85,7 +85,9 @@ cockpit autorun create --name "Morning review" --instruction "Review today's wor
 
 `--target-crew` accepts a Crew ID or name and cannot be combined with `--target-task`. Add `--target-crew-session <session>` to deliver to a specific active subsession of that Crew (omitting it or passing `main` delivers to the Crew's main session). A Crew's internal task cannot be an existing-task target. If the Crew is removed, the Autorun is disabled and marked `target-crew-unavailable`; if a targeted subsession is archived or deleted, the Autorun is disabled and marked `target-crew-session-unavailable` instead of delivering to another session. Select an existing Crew or active session (or `main`) before enabling it again. `cockpit autorun get` exposes `executionTarget`, `targetCrewId`, and `targetCrewSessionId`.
 
-An Autorun created or changed by a Crew or its child task retains that provenance. Its requests to a Crew are task messages rather than owner requests, and tasks it creates inherit the creating Crew's limits. Removing the creating Crew disables it with `creator-crew-unavailable`; owner re-enablement clears that provenance. See the [Autorun reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/autorun).
+An Autorun created by a Crew or its child task retains that provenance. When created during an authenticated owner-request turn, it carries the owner-request mark and its runs count as the owner's requests. Without that mark, its requests to a Crew are task messages and created tasks retain the creating Crew's limits. A non-owner-request update removes the mark; later owner edits do not add it. Removing the creating Crew disables it with `creator-crew-unavailable`; owner re-enablement clears that provenance. See the [Autorun reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/autorun).
+
+For a Crew target created by a Crew, Desktop and the PWA show **Arrives as the owner's request** or **Arrives as made by the Crew**. To obtain owner-request delivery for an unmarked schedule, create it again yourself or ask the Crew to create it again in your request turn. Editing its text does not grant owner authority.
 
 ### Link a check-in to a Mission
 

@@ -4,7 +4,7 @@
 
 Windows、macOS、Linuxに合う配布形式を選び、AGI Cockpitをインストールして初回セットアップを開くまでの手順です。
 
-> AGI Cockpit 5.0.0で2026-11-26に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/getting-started)
+> AGI Cockpit 5.7.0で2026-12-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/getting-started)
 
 この手順では、利用するOSに合うAGI Cockpitをインストールし、初回セットアップが表示されるところまで進めます。
 
@@ -31,6 +31,8 @@ Microsoft StoreでAGI Cockpitを開き、「インストール」を選びます
 ### Linux
 
 AppImageは実行可能にして起動します。`.deb`は利用しているパッケージインストーラーでインストールし、アプリ一覧から起動します。
+
+画面のないLinuxでは、以下のDesktopの初回起動手順の代わりに[ヘッドレスセットアップ](https://agi-labo.com/tools/cockpit/docs/initial-setup)へ進みます。このモードには有効なAGIラボ会員資格が必要です。
 
 ## 3. 初回起動を確認する
 

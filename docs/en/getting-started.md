@@ -4,7 +4,7 @@
 
 Choose the right package for Windows, macOS, or Linux, install AGI Cockpit, and open the first-run setup flow.
 
-> Verified with AGI Cockpit 5.0.0 on 2026-11-26. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/getting-started)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/getting-started)
 
 This guide installs the AGI Cockpit package for your operating system and takes you to the first-run setup flow.
 
@@ -31,6 +31,8 @@ Open the `.dmg`, move AGI Cockpit to Applications, then launch AGI Cockpit from 
 ### Linux
 
 Make the AppImage executable and launch it, or install the `.deb` with your package installer and launch AGI Cockpit from the app list.
+
+For a Linux machine without a display, follow [Linux headless setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup#linux-without-a-desktop) instead of the desktop first-launch steps below. This mode requires an active AGI Lab membership.
 
 ## 3. Confirm the first launch
 

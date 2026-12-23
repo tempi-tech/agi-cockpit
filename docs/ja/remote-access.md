@@ -4,7 +4,7 @@
 
 Cockpit Connect、またはTailscaleとHTTPSで、外出先のブラウザーからAGI Cockpitへ接続する手順です。
 
-> AGI Cockpit 5.6.0で2026-12-22に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.7.0で2026-12-23に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
 リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。Cockpit ConnectならTailscaleなしで接続できます。TailscaleとHTTPSを使う方法も選べます。
 
@@ -25,6 +25,8 @@ Cockpitを実行しているコンピューターが接続先になり、ブラ�
 AGIラボからサインアウトした場合、サインインの期限が切れた場合、または会員資格が無効になった場合は、リモートアクセスを一時停止します。接続は終了しますが、接続範囲、ポート、HTTPSなどの設定は保持します。AGIラボのサインインで作った接続は、PCのサインアウト、サインインの期限切れ・失効で取り消されます。以前のペアリングコードで作った接続は有効なままです。再サインイン後に会員資格を確認できると、保存した設定で自動再開します。「オフ」にした場合は自動再開しません。再開時にポートの競合などが起きると一時停止のままになるため、Desktopのリモートアクセス画面で状態を確認してください。
 
 Tailscale限定では、サーバーが動いていても、Tailscaleが未接続または状態を確認できないとDesktopのリモートアクセスボタンに警告を表示します。ツールチップで未接続と未確認を区別します。警告を選ぶとリモートアクセス内のTailscaleの案内を開き、サーバーはオフにしません。リモート接続を利用する前にTailscaleを復旧するか、状態確認を再試行してください。
+
+Tailscaleが停止中にConnectだけでRemote Accessが始まった場合は、Tailscaleからこのコンピューターへ接続できないと表示します。5.7.0からは、後からTailscaleがつながると自動でTailscaleからの接続も受け付けます。ヘッドレスLinuxではTailscaleのHTTPSが必要で、Connectは使えません。[Linuxのセットアップ](https://agi-labo.com/tools/cockpit/docs/initial-setup)を参照してください。
 
 ## Cockpit Connectで接続する
 

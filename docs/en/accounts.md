@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -230,3 +230,7 @@ See [Agents and models](https://agi-labo.com/en/tools/cockpit/docs/agents-and-mo
 **Settings → Harnesses → Common → Continue when usage becomes available** is on by default. When usage becomes available again, Cockpit continues a stopped turn once with the same agent and account. Queued messages go first. If it hits the limit again, it waits for a new message, even after restarting Cockpit. Turn the setting off to continue manually; normal queue delivery remains enabled.
 
 This does not resume approval waits, pending Asks, paused queues, stopped Crews, or subscription plan restrictions. Read or change it with `cockpit settings get agents.usageLimitAutoResumeEnabled` and `cockpit settings set agents.usageLimitAutoResumeEnabled false`.
+
+## Check your AGI Lab account
+
+The account menu shows **AGI Lab member**, **Free account**, or **Couldn't check membership**. The last state means verification was unavailable, not that the account is free. This is your Cockpit membership; it does not describe the plans or remaining usage of Claude, Codex, or other AI accounts.

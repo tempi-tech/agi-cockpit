@@ -4,7 +4,7 @@
 
 Learn where AGI Cockpit runs AI agents and how the task list and task details connect human decisions with result review.
 
-> Verified with AGI Cockpit 4.137.0 on 2026-11-19. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
+> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
 
 AGI Cockpit is a desktop app for handing work to multiple AI agents and supervising their progress, requests for decisions, and results in one place. Creating a task, reviewing its result, sending follow-up instructions, and completing it all stay within the same unit of work.
 
@@ -172,3 +172,7 @@ A lock on a feature means that feature requires an active AGI Lab membership. Au
 ## Next step
 
 Continue through [Install AGI Cockpit](https://agi-labo.com/en/tools/cockpit/docs/getting-started), [Initial setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup), and [Your first task](https://agi-labo.com/en/tools/cockpit/docs/first-task).
+
+## Run on an always-on Linux machine
+
+From 5.7.0, headless mode runs tasks and Crews without a display on Linux. It requires an active AGI Lab membership. Prepare the machine with `cockpit setup headless`, then run Cockpit with `--headless` or install its systemd user service. See [Linux setup](https://agi-labo.com/en/tools/cockpit/docs/initial-setup#linux-without-a-desktop) for setup, remote access, and limits. To move an existing Crew there, follow [Move a Crew](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple#move-a-crew-to-another-computer).
