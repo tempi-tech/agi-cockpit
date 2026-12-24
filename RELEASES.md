@@ -4,6 +4,43 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.1 — 2026-12-24
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, improvement, improvement, improvement, improvement, fix, fix, fix, fix, fix, fix, fix -->
+
+- Improved the left panel by stacking New, Search, Ask, and Autorun tasks at the top. Search now opens the same screen as ⌘K, including your recent searches.
+- Improved the task list filter so that you can show a Crew's child tasks.
+- Improved the changed-file list, the skill and attachment side panels, and side-by-side terminals so that you can drag to resize them.
+- Improved Crew settings by removing the parent Crew setting.
+- Improved full access for Antigravity so that every permission request is allowed automatically.
+- Fixed the app freezing for 10 to 30 seconds when creating a task with many tasks in the list.
+- Fixed long-used conversations taking a long time to load each time you open them.
+- Fixed Codex tasks staying in the working state after their subagents finished.
+- Fixed terminal Claude tasks not starting because of Claude Code's new folder trust prompt.
+- Fixed Crews failing to search past Discord messages without choosing a place.
+- Fixed the Ask window slowly growing wider on Windows.
+- Fixed deleted conversations sometimes leaving old records that appeared again.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- 左のパネルの上に、新規作成・検索・Ask・自動実行タスクを縦に並べ、検索を ⌘K と同じ画面にまとめました。最近の検索も、その画面に表示します。
+- 左の一覧の絞り込みから、Crew の子タスクを表示できるようになりました。
+- 変更ファイルの一覧・skill や添付の右パネル・並べたターミナルの幅を、ドラッグで変えられるようになりました。
+- Crew の「親クルー」の設定をなくしました。
+- Antigravity のフルアクセスで、すべての操作の許可を自動で通すようになりました。
+- タスクが多い時に、新しいタスクを作ると画面が 10〜30 秒固まる不具合を修正しました。
+- 長く使った会話を開くたびに、「読み込み中」が長く続く不具合を修正しました。
+- Codex の子エージェントが終わっても、タスクが「作業中」のまま残る不具合を修正しました。
+- Claude Code の新しいフォルダの確認で、ターミナルの Claude のタスクが始まらない不具合を修正しました。
+- Crew が Discord の過去の発言を、場所を絞らずに検索すると失敗する不具合を修正しました。
+- Windows で、Ask の窓が少しずつ横に広がり続ける不具合を修正しました。
+- 会話を消しても、過去の記録が残ってまた表示されることがある不具合を修正しました。
+
+</details>
+
 ## v5.7.0 — 2026-12-23
 
 **Type:** minor · **Platforms:** macOS, Linux
