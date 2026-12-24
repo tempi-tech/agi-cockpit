@@ -12,7 +12,7 @@ Crews and their child tasks run as the same OS user as the owner. In general, an
 
 ## Operations requested by the owner
 
-In an owner-request turn, a Crew may act on itself, its children, and other Crews once Cockpit has verified the request as the owner’s. Loosening approval mode, widening people or places, changing connections, accounts or owners, and removing a Crew proceed without a settings-confirmation Ask. Per-action validation and secure secret input still apply. The target Crew’s conversation records who changed what.
+In an owner-request turn, a Crew may act on itself and other Crews once Cockpit has verified the request as the owner’s. Loosening approval mode, widening people or places, changing connections, accounts or owners, and removing a Crew proceed without a settings-confirmation Ask. Per-action validation and secure secret input still apply. The target Crew’s conversation records who changed what.
 
 Cockpit carries its owner-request mark into child tasks, descendants, Autoruns and Fleet nodes. Message text cannot grant the mark. Mixed input uses the weakest authority in the turn. A non-owner-request send to a child or an update to an Autorun removes the mark; later owner actions do not restore it. Ordinary notices, periodic checks and self-started work have no such authority.
 
@@ -44,7 +44,7 @@ Crews and child tasks are stopped from accidentally doing the following through 
 | --- | --- |
 | A Crew or child task answering its own approval | Verified owner-request turns and children carrying their mark are exceptions |
 | A child task changing the Crew's settings or the people who may talk to it | A child carrying the owner-request mark may make changes; an unmarked child can make requests to the Crew |
-| A Crew changing Crews other than itself and the Crews under it. A Crew deleting a Crew | Verified owner-request turns may do these. See [Multiple Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple) |
+| A Crew changing Crews other than itself. A Crew deleting a Crew | Verified owner-request turns may do these. See [Multiple Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple) |
 | Making the approval mode less cautious, or greatly widening who may talk to it | Waits for approval for an allowed person’s request; applies directly for an owner request |
 | Giving a child task a less cautious approval mode than the Crew | See [Approval modes and permissions](https://agi-labo.com/en/tools/cockpit/docs/crew-approval) |
 | Reading DMs with other people, or outside the place it replies, in a turn not started by the owner | Only the Crew's own messages are returned; a link to someone else's message is refused with `history_not_allowed` |

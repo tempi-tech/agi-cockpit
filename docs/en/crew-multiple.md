@@ -117,11 +117,9 @@ If the owner asks, a Crew can create a new Crew. Ask in the Cockpit conversation
 
 - "Create a Crew to take on the accounting work"
 
-The created Crew is **under** the Crew that created it. The parent's name appears in **Parent Crew** in the settings of the Crew under it. Only the owner can change or remove the parent.
-
 ### Letting a Crew manage Crew settings
 
-In a verified owner-request turn, a Crew can change other Crews, whether or not they are under it. This includes names, models, instructions, starting and stopping, approval mode, people and places, connections, accounts, owners, parent relationships and removal. Loosening approval mode or widening access proceeds without a settings-confirmation Ask. Per-action checks, such as preventing parent cycles, still apply.
+In a verified owner-request turn, a Crew can change other Crews. This includes names, models, instructions, starting and stopping, approval mode, people and places, connections, accounts, owners and removal. Loosening approval mode or widening access proceeds without a settings-confirmation Ask. Per-action checks, such as whether an account is available, still apply.
 
 - "Change the accounting Crew's model"
 - "Add the month-end steps to the accounting Crew's CREW.md"
