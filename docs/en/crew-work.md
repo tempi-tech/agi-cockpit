@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -153,7 +153,7 @@ The Crew hands time-consuming work to child tasks. The Crew decides how to hand 
 - "Hand this to a child task"
 - "Do this in a Codex child task"
 
-Handed-off tasks appear in the Crew's conversation. **Open** takes you to that task. They are hidden from the ordinary task list unless pinned or found through search; use the Crew's **Child tasks** panel to inspect them.
+Handed-off tasks appear in the Crew's conversation. **Open** takes you to that task. The task list hides them by default. Turn on **Show Crew child tasks** in the filter to list them under the Crew; even with it off, pinned tasks and search matches appear. You can also inspect them in the Crew's **Child tasks** panel.
 
 **Child tasks do not see the Crew's conversation.** The Crew writes the information they need into the request, including the instruction to use `cockpit ask` when they need a decision from the parent Crew, rather than burying a question in a result report.
 

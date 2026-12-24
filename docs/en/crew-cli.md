@@ -113,7 +113,8 @@ cockpit crew search <crew> --author discord:123 --place <place-id> --limit 50
 - Searching server messages needs Message Content Intent on the Crew's app and the **Read Message History** permission
 - DMs are searched only when named with `--place`. In a DM, up to 500 messages are read, newest first
 - The read scope is the same as `history`. In a turn that is not the owner's request, only readable places and the DM with the person who asked are searched. Searching never widens what the Crew can read
-- When the result has `partial: true`, the search did not finish. Zero results do not mean the message never existed. In a DM, search again with an earlier period
+- In a turn that is not the owner's request, a search without a place answers within about 50 seconds. If time runs out, or Discord limits or fails a later request, it returns the messages found so far with `partial: true`. Archived threads the Crew has not joined are not searched
+- When the result has `partial: true`, the search did not finish. Zero results do not mean the message never existed. In a DM, search again with an earlier period; in a server, narrow the search with `--place` or dates
 - Only matching messages are returned. Read the surrounding conversation with `history --link`
 
 ## Missions

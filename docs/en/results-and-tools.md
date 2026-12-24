@@ -4,7 +4,7 @@
 
 Reopen presented diffs, files, HTML Surfaces, and browser tabs from compact conversation lists, then safely review terminals, logs, and other task results.
 
-> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/results-and-tools)
+> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/results-and-tools)
 
 From the same task, you can inspect more than its conversation: changed code, files, reports, and running processes. This page covers shared result-review surfaces. Use [cockpit browser](https://agi-labo.com/en/tools/cockpit/docs/browser) for web operation and [App Surface](https://agi-labo.com/en/tools/cockpit/docs/app-surface) for a connected mobile screen.
 
@@ -15,6 +15,8 @@ The right side panel in task details opens supporting information and interactiv
 The Desktop Ask tab lists every Ask waiting for an answer on this device, not only Asks from the selected task. Open it from its count badge to review, answer, or close an Ask with the same content as the dedicated Ask window. The tab remains available when Ask windows are disabled under **Settings → Notifications**. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for details.
 
 Check the panel type and target path before acting. Closing the panel does not stop the task or its browser session. The panel remembers its width, and narrow layouts make long content and tables horizontally scrollable.
+
+On Desktop, you can also drag the divider to resize the changed-file list in a diff, the right panel for a skill or attachment opened from the conversation or message box, and side terminals placed side by side. Focus the divider and use the Left and Right arrow keys for small steps, hold Shift for larger ones, or press Home and End for the minimum and maximum widths. The width is saved and used the next time you open it.
 
 In the PWA, **Task panel** in task details provides context-dependent tabs for child tasks, HTML Surface, an image opened from the conversation, file preview, diff, Cockpit Browser, App Surface, side terminal, skills, Fleet, Creative Studio artifacts, and Talk Room. On a narrow screen it opens as a bottom sheet with previous and next controls, a horizontally scrolling tab row, and approximately half-height and full-height states. On a wide screen the panel sits beside the chat; a wider layout can also keep the task navigator visible. Changing width or orientation preserves the selected tab, target, drafts, and scroll positions for the task while the presentation switches. Closing the panel unsubscribes the view without terminating its terminal or browser. Crew tasks also offer a **Crew home** explorer tab on Desktop and the PWA; see [Home and memory](https://agi-labo.com/en/tools/cockpit/docs/crew-home). The PWA also provides project explorer, background logs, Ask, and Crew settings tabs when applicable. The attachment list is not a tab in this PWA panel.
 

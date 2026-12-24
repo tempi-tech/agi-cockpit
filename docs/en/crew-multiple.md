@@ -4,7 +4,7 @@
 
 Learn the limit on how many Crews you can have, how to split them, how Crews talk to each other, Crews a Crew creates, mentions from tasks, and Crews on other computers.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
+> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
 
 You can split Crews by role. Crews can talk to each other both inside Cockpit and in chat.
 
@@ -151,8 +151,8 @@ You ask the same way. Say, "Tell the Crew on the studio computer about this."
 In the source Crew's settings, use **Move to another device**, or run `cockpit crew move <crew> --list` and `cockpit crew move <crew> --to <device>`. Both computers need HTTPS Remote Access, the same Tailscale owner, an active membership in the same AGI Lab account, and registered device keys. A device signed in since before 5.7.0 needs one sign-out and sign-in before its first move. Do not sign out during a move: replacing its device key prevents recovery with the recorded keys.
 
 1. Prepare the agent and account on the destination, including each session's selections. Agent sign-ins do not move.
-2. Stop the Crew and its chat connections, disable all its Autoruns, and let child tasks and memory tidy finish. Resolve every Queue item, Ask, and secret request. Crews with Missions, including ended Missions, cannot move. Only Discord, Slack, and Chatwork connections can move; Google Chat, LINE, and LINE WORKS cannot.
-3. Choose the destination and start the move. Do not edit the home meanwhile. The home and Git data, settings, shared notes, memory tidy frequency, chat credentials, Autoruns and their run history, and session model/account/effort selections move directly over authenticated TLS. Chat credentials do not pass through AGI Backend. Conversation history and child tasks stay on the source; chat messages during the move are not carried over. External paths and working copies need preparation on the destination.
+2. Stop the Crew and its chat connections, disable all its Autoruns, and let child tasks and memory tidy finish. Resolve every Queue item, Ask, and secret request. Crews with Missions, including ended Missions, cannot move. Neither can a Crew that works in a folder outside its home, such as a project; first set **Works in** in its settings back to the Crew's home. Only Discord, Slack, and Chatwork connections can move; Google Chat, LINE, and LINE WORKS cannot.
+3. Choose the destination and start the move. Do not edit the home meanwhile. The home and Git data, settings, shared notes, memory tidy frequency, chat credentials, Autoruns and their run history, and session model/account/effort selections move directly over authenticated TLS. Chat credentials do not pass through AGI Backend. Conversation history and child tasks stay on the source; chat messages during the move are not carried over. Files outside the home, such as project folders, do not move.
 4. Wait for `moved` on the source and `active` on the destination. Start the Crew and enable its Autoruns yourself on the destination; they arrive stopped.
 
 A move is one way: the Crew cannot return to a computer it has already been on. An accepted start is only a background job. If interrupted, use **Check status** (`--check`) and **Resume the handoff** (repeat the same `--to`). Before the handoff is committed, **Cancel receiving (keep source stopped)** (`--cancel`) can release the source only after the destination confirms it did not accept the Crew. It cannot undo a committed handoff. While verification is incomplete, keep both copies and follow the displayed reason. The source copy cannot start and is never deleted automatically. After 30 days, removal requires the destination to confirm it still has the Crew.

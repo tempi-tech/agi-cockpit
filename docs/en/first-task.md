@@ -12,7 +12,7 @@ If initial setup created an Assistant Crew, its conversation is open when setup 
 
 ## 1. Create a new task
 
-1. Select **Create new** (+) at the top left of the window, above the task list.
+1. Select **Create new** (+) at the top of the left panel.
 2. **Workspace** starts with **No project**. To inspect existing files, select a project containing them or add their folder through **Create project**. If the project contains several folders, select the working folder for this task.
 3. Select an AI agent.
 4. For supported agents, use **Mode** to choose **Native UI** or **Terminal**.

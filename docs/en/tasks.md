@@ -4,7 +4,7 @@
 
 Understand projects, task grouping and movement, the task list, Overview, search, states, completion, and deletion.
 
-> Verified with AGI Cockpit 5.4.7 on 2026-12-16. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
+> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/tasks)
 
 The task list is where you choose which piece of work to inspect next. Use [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details) for its conversation and follow-up input.
 
@@ -13,6 +13,8 @@ The task list is where you choose which piece of work to inspect next. Use [Task
 Desktop places the task list, the selected task's work area, and a contextual panel side by side. The task list can be resized or collapsed, and closing the panel gives the work area more room.
 
 The task-list toggle stays in the same position in the Desktop header whether the list is open or collapsed. When collapsed, hover over that button to preview the list. Moving over the rest of the collapsed strip does not open it. The preview stays open while the pointer is inside the list and closes when the pointer leaves; click the toggle to keep the list open.
+
+The top of the left panel stacks **Create new**, **Search**, **Ask**, and **Autorun tasks**. **Ask** shows how many Asks are unanswered, and **Autorun tasks** shows how many are enabled. Use the **Tasks** heading below them to sort, filter, or open the Overview. By default, Command/Ctrl+T also opens **Create new**.
 
 | Area | Primary role |
 | --- | --- |
@@ -28,7 +30,7 @@ The Desktop sidebar also shows pinned projects with no tasks. Empty projects are
 
 Choose **Ask** in the task list to open pending Asks across all tasks. Hover over a task or Crew session row to inspect and answer its questions in place. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for search, filters, and expanding or collapsing the list together.
 
-The hover question card is on by default. In **Settings → Display**, turn off **Show question cards when hovering over the task list** to hide it, or run `cockpit settings set appearance.showTaskListAskOnHover false`. This also applies to nested tasks and Crew session rows. Crew session-list previews, Ask marks, notifications, and the Ask screen remain available.
+The hover question card is on by default. In **Settings → Display**, turn off **Show question cards when hovering over the agent list** to hide it, or run `cockpit settings set appearance.showTaskListAskOnHover false`. This also applies to nested tasks and Crew session rows. Crew session-list previews, Ask marks, notifications, and the Ask screen remain available.
 
 ### Open and operate tasks on another PC
 
@@ -36,9 +38,9 @@ The **Device** filter in the Desktop task list shows only **This device** by def
 
 Remote rows show the task name, instruction preview, state, pending Ask, agent, working folder, and time, and follow the current search, sort order, and agent filter. Select a row to open that device's PWA task detail in the Desktop work area. Confirm the displayed device name before reading the conversation, sending a message, answering an Ask, or stopping or completing the task. The remote row itself has no action menu.
 
-Tasks under each remote device are always grouped by that device's project, falling back to their folder when no project is supplied. Active Crew children appear under their Crew when searching; completed tasks remain in the device's single **Completed** section. Collapsing a remote group is temporary. Older devices that cannot share Crews show an update notice; update Cockpit on that device to include them.
+Tasks under each remote device are always grouped by that device's project, falling back to their folder when no project is supplied. Active Crew children appear under their Crew when searching or when **Show Crew child tasks** is on; completed tasks remain in the device's single **Completed** section. Collapsing a remote group is temporary. Older devices that cannot share Crews show an update notice; update Cockpit on that device to include them.
 
-Remote lists also include Crews; their active child tasks are hidden until you search. Crew rows show their avatar and state; hover for chat-connection status and the number of running child tasks. An unanswered Ask in a child also marks its Crew. The **Type** filter applies to remote rows too, and matching child tasks appear beneath their parent while searching, with **Show more** and **Collapse** when needed.
+Remote lists also include Crews. Crew rows show their avatar and state; hover for chat-connection status and the number of running child tasks. An unanswered Ask in a child also marks its Crew. The **Type** filter applies to remote rows too, and child tasks shown beneath their parent offer **Show more** and **Collapse** when needed.
 
 An open remote task follows navigation to another task on the same device and Desktop Back and Forward history. If synchronization drops briefly, Cockpit keeps the loaded view for a short reconnection period before replacing it with the offline state. Separate states and recovery actions identify an offline or missing device, a removed task, and an unresponsive destination. A device that rejects the connection because it runs an older version or has a different Tailscale owner is shown as unavailable.
 
@@ -48,9 +50,11 @@ Switch back to **This device** to close an open remote task, stop discovering an
 
 On Desktop or in the PWA task list, open **Filter** and choose **Type → All**, **Crews**, **Tasks**, or **Fleet**. Under **Agent**, select several agents together; a row matches any selected agent. Combine the type and agent choices with search. **Clear** resets the agent selection; **Clear filters** resets the type and agent filters.
 
-The PWA saves type and agent filters in that browser separately for each connected host and restores them after returning from task details or reloading. These choices do not sync to other devices.
+The list hides a Crew's child tasks by default. Turn on **Filter → Show Crew child tasks** to list them under their Crew. The option is available only when Type is **All**. It shows the child tasks the Crew handed off directly, not the tasks beneath them. On Desktop it also applies to active child tasks in the lists of other devices. You can also turn it on with `cockpit settings set taskList.showCrewChildTasks true`. **Clear filters** leaves this choice unchanged.
 
-With Type set to **All**, Crews appear inside their project when one is assigned. Their child and descendant tasks are hidden from the ordinary list by default. On this device, pin a child task to keep it visible, or search to find matching children. Active remote Crew children appear while searching. With **Crews**, only Crew rows appear; their child tasks and the Fleets they started are hidden, including on remote devices. **Tasks** shows tasks that belong to neither a Crew nor a Fleet, and **Fleet** shows only Fleet runs, including those a Crew started. With **Crews** or **Fleet**, child tasks stay hidden even beneath pinned rows. Older remote hosts that do not identify Fleet tasks show them under **Tasks** instead. Select the Crew to open its conversation and settings. Crew actions use its own menu, rather than the ordinary task completion and deletion workflow. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta).
+The PWA saves the type and agent filters and **Show Crew child tasks** in that browser separately for each connected host and restores them after returning from task details or reloading. These choices do not sync to other devices.
+
+With Type set to **All**, Crews appear inside their project when one is assigned. Even with **Show Crew child tasks** off, you can pin a child task on this device to keep it visible, or search to find matching children. Active remote Crew children appear while searching. With **Crews**, only Crew rows appear; their child tasks and the Fleets they started are hidden, including on remote devices. **Tasks** shows tasks that belong to neither a Crew nor a Fleet, and **Fleet** shows only Fleet runs, including those a Crew started. With **Crews** or **Fleet**, child tasks stay hidden even beneath pinned rows. Older remote hosts that do not identify Fleet tasks show them under **Tasks** instead. Select the Crew to open its conversation and settings. Crew actions use its own menu, rather than the ordinary task completion and deletion workflow. See [Crews (beta)](https://agi-labo.com/en/tools/cockpit/docs#crews-beta).
 
 To inspect a Crew’s active child tasks, open its **Child tasks** tab in the right side panel. Selecting a child shows its details there. Crew settings remain available in their own tab; opening a Crew still selects its settings by default.
 

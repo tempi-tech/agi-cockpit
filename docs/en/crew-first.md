@@ -63,7 +63,7 @@ When you also want to talk with it from a chat, go on to [Connect a chat](https:
 
 ## Create one from the New Task screen
 
-1. Select **Create new** (+) at the top left of the window, above the task list.
+1. Select **Create new** (+) at the top of the left panel.
 2. At the top of the screen, choose **Crew** from **Task** and **Crew**. The first time you choose it, the **What is a Crew?** explanation opens; read it and press **Get started**.
 3. Press the place name in the heading "What kind of Crew should work in ...?" and choose where the Crew works. If you do not choose a project, it works in **Its own folder (no project)**.
 4. Enter a name in **Crew name (optional)**. Up to 32 characters. If you leave it empty, Cockpit creates the Crew with a temporary name and the Crew proposes a name.
@@ -85,7 +85,7 @@ Some points trip people up.
 - **With a file attached, you cannot create a Crew.** Remove the attachment, create the Crew, and pass files in the conversation afterward
 - **When you reach the limit on how many you can create, you cannot create one.** The screen shows the limit and how to become a member. Delete an existing Crew to create one again
 
-Pressing the **New Crew** button next to **Create new** opens the screen with **Crew** already chosen. Use this entry to create a Crew; the Crews page in Settings manages defaults and existing Crews and has no creation form.
+When no task is open, the **New Crew** button on that screen opens the creation screen with **Crew** already chosen. Create a Crew from this button or from **Create new**; the Crews page in Settings manages defaults and existing Crews and has no creation form.
 
 ## Describe its role
 

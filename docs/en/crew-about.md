@@ -22,7 +22,7 @@ If you do not have a Crew yet, start with [Create your first Crew](https://agi-l
 | [Master Agent](https://agi-labo.com/en/tools/cockpit/docs/master-agent) | Breaking a goal down and coordinating who does what and in what order | While the goal is being pursued |
 | Crew | Handing over a fixed role for the long run. You ask through conversation or chat | Keeps its role and memory, and continues across jobs |
 
-Crews appear in the task list. Child tasks a Crew creates sit under it.
+Crews appear in the task list. The list hides the child tasks a Crew creates by default. Turn on **Show Crew child tasks** in [the task list filter](https://agi-labo.com/en/tools/cockpit/docs/tasks#filter-tasks-and-crews) to list them under the Crew.
 
 ## What a Crew can do
 
