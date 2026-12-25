@@ -301,13 +301,30 @@ Cockpitは、クルーのサービスアカウント用に有効期間の短いC
 
 「LINE WORKS」のタブで「設定を始める」を押します。手順の初めに「LINE WORKS の管理者のアカウントが要ります。AGIラボの会員の機能です。15 分ほどで終わります。」と出ます。段は、アプリとBotの値、Callback URL、オーナーの3つです。
 
+### クルーにLINE WORKSの接続を頼む
+
+最初の段の「（クルーの名前） に頼む」を押すと、クルーが自分の内蔵ブラウザーでアプリとBotを作り、Callback URLの設定まで進めます。クルーの会話で、オーナーが「LINE WORKSにつないで」と頼んでも同じです。進み具合は会話で見られます。
+
+あなたがすることは、次の4つです。
+
+1. クルーが開いたDeveloper Consoleのタブで、LINE WORKSに管理者でサインインします。規約が出たら、読んで同意します。サインインの情報はクルーに渡しません
+2. アプリとBotを作る前に、クルーがAskで1回確かめるので、答えます
+3. 自分のLINE WORKSのアカウントから、Botとの1:1のトークにメッセージを1通送ります
+4. Cockpitで「はい、私です」を押します
+
+オーナーが管理者でない時は、管理者にアプリとBotを作ってもらい、下の手順で値を貼ります。すでにあるアプリの秘密鍵は、クルーが発行し直しません。鍵が発行済みのアプリを使う時や、画面から値を読めない時も、下の手順で進めます。
+
+値は、Cockpit本体がDeveloper Consoleのそのタブから読みます。値の扱いと、秘密鍵のファイルが残る場合は[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data#line-worksの値をクルーのブラウザーから読む)を見てください。
+
+自分で進める場合は、次の1から始めます。
+
 ### 1. クルーのアプリと「Bot」を作り、値を貼る
 
 ここはLINE WORKSの管理者が、LINE WORKSの画面でします。
 
 1. 「LINE WORKS Developer Console を開く」でDeveloper Consoleを開きます。「API › ClientApp」で「アプリの新規追加」を押し、クルー用のアプリを作ります。OAuth Scopesに`bot`と`user.read`を足し、Client IDとClient Secretを控えます。Service Accountを発行し、Private Key（`.key`ファイル）をダウンロードします
 2. Developer Consoleの「Bot」で「登録」を押し、Bot名・説明・主担当を入れます。複数人のトークルームで使うなら、「Botポリシー」で「トークルームへの招待」を許可します。Callback URLは次の段でCockpitが示すので、いまはOffのままにします。保存したら、Bot IDとBot Secretを控えます
-3. 「LINE WORKS 管理者画面を開く」で管理者画面を開き、「サービス › Bot」で「Bot追加」を押して、Botを会社に追加します。「使用権限」で、Botと話せる人を選びます
+3. 「LINE WORKS 管理者画面を開く」で管理者画面を開き、「サービス › Bot」で「Bot追加」を押して、Botを会社に追加します。「使用権限」で、Botと話せる人を選びます。続けて、追加したBotの「修正」で「公開設定」を「公開」にします。非公開のままでは、メンバーがBotに話しかけられません
 4. Cockpitに戻り、「Client ID」「Client Secret」「Service Account」「秘密鍵（Private Key）」「Bot ID」「Bot Secret」の6つの欄に入れます。秘密鍵は、BEGINとENDの行を含めて丸ごと貼るか、「鍵のファイルを選ぶ」で`.key`ファイルを選びます。「確かめる」を押します
 
 正しければ「（名前） として確認できました」と出て、次の段に進みます。値は、このパソコンの安全な保管場所にしまいます。アクセストークンはCockpitがService AccountでLINE WORKSから取り、切れる前に自分で取り直すので、クルーのためにサインインする人は要りません。
@@ -373,7 +390,7 @@ Callback URLがほかのサービスのURLになっている時は、Cockpitが�
 ### LINE WORKSで気をつける点
 
 - **クルーごとに別のBotが要ります。** ほかのクルーが使っているBotは「この LINE WORKS の Bot は、ほかのクルーがもう使っています。」と断られます
-- **Callback URLは手で設定します。** CockpitはBotの設定を変えられないので、Developer Consoleで設定します
+- **自分でつなぐ時は、Callback URLを手で設定します。** クルーに頼んだ時は、クルーが自分の内蔵ブラウザーで設定します。Botに別のCallback URLが入っている時は、クルーは変えずにオーナーに確かめます。置き換える時は、オーナーがDeveloper Consoleで貼ります
 - LINE WORKSの接続を外すと、AGIラボの受け取り用のURLが消え、Callback URLは働かなくなります。アプリ・Service Account・Botは残るので、要らなければDeveloper ConsoleでCallback URLをOffにするか、Botを消してください
 - CockpitはBotの名前・画像・説明を変えません。Developer Consoleで変えてください
 
@@ -404,9 +421,9 @@ DMが届くと、Cockpitに「🔔 （名前） から DM が届きました。�
 | アプリを作り、トークンを出す | 人。クルーは手順を案内します |
 | トークンを渡す | 人。クルーが安全な入力欄を出し、人がそこに貼ります |
 | Slackの1行とコード | 人が、Cockpitの設定画面でします |
-| LINE WORKSのクルーのアプリとBotを作る | 会社のLINE WORKSの管理者が、Developer Consoleと管理者画面でします |
-| LINE WORKSの値を渡す | 人。クルーが6つの値の安全な入力欄を出し、人がそこに貼ります |
-| LINE WORKSのCallback URL | オーナーが、Cockpitが示すURLをDeveloper Consoleで設定します。クルーにはできません |
+| LINE WORKSのクルーのアプリとBotを作る | クルーが、自分の内蔵ブラウザーでします。サインインと作る前の確認は、管理者であるオーナーがします。オーナーが管理者でない時は、管理者が作ります |
+| LINE WORKSの値を渡す | Cockpitが、クルーのブラウザーのDeveloper Consoleから読みます。読めない時は、クルーが6つの値の安全な入力欄を出し、人がそこに貼ります |
+| LINE WORKSのCallback URL | クルーのブラウザーでつないだ時は、クルーが設定します。それ以外の時と、別のURLを置き換える時は、オーナーがCockpitの示すURLをDeveloper Consoleで設定します |
 | Chatworkのクルーのアカウントを作る | 人。登録の本人確認は、人にしかできません |
 | ChatworkのAPIトークンを渡す | 人。クルーが安全な入力欄を出し、人がそこに貼ります |
 | ChatworkのWebhook | オーナーが、Cockpitの設定画面でします。クルーにはできません |

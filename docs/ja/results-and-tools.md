@@ -4,7 +4,7 @@
 
 会話内のコンパクトな一覧から差分、ファイル、HTML Surface、ブラウザーを開き直し、ターミナルやログまで安全に確認する方法を説明します。
 
-> AGI Cockpit 5.7.1で2026-12-24に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/results-and-tools)
+> AGI Cockpit 5.7.2で2026-12-25に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/results-and-tools)
 
 タスクの会話だけでなく、変更されたコード、ファイル、レポート、実行中のプロセスを同じタスクから確認できます。このページでは成果確認に共通する面を整理します。Webページの操作は[cockpit browser](https://agi-labo.com/tools/cockpit/docs/browser)、接続したモバイル画面は[App Surface](https://agi-labo.com/tools/cockpit/docs/app-surface)で扱います。
 
@@ -118,7 +118,7 @@ CLIからサイドパネルとターミナルを扱う場合は[`cockpit side-pa
 
 ## 文脈依存のパネルを使う
 
-子タスクパネルは親タスクに属する子タスクの状態と報告を確認します。Desktopで一覧と詳細が横に並ぶときは、境界線をドラッグして一覧の幅を調整できます。境界線へフォーカスして左右の矢印キーでも調整でき、ダブルクリックすると既定の幅に戻ります。幅はこの端末で保存され、親タスク間で共通です。詳細の表示領域を残す範囲で調整でき、パネルが狭いときは境界線を表示せず一覧と詳細を切り替えて表示します。親子関係とreportの扱いは[タスク管理（CLI）](https://agi-labo.com/tools/cockpit/docs/task-management)を参照してください。Talk Roomパネルは参加者同士の共有会話を表示します。参加、通知、メンションは[Talk Rooms](https://agi-labo.com/tools/cockpit/docs/talk-rooms)を参照してください。
+子タスクパネルは親タスクに属する子タスクの状態と報告を確認します。Desktopで一覧と詳細が横に並ぶときは、境界線をドラッグして一覧の幅を調整できます。境界線へフォーカスして左右の矢印キーでも調整でき、ダブルクリックすると既定の幅に戻ります。幅はこの端末で保存され、親タスク間で共通です。詳細の表示領域を残す範囲で調整でき、パネルが狭いときは境界線を表示せず一覧と詳細を切り替えて表示します。ネイティブUIの子タスクの会話では、入力欄の上に選択中のモデルと推論レベルが出ます。Cockpitが確認できない値は表示しません。親子関係とreportの扱いは[タスク管理（CLI）](https://agi-labo.com/tools/cockpit/docs/task-management)を参照してください。Talk Roomパネルは参加者同士の共有会話を表示します。参加、通知、メンションは[Talk Rooms](https://agi-labo.com/tools/cockpit/docs/talk-rooms)を参照してください。
 
 CLIでは`cockpit settings get taskList.childTaskListWidthPx`で保存した幅を確認し、`cockpit settings set taskList.childTaskListWidthPx 240`で指定できます。`cockpit settings reset taskList.childTaskListWidthPx`で既定に戻します。保存値は150〜480pxの範囲に収まり、表示幅はパネルに合わせてさらに制限される場合があります。
 

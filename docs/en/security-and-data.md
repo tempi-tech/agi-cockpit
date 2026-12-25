@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.7.2 on 2026-12-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -372,6 +372,14 @@ Windows Store packages declare a firewall rule allowing inbound TCP traffic to t
 LINE connections require AGI Lab membership and a dedicated LINE Official Account. Cockpit stores the channel ID, channel secret, and access token in the OS secure store. AGI Lab also receives the channel secret to verify LINE's webhook signature; incoming messages are then encrypted for this computer. Replacing another service's webhook redirects this account's messages to the Crew, so confirm the replacement first. Disconnect restores the previous webhook unless it was changed in the meantime; an unconfirmed restoration leaves sending and receiving stopped for recovery.
 
 Sending a LINE image uploads it to AGI Lab, which serves it at an unguessable HTTPS address for 24 hours and then deletes it. Anyone holding that address can retrieve the image during that time. Cockpit strips image metadata such as EXIF location and camera details before uploading. LINE may keep its own copy after retrieval; the 24-hour expiry does not delete that copy. An image first opened after expiry may no longer load. If LINE rejects a send, Cockpit deletes the uploaded images immediately; sent or unconfirmed sends retain them until expiry. LINE connections send no Ask DMs or secret-input notices; use Cockpit to answer. See [LINE setup and limits](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#connect-to-line).
+
+## Read LINE WORKS values from the Crew's browser
+
+When you ask a Crew to connect LINE WORKS, Cockpit itself reads the app and bot values from the Developer Console tab open in the Crew's built-in browser. It reads them only in a turn verified as the owner's request, from a tab of that same task. As when [you paste them yourself](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#connect-to-line-works), Cockpit verifies the values and keeps them in this computer's secure storage. AGI Lab also receives the Bot Secret to verify LINE WORKS's signatures.
+
+The Crew gets back only the outcome and a code. When the Crew reads the page as text, the values and the Callback URL appear as `[hidden]`. Screenshots do not hide them, so the Crew is instructed not to capture pages that show the values.
+
+The private key's `.key` file is saved in your download folder. After connecting, Cockpit deletes the one file it read. If connecting fails, the file stays, so delete it once you have pasted the values by hand and no longer need it.
 
 ## Send feedback to AGI Lab
 

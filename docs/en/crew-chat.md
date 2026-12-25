@@ -301,13 +301,30 @@ Cockpit requests a short-lived, Chat-only Google token for the Crew's service ac
 
 In the **LINE WORKS** tab, press **Start setup**. At the start of the steps, "Needs a LINE WORKS administrator account. An AGI Lab member feature. Takes about 15 minutes." appears. There are three steps: the app and bot values, the Callback URL, and the owner.
 
+### Ask the Crew to set up LINE WORKS
+
+In the first step, press **Ask (Crew name) to connect**. The Crew makes the app and the bot in its own built-in browser and goes on to set the Callback URL. Asking "Connect yourself to LINE WORKS" as the owner in the Crew's conversation does the same. Follow along in the conversation.
+
+You do these four things:
+
+1. In the Developer Console tab the Crew opens, sign in to LINE WORKS as an administrator. If terms appear, read and accept them. The Crew never receives your sign-in
+2. Answer the one Ask the Crew sends before it makes the app and the bot
+3. From your own LINE WORKS account, send the bot one message in a 1:1 talk
+4. Press **Yes, it's me** in Cockpit
+
+If the owner is not an administrator, have an administrator make the app and the bot, and paste the values with the steps below. The Crew never reissues the private key of an existing app. Use the steps below too for an app whose key was already issued, or when the values cannot be read from the page.
+
+Cockpit itself reads the values from that Developer Console tab. For how the values are handled and when the private key file stays on your computer, see [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#read-line-works-values-from-the-crews-browser).
+
+To do it yourself, start from step 1 below.
+
 ### 1. Make the Crew's app and “Bot” and paste their values
 
 An administrator of your LINE WORKS does this part in LINE WORKS's screens.
 
 1. Open the Developer Console with **Open LINE WORKS Developer Console**. Under **API › ClientApp**, press **Add app** and make an app for the Crew. Add the OAuth scopes `bot` and `user.read`, and copy the **Client ID** and **Client Secret**. Issue a **Service Account** and download its **Private Key** (a `.key` file)
 2. In the Developer Console, under **Bot**, press **Register**. Enter the bot's name and description and choose its administrator. To use it in talk rooms with several people, allow inviting it to talk rooms under **Bot policy**. Leave **Callback URL** off for now; Cockpit gives the address in the next step. Save, then copy the **Bot ID** and **Bot Secret**
-3. Open the Admin console with **Open LINE WORKS Admin console**. Under **Service › Bot**, press **Add bot** and add the bot to your company. Under **Usage permission**, choose who can talk to it
+3. Open the Admin console with **Open LINE WORKS Admin console**. Under **Service › Bot**, press **Add bot** and add the bot to your company. Under **Usage permission**, choose who can talk to it. Then open the added bot's **Edit** and set **Public setting** to **Public**. While it is private, members cannot talk to it
 4. Go back to Cockpit and fill in the six fields: **Client ID**, **Client Secret**, **Service Account**, **Private key**, **Bot ID**, and **Bot Secret**. Paste the whole private key, including the BEGIN and END lines, or choose the `.key` file with **Choose the key file**. Press **Verify**
 
 If they are correct, "Verified as (name)" appears and you move to the next step. Cockpit keeps the values in this computer's secure storage and gets the access token from LINE WORKS with the Service Account itself, renewing it as needed, so nobody signs in for the Crew.
@@ -373,7 +390,7 @@ Stamps and other kinds of messages do not reach the Crew. Messages sent while Co
 ### Points to watch in LINE WORKS
 
 - **Each Crew needs its own bot.** A bot already used by another Crew is refused with "This LINE WORKS bot is already used by another Crew."
-- **The Callback URL is set by hand.** Cockpit cannot change the bot's settings; set it in the Developer Console
+- **When you connect it yourself, set the Callback URL by hand.** When you ask the Crew, it sets the URL in its own built-in browser. If the bot already has another Callback URL, the Crew leaves it as it is and asks the owner. To replace it, the owner pastes the address in the Developer Console
 - When you disconnect LINE WORKS, the receiving address at AGI Lab is deleted, and the Callback URL stops working. The app, Service Account, and bot stay; turn off the Callback URL or delete the bot in the Developer Console when you no longer need them
 - Cockpit does not change the bot's name, picture, or description. Change them in the Developer Console
 
@@ -404,9 +421,9 @@ You can also ask the Crew to "connect to Discord." However, a person still does 
 | Create the app and get the token | A person. The Crew walks them through it |
 | Hand over the token | A person. The Crew shows a secure input field, and the person pastes the token there |
 | The Slack line and code | A person, in Cockpit's settings screen |
-| Make the Crew's LINE WORKS app and bot | An administrator of the company's LINE WORKS, in the Developer Console and the Admin console |
-| Hand over the LINE WORKS values | A person. The Crew shows a secure input field with the six values, and the person pastes them there |
-| The LINE WORKS Callback URL | The owner sets the address Cockpit shows in the Developer Console. The Crew cannot do it |
+| Make the Crew's LINE WORKS app and bot | The Crew, in its own built-in browser. The owner, as an administrator, signs in and confirms before anything is made. If the owner is not an administrator, an administrator makes them |
+| Hand over the LINE WORKS values | Cockpit reads them from the Developer Console in the Crew's browser. If it cannot, the Crew shows a secure input field with the six values, and a person pastes them there |
+| The LINE WORKS Callback URL | The Crew sets it when it connected from its own browser. Otherwise, or to replace another address, the owner sets the address Cockpit shows in the Developer Console |
 | Make the Crew's Chatwork account | A person. Only a person can complete the identity checks when signing up |
 | Hand over the Chatwork API token | A person. The Crew shows a secure input field, and the person pastes the token there |
 | The Chatwork webhook | The owner, in Cockpit's settings screen. The Crew cannot do it |

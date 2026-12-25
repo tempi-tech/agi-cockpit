@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.7.2 on 2026-12-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -14,7 +14,9 @@ Before setup, complete the Terms of Use agreement in the main window on this PC.
 
 Setup checks Claude Code, Codex CLI, Grok Build, Antigravity CLI, Cursor CLI, Qoder CLI, and Muse Code (macOS/Linux). It shows whether each CLI is installed and, for some agents, whether sign-in is ready. When a detected CLI is not yet usable, the screen states **Plan and sign-in required**. One ready agent is enough for setup to create an Assistant Crew at the end. You can also choose **Set up later** to continue setup without a ready agent; setup then creates no Assistant.
 
-If Cockpit cannot find the agent you want, select **Install**. The row shows installation progress and, if it fails, a reason such as network trouble, missing commands, or insufficient write permission. Installation runs in the background, so you can keep using Cockpit. Select **View output** to inspect the terminal or provide requested input, and **Stop** to cancel. Closing the viewer leaves installation running. Retry after correcting a failure. Cockpit Agent and Terminal do not require an external CLI.
+On macOS, setup also lists GitHub Copilot, marked **Tasks only**. Crews cannot use it, so GitHub Copilot alone is not enough for setup to create an Assistant Crew. Its row has no install or sign-in button. If it is not installed, run the displayed `npm install -g @github/copilot` in a terminal. For sign-in, see [Use GitHub Copilot](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models#use-github-copilot).
+
+If Cockpit cannot find another agent you want, select **Install**. The row shows installation progress and, if it fails, a reason such as network trouble, missing commands, or insufficient write permission. Installation runs in the background, so you can keep using Cockpit. Select **View output** to inspect the terminal or provide requested input, and **Stop** to cancel. Closing the viewer leaves installation running. Retry after correcting a failure. Cockpit Agent and Terminal do not require an external CLI.
 
 When installing Codex, Cockpit skips the official installer’s launch confirmation prompt. After installation, complete Codex authentication in the sign-in step below.
 

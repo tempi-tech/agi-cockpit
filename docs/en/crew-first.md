@@ -21,7 +21,7 @@ If you are not an AGI Lab member, you can create up to 3 Crews. Stopped Crews co
 When you open Cockpit for the first time, the **Welcome to AGI Cockpit** screen shows "First, Cockpit sets up a Crew, an AI colleague that works on your behalf, as your Assistant."
 
 1. Press **Get started**.
-2. In **Set up an agent**, sign in to the agent you will use and press **Continue**. One agent, such as Claude Code or Codex, is enough to start.
+2. In **Set up an agent**, sign in to the agent you will use and press **Continue**. One agent, such as Claude Code or Codex, is enough to start. GitHub Copilot, marked **Tasks only**, cannot run a Crew.
 3. If you are not signed in to AGI Lab, the **Sign in with AGI Lab** screen appears. Sign in with your AGI Lab account (free to create).
 4. If there is earlier agent work Cockpit can bring in, the **Continue where you left off** screen appears. To skip it, press **Skip for now**.
 5. Cockpit shows **Setting up your Assistant…**, creates the Assistant Crew, and opens its conversation.
@@ -39,8 +39,8 @@ If the Assistant could not be set up, **Couldn't set up your Assistant** appears
 
 At the top of the conversation, the instructions Cockpit sent to the Assistant appear as a single **First instructions** line. Select it to read the contents.
 
-1. The Assistant briefly introduces itself, gives three examples of what you can ask, and asks what you would like it to do. Its first reply is an AI response, so it takes from a few seconds to a few tens of seconds.
-2. Answer its Ask with what you want it to do. Quick jobs such as the example "Summarize three AI news stories from today" suit this well. Questions, choices, and confirmations to the owner in Cockpit use Ask, including during this first guidance. You can also send a request in the conversation input.
+1. The Assistant briefly introduces itself and asks what you would like it to do with an Ask. Three examples of what you can ask appear as choice buttons. Its first reply is an AI response, so it takes from a few seconds to a few tens of seconds.
+2. Choose one of the examples, or write your own request as the answer. Quick jobs such as the example "Summarize three AI news stories from today" suit this well. Questions, choices, and confirmations to the owner in Cockpit use Ask, including during this first guidance. You can also send a request in the conversation input.
 3. The Assistant does that job first and writes the result in its reply.
 4. The Assistant asks once, with an Ask, about a drafted role and name that fit the job you asked for.
 5. Choose **Use this role** or **Keep as Assistant**, then press **Submit**.

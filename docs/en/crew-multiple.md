@@ -4,7 +4,7 @@
 
 Learn the limit on how many Crews you can have, how to split them, how Crews talk to each other, Crews a Crew creates, mentions from tasks, and Crews on other computers.
 
-> Verified with AGI Cockpit 5.7.1 on 2026-12-24. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
+> Verified with AGI Cockpit 5.7.2 on 2026-12-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
 
 You can split Crews by role. Crews can talk to each other both inside Cockpit and in chat.
 
@@ -77,10 +77,11 @@ You can also have them discuss things in [Talk Rooms](https://agi-labo.com/en/to
 
 ### Check sent messages in the conversation
 
-When a Crew or its child task sends a message to another Crew, the sending session's conversation (for a child task, its parent session's conversation) shows a card like the one for a chat post. You can see it on Desktop and in the PWA.
+When a Crew or its child task sends a message to another Crew, the sending session's conversation (for a child task, its parent session's conversation) shows a card. You can see it on Desktop and in the PWA. Its color and heading differ from those of a chat post's card, so you can tell it apart from messages sent outside.
 
-- The top shows "sending Crew → destination Crew". A send to a session adds the session's name, and a send to another computer adds that computer's name
-- The card shows the text and the result: **✓ Sent**, or **✓ Sent as an interruption** for an interruption. When the send is refused, for example because the destination Crew is archived, the session does not exist, or permission is missing, the reason appears in red
+- The top shows **To →** with the destination Crew's icon and name. A send to a session adds the session's name, and a send to another computer adds that computer's name. A chat post's card shows the chat service's icon and "Sent to (place)" instead
+- The text is folded into one line. When there is more, press **Full text** to open it, and press it again to fold it
+- The card shows the result: **✓ Sent**, or **✓ Sent as an interruption** for an interruption. When the send is refused, for example because the destination Crew is archived, the session does not exist, or permission is missing, the reason appears in red
 - A destination on the same computer gets **Open conversation**, which opens the destination's conversation. When the destination was removed or archived since, the card says **Can't open (removed or archived)**. A destination on another computer gets neither
 - The card is saved with the conversation and stays after Cockpit restarts. Secret values in the text are masked
 

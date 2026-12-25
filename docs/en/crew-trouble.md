@@ -20,6 +20,8 @@ The notice identifies the DM, channel, or thread when known, and shows the permi
 
 For a channel, check **View Channel** and **Send Messages**. For a thread, check **View Channel** and **Send Messages in Threads** in the parent channel’s **Edit Channel → Permissions**. Check channel overrides for denials, then the Crew’s role under **Server Settings → Roles** for permissions not allowed by overrides. Replies may also need **Read Message History**, files **Attach Files**, and link previews **Embed Links**.
 
+When Cockpit knows the channel, **Open (channel) in Discord** in the notice opens it in Discord. For a thread, it opens the parent channel. The button does not appear for a DM or when the channel cannot be identified.
+
 For a DM, ask the recipient to check that they share a server with the Crew and allow DMs from server members. The notice clears after a send succeeds; dismissing it alone does not repair permissions.
 
 ## Google Chat setup cannot verify the project
