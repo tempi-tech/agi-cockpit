@@ -4,6 +4,55 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.2 — 2026-12-25
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, improvement, improvement, improvement, improvement, improvement, improvement, improvement, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix -->
+
+- Improved ⌘K search to include projects. Choosing one takes you to it in the left list.
+- Improved LINE WORKS setup so that you can ask a Crew to connect it for you.
+- Improved the first-time guide so that you can choose an example request for your secretary with a button.
+- Added GitHub Copilot to the first-time guide and harness settings.
+- Improved Crew conversations by folding messages between Crews into one line, so messages sent outside stand out.
+- Improved child task conversations in the right panel to show the model and effort.
+- Improved the task list so that a Crew's child tasks can also be shown when you filter by Crew.
+- Improved the notice shown when Discord refuses a message so that you can open the channel from it.
+- Fixed the Ask window sometimes staying blank and not closing after you answered.
+- Fixed Claude Code's Default option showing a different model from the one actually used.
+- Fixed Linux sometimes treating you as signed out, which stopped Remote Access and Crew connections.
+- Fixed headless Linux sometimes failing to save a new sign-in.
+- Fixed attachments and text being sent sometimes ending up in another conversation when you switched conversations.
+- Fixed conversations showing as completed while still working, and showing working times longer than they were.
+- Fixed autoruns losing their history or running at an old time when a change or deletion could not be saved.
+- Fixed the reason not appearing when a Codex subagent failed.
+- Fixed Antigravity usage sometimes staying unavailable on Windows until a restart.
+- Fixed the Fleet diagram not appearing in the side panel for tasks on a connected device.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- ⌘K の検索に、プロジェクトも表示するようになりました。選ぶと、左の一覧のそのプロジェクトへ移ります。
+- LINE WORKS への接続を、Crew に頼めるようになりました。
+- 初回の案内で、秘書に頼めることの例をボタンから選べるようになりました。
+- 初回の案内とハーネスの設定に、GitHub Copilot を追加しました。
+- Crew の会話で、Crew 同士のやり取りを 1 行にまとめ、外への送信と見分けやすくしました。
+- 右のパネルの子タスクの会話で、モデルとエフォートが見えるようになりました。
+- 左の一覧を「クルー」で絞った時も、Crew の子タスクを表示できるようになりました。
+- Discord で送信を断られた時の知らせから、そのチャンネルを開けるようになりました。
+- Ask の窓が白いまま残り、答えても閉じないことがある不具合を修正しました。
+- Claude Code の「Default」に、実際と違うモデルの名前が出る不具合を修正しました。
+- Linux で、サインインしているのにサインインなしと扱われ、リモートアクセスや Crew の接続が止まることがある不具合を修正しました。
+- 画面なしの Linux で、サインインし直しても保存できないことがある不具合を修正しました。
+- 会話を切り替えると、送っている途中の添付や文が別の会話に入ることがある不具合を修正しました。
+- 作業中なのに会話に「完了」と出たり、作業の時間が実際より長く出たりする不具合を修正しました。
+- 自動実行の変更や削除を保存できなかった時に、履歴が消えたり、古い時刻に動いたりする不具合を修正しました。
+- Codex の子エージェントが失敗しても、理由が画面に出ない不具合を修正しました。
+- Windows で、Antigravity の利用状況が再起動するまで取れなくなることがある不具合を修正しました。
+- リモート接続先のタスクのサイドパネルで、Fleet の図が出ない不具合を修正しました。
+
+</details>
+
 ## v5.7.1 — 2026-12-24
 
 **Type:** patch · **Platforms:** macOS, Linux
