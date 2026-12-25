@@ -76,7 +76,7 @@ OSのKeychainまたはkeyringへのアクセスを復旧してから「再試行
 
 AGIラボとエージェント提供元のサインインは別です。AGIラボから期限が通知され、残り3日以内になると、アプリ内の案内とデスクトップ通知を表示します。期限切れや失効の場合は認証の更新を案内します。「サインイン」からブラウザー認証を完了して会員機能を復旧してください。同じ状態の通知は繰り返さず、再サインインすると消えます。案内を閉じるだけでは認証は更新されません。
 
-`cockpit account status`で`refreshRequired`、`notice`、`expiresAt`、最後の会員確認の理由を確認し、`cockpit account login`でブラウザー認証を始められます。自動実行は認証更新待ちの予定を1分後に再試行し、1回実行の予定も失いません。`~/.agi-tools/data/cockpit/logs/auth-session.jsonl`には、会員確認の拒否や認証更新失敗の日時、HTTP状態、失敗の分類を記録し、tokenやメールアドレスは記録しません。[account Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/account)を参照してください。
+`cockpit account status`で`refreshRequired`、`notice`、`expiresAt`、最後の会員確認の理由を確認し、`cockpit account login`でブラウザー認証を始められます。自動実行は認証更新待ちの予定を1分後に再試行し、1回実行の予定も失いません。`~/.agi-tools/data/cockpit/logs/auth-session.jsonl`には、会員確認の拒否や認証更新失敗の日時、HTTP状態、失敗の分類と、サインインの情報を鍵束から読む時の時間切れ、その回復、鍵束と暗号化ファイルの間の保存先の移動を記録し、tokenやメールアドレスは記録しません。`cockpit account status`の`credentialStorage`で、保存先と、鍵束の読み取りが時間切れになっているかを確認できます。[account Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/account)を参照してください。
 
 期限切れ・失効による再サインインの案内は、アプリを再起動しても維持します。再起動だけでは会員機能は復旧しないため、サインインを完了してください。
 
