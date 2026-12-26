@@ -96,7 +96,7 @@ CLIの`cockpit browser tabs`では`audible`と`muted`を確認できます。`co
 
 「すべて」と各Identityのタブ一覧には「全てのタブを閉じる」ボタンがあります。確認ダイアログで対象とタブ数を確認して実行します。キャンセルした場合は何も閉じません。IdentityやCookie・ログイン情報は残りますが、未保存の入力内容は失われます。確認後に新しく開いたタブは対象外です。
 
-CLIでは`cockpit browser tab close-all --confirm`を使い、特定のIdentityだけを対象にするには`--browser-identity <名前またはID>`を追加します。タスク内で実行した場合は、そのタスクのセッションと割り当て済みIdentityの範囲に制限されます。タスク外では、Identityを指定しない場合にすべてのIdentityのタブを対象にします。
+CLIでは`cockpit browser tab close-all --confirm`を使い、特定のIdentityだけを対象にするには`--browser-identity <名前またはID>`を追加します。タスク内で実行した場合は、そのタスクのセッションと割り当て済みIdentityの範囲に制限されます。タスク外では、どのタスクにも属さないセッションのタブだけを対象にし、Identityを指定しない場合はすべてのIdentityのセッションが含まれます。
 
 ## main frameのJavaScriptを実行する
 

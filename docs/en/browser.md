@@ -94,7 +94,7 @@ From the CLI, `cockpit browser tabs` reports `audible` and `muted`. Use `cockpit
 
 **All** and each Identity have a **Close all tabs** button. Review the scope and tab count in the confirmation dialog before proceeding; cancelling closes nothing. Identities, cookies, and login data are preserved, but unsaved input is lost. Tabs opened after confirmation are not included.
 
-From the CLI, use `cockpit browser tab close-all --confirm`, adding `--browser-identity <name-or-id>` to limit the scope. Inside a task, the command is restricted to that task’s sessions and assigned Identity. Outside a task, omitting the Identity filter targets tabs across all Identities.
+From the CLI, use `cockpit browser tab close-all --confirm`, adding `--browser-identity <name-or-id>` to limit the scope. Inside a task, the command is restricted to that task’s sessions and assigned Identity. Outside a task, it targets only tabs in sessions that do not belong to any task, across all Identities unless you add the Identity filter.
 
 ## Evaluate JavaScript in the main frame
 
