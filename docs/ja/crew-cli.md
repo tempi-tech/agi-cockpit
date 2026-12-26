@@ -205,7 +205,7 @@ cockpit crew notes remove <note-id> --crew <crew>
 
 ## セッションの実行環境を選ぶ
 
-`cockpit crew session model <session> --agent-type codex --model default --crew <crew>`で、一つのセッションに固有のハーネスとモデルを指定できます。`--effort`で推論レベルを指定します。`cockpit crew session model <session> --inherit --crew <crew>`でクルーの設定に戻せます。`session new`でも`--agent-type`、`--model`、`--effort`を使えます。これらの操作はローカルのみです。ハーネスを変えると今のターン終了後に新しい会話を始めます。[セッションの動作と権限](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)も確認してください。
+`cockpit crew session model <session> --agent-type codex --model default --crew <crew>`で、一つのセッションに固有のハーネスとモデルを指定できます。`--effort`で推論レベルを指定します。`cockpit crew session model <session> --inherit --crew <crew>`でクルーの設定に戻せます。`session new`でも`--agent-type`、`--model`、`--effort`を使えます。オーナーの依頼のターン（DMでのオーナーの依頼など）では、場所ごとのセッションとその印を持つ子タスクも、`cockpit crew session model --model <model>`で自分のセッションのハーネス・モデル・推論レベルを変えられます。`<session>`は省くか、そのセッションを指します。ほかのセッション、アカウント、Cockpit内だけのセッション、オーナーの依頼でないターンからは拒否します（`main_session_required`または`owner_request_required`）。人はCockpitやPWAでその会話のモデルを選んで変えられます。これらの操作はローカルのみです。ハーネスを変えると今のターン終了後に新しい会話を始めます。[セッションの動作と権限](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)も確認してください。
 
 ## 関連ページ
 

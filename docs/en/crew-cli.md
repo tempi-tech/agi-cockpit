@@ -205,7 +205,7 @@ The issuing Cockpit verifies the owner-request turn. Remote reception retains th
 
 ## Choose a session’s runtime
 
-Use `cockpit crew session model <session> --agent-type codex --model default --crew <crew>` to give one session its own harness and model. `--effort` sets its reasoning effort. Use `cockpit crew session model <session> --inherit --crew <crew>` to follow the Crew again. `session new` also accepts `--agent-type`, `--model`, and `--effort`. These operations are local-only. Changing harness starts a new conversation after the current turn; see [session behavior and permissions](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).
+Use `cockpit crew session model <session> --agent-type codex --model default --crew <crew>` to give one session its own harness and model. `--effort` sets its reasoning effort. Use `cockpit crew session model <session> --inherit --crew <crew>` to follow the Crew again. `session new` also accepts `--agent-type`, `--model`, and `--effort`. In an owner-request turn, such as the owner asking in a DM, a place session and its marked child task can change their own session's harness, model, and effort with `cockpit crew session model --model <model>`; leave out `<session>` or name that session. Another session, the account, a Cockpit-only session, or a turn that is not an owner request is refused (`main_session_required` or `owner_request_required`); people can also pick the conversation's model in Cockpit or the PWA. These operations are local-only. Changing harness starts a new conversation after the current turn; see [session behavior and permissions](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew).
 
 ## Related pages
 
