@@ -233,6 +233,8 @@ For an Ask with two or more questions, **📝 Reply to the whole ask** opens a f
 
 After a temporary Discord disconnect, Cockpit resumes the same Gateway session when possible and receives events delivered during the gap. Cockpit still applies an Ask answer when Discord cannot acknowledge the button interaction, including when Discord's three-second response window has expired. Discord may show that the interaction failed; use the Ask message's answered state and Cockpit's state as the result.
 
+When the token cannot be read from the OS keychain or keyring, for example because it is locked or does not answer, the relay stops and `cockpit ask relay status` reports `errorCode` `credentials_unreadable`. Cockpit reads the token again on its own 30 seconds later, then after 1, 2, 4, 8, and 15 minutes, and connects once it can be read. It reads again on its own 6 times in all. Pressing **Disable** and then **Enable**, or changing a setting, reads it once more, after a read already under way has answered, without starting the 6 over; several changes in a row read it once, for the latest; restarting Cockpit starts them over. When no token is saved (`token_missing`), Cockpit does not read it again on its own.
+
 The CLI can inspect connection state and run the same round-trip test:
 
 ```bash
