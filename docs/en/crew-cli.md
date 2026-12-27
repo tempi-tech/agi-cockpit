@@ -10,7 +10,7 @@ You do not need to type commands to use Crews. When you use the screens or ask a
 
 This page is a map of those commands. Use it when you want to know what a command that appears in a Crew's report or work record does. Options and output formats can be read from [Learn more](#learn-more) at the end.
 
-For `<crew>`, enter the Crew's ID or name.
+For `<crew>`, enter the Crew's ID or name. Commands that change or remove a Crew take only its ID.
 
 ## Creating and viewing
 
