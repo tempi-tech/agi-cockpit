@@ -4,6 +4,81 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.3 — 2026-12-28
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, improvement, improvement, improvement, improvement, improvement, improvement, improvement, improvement, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, improvement -->
+
+- Added a way for a Crew to review and withdraw messages it sent to another Crew before they are delivered.
+- Added an option to exclude bots when you let a Discord role or @everyone talk to a Crew.
+- Improved Crews so that an owner's request made in a DM can be handed to the main conversation and answered where it was asked.
+- Improved the Save buttons in Settings so that they are available only when something has changed.
+- Improved Claude's permission request for reading a web page so that it shows which page.
+- Improved task and Crew lists so that a working item with an open Ask shows both the spinner and the waiting mark.
+- Improved the light theme by tinting the left list so that it stands apart from the conversation.
+- Changed Crew updates, Crew deletion, and secret requests to a Crew in the CLI to require the Crew's ID instead of its name.
+- Improved delivery of follow-up messages and Ask answers to Claude tasks running in the terminal.
+- Fixed Default Claude tasks switching to another model from the second message when a model was set in Claude Code.
+- Fixed computer use from Codex tasks failing every time on Mac.
+- Fixed an agent's command to stop a process sometimes quitting unrelated apps on Mac.
+- Fixed messages to tasks or Crews on another computer being reported as unable to connect even when they had arrived.
+- Fixed an invalid session message sometimes appearing after you signed in.
+- Fixed the Sign in button in the Claude sign-in notice not starting the sign-in.
+- Fixed a Crew's Ask card closing while you were reading it, or being cut off so that Send was hard to reach.
+- Fixed drafts and attachments sometimes disappearing when an Ask answer overlapped with another device or an attachment failed to send.
+- Fixed Cockpit Agent tasks sometimes timing out at startup on a busy computer.
+- Fixed text typed in the child task panel being lost when an earlier message failed to send.
+- Fixed file references in Codex replies appearing as raw text. They are now links.
+- Fixed deleting completed autoruns also removing ones that completed while the confirmation was open.
+- Fixed the autorun count and a Crew's schedule staying out of date after a change.
+- Fixed the mobile web app repeatedly downloading diffs, and showing an old diff or image after a change.
+- Fixed text disappearing in the mobile web app when sending to a terminal task failed.
+- Fixed "step started" and "stop" appearing around replies in the mobile web app.
+- Fixed the Cursor sign-in screen not finishing after you signed in, and Cursor tasks not starting on Windows even when you were signed in.
+- Fixed Japanese text becoming garbled when the CLI sent a file that was not UTF-8 on Windows.
+- Fixed attaching files to tasks from Git Bash on Windows.
+- Fixed the button that shows a file in its folder using the Mac name on Windows and Linux, and added a notice when the file is missing.
+- Fixed AGI Cockpit not starting in some Linux environments, and sign-in and connections not recovering after the keyring was unlocked.
+- Improved the security of sign-in, permission checks, and the in-app browser.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Crew がほかの Crew に送った文を、届く前なら、送った側が確かめて取り消せるようになりました。
+- Discord のロールや @everyone を Crew の「話せる人」にする時に、ボットを除けるようになりました。
+- DM などで Crew のオーナーが頼んだことを、Crew がメインの会話に渡し、結果を元の会話で返すようになりました。
+- 設定の「保存」ボタンは、変更がある時だけ押せるようになりました。
+- Claude が Web ページを読む許可を求める時に、どのページかが見えるようになりました。
+- 作業中のタスクや Crew に返事待ちの Ask がある時、回転と「返事待ち」の印を両方表示するようになりました。
+- ライト表示の左の一覧に薄い色を付け、会話と見分けやすくしました。
+- Crew の変更・削除と、秘密を渡す相手の指定では、Crew の名前ではなく ID を使うようになりました。
+- ターミナルの Claude のタスクで、続けて送った文や Ask の回答が届きにくい問題を改善しました。
+- Claude Code の設定でモデルを決めていても、「Default」のタスクが 2 回目の送信から別のモデルに変わる不具合を修正しました。
+- Mac で、Codex のタスクからのコンピューター操作が毎回失敗する不具合を修正しました。
+- Mac で、エージェントのプロセス終了の操作が、関係のないアプリまで終了させることがある不具合を修正しました。
+- 別の PC のタスクや Crew への送信が途切れた時に、届いていても「接続できません」と出る不具合を修正しました。
+- サインインの後に、「ログインセッションが無効です」と出ることがある不具合を修正しました。
+- 「Claude にサインインしていません」の知らせの「サインイン」を押しても、サインインが始まらない不具合を修正しました。
+- Crew の Ask のカードが、読んでいる間に閉じたり、下が切れて「送信」を押せなかったりする不具合を修正しました。
+- Ask の回答がほかの端末の操作と重なった時や、添付の送信に失敗した時に、下書きや添付が消えることがある不具合を修正しました。
+- 重い時に、Cockpit Agent のタスクの起動が時間切れで失敗することがある不具合を修正しました。
+- 子タスクのパネルで送信に失敗すると、その間に打った文が消える不具合を修正しました。
+- Codex の返事に、ファイルの参照が内部の文字のまま出る不具合を修正し、リンクで開けるようにしました。
+- 完了した自動実行をまとめて削除する時に、確認の間に完了した予定まで消える不具合を修正しました。
+- 自動実行の件数や Crew の「予定」が、変更の後も古いまま残る不具合を修正しました。
+- スマホの画面で、差分を開いていない時も通信を続ける不具合と、ブランチを変えた後に前の差分や古い画像が出る不具合を修正しました。
+- スマホの画面で、ターミナルのタスクへの送信に失敗すると、書いた文が消える不具合を修正しました。
+- スマホの画面で、返事の前後に「step started」「stop」と出る不具合を修正しました。
+- Cursor のサインインが終わっても完了にならない不具合と、Windows でサインイン済みの Cursor のタスクを作れない不具合を修正しました。
+- Windows で、UTF-8 でないファイルの文を CLI で送ると、日本語が文字化けする不具合を修正しました。
+- Windows の Git Bash から、タスクにファイルを添付できない不具合を修正しました。
+- Windows と Linux で、ファイルの場所を開くボタンの名前を OS に合わせ、ファイルが無い時に知らせるようにしました。
+- Linux で、環境によって起動できない不具合と、鍵束のロックを外した後もサインインや接続が戻らない不具合を修正しました。
+- サインイン・許可の確認・内蔵ブラウザーの安全性を高めました。
+
+</details>
+
 ## v5.7.2 — 2026-12-25
 
 **Type:** patch · **Platforms:** macOS, Linux
