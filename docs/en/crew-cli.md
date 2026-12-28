@@ -4,13 +4,13 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.4.6 on 2026-12-15. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
 This page is a map of those commands. Use it when you want to know what a command that appears in a Crew's report or work record does. Options and output formats can be read from [Learn more](#learn-more) at the end.
 
-For `<crew>`, enter the Crew's ID or name. Commands that change or remove a Crew take only its ID.
+Use a Crew’s ID or name for `<crew>`. For `crew update`, `crew remove`, and requests for connection credentials with `crew connect --secure-input` or `secret request --to crew`, use the ID from `cockpit crew list` for `<crewId>`.
 
 ## Creating and viewing
 
@@ -23,13 +23,13 @@ For `<crew>`, enter the Crew's ID or name. Commands that change or remove a Crew
 | `cockpit crew create --from-task <task-id>` | Turns the current task into a Crew, keeping its conversation | Same as **Turn into a Crew** in the task menu |
 | `cockpit crew archive <crew>` | Stops the Crew and puts it away from the list, keeping its conversation and home | Owner only |
 | `cockpit crew restore <crew>` | Returns an archived Crew to the list and runs it as before | Owner only |
-| `cockpit crew remove <crew>` | Deletes a Crew. Its conversation is deleted and the home moves to the Trash | Owner only |
+| `cockpit crew remove <crewId>` | Deletes a Crew. Its conversation is deleted and the home moves to the Trash | Owner only |
 
 ## Settings and running
 
 | Command | What it does |
 | --- | --- |
-| `cockpit crew update <crew> ...` | Changes the name, harness, model, approval mode, account, periodic check, active hours, place it works in, icon, profile description, chat writing, interrupting its work, and so on |
+| `cockpit crew update <crewId> ...` | Changes the name, harness, model, approval mode, account, periodic check, active hours, place it works in, icon, profile description, chat writing, interrupting its work, and so on |
 | `cockpit crew instructions <crew> --get` | Reads the role (`CREW.md`). For a home whose role has not been moved yet, `AGENTS.md` |
 | `cockpit crew instructions <crew> --set-stdin` | Rewrites the role (`CREW.md`) and commits it (up to 12,000 characters). For a home whose role has not been moved yet, `AGENTS.md` |
 | `cockpit crew start <crew>` and `stop <crew>` | Starts and stops it |
@@ -85,7 +85,7 @@ The Crew itself uses these when it replies in chat.
 | `cockpit crew search` | Searches past Discord messages by words, author, date range, and place ([below](#search-past-discord-messages)) |
 | `cockpit crew threads` | Lists the threads it can read. Not available in Chatwork |
 
-For a Discord banner, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. See [Change the Discord profile banner](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#change-the-discord-profile-banner) for image limits and partial-update behavior.
+For a Discord banner, use `cockpit crew update <crewId> --banner <image-path>` or `--banner none`. See [Change the Discord profile banner](https://agi-labo.com/en/tools/cockpit/docs/crew-chat#change-the-discord-profile-banner) for image limits and partial-update behavior.
 
 Discord forum commands use the forum's place ID for a new post and the post's place ID for existing posts:
 
@@ -156,7 +156,7 @@ For details, see [Safety and treating people differently](https://agi-labo.com/e
 ## Sessions and memory
 
 ```bash
-cockpit crew update <crew> --sessions places
+cockpit crew update <crewId> --sessions places
 cockpit crew session list --crew <crew>
 cockpit crew session new --crew <crew> --name Research --text "Start the research"
 cockpit crew session send <session> --crew <crew> --text "Continue"
@@ -194,6 +194,15 @@ Use IDs from `notes list`; missing notes return `note_not_found`. Notes are one 
 ## Send directly to another Crew's session
 
 Local `session send` accepts sends from authenticated Crew main sessions, other sessions, and child tasks, using the same permission and destination checks as `crew send`. The target session must belong to the selected Crew. A missing session fails with `session_not_found`; it never falls back to main. Cockpit derives `crew_id` and the return `session` from the authenticated sending task, including a child's parent session. Reply to that session with `session send`. The return ID and message text grant no owner authority; the owner-origin mark follows the existing `crew send` rules.
+
+## Withdraw a message from another Crew’s Queue
+
+Run these commands from a session or child task of the sending Crew. For a message sent to another computer, add `--host <host>` to both commands.
+
+1. Run `cockpit crew session withdraw <session> --crew <crew> --list` to see your Crew’s messages in the receiving session’s Queue. Use the `taskId` returned by `crew send` or `crew session send` for `<session>`.
+2. Choose a message with `withdrawable: true` and replace `--list` with `--item <itemId>` to withdraw it. Using `--all` instead withdraws every eligible message from your Crew when the request reaches the receiver.
+
+Only queued messages and failed sends known not to have arrived are eligible. Messages in transit, delivered messages, and messages with uncertain delivery stay in place, as do messages the owner is editing or has edited. Owners can remove messages directly in the receiving Queue.
 
 ## Interrupt another Crew’s work
 

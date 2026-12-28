@@ -4,7 +4,7 @@
 
 クルーをDiscord・Slack・Chatwork・LINE・LINE WORKSにつなぐ手順と、Google Chatの既存接続を新方式に切り替える方法です。Chatwork・Google Chat・LINE・LINE WORKSは会員の機能です。
 
-> AGI Cockpit 5.5.0で2026-12-18に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
+> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
 
 クルーをDiscord・Slack・Chatwork・Google Chat・LINE・LINE WORKSにつなぐと、そこでクルーに話しかけられます。Chatwork・Google Chat・LINE・LINE WORKSはAGIラボの会員の機能です。チャットにつながなくても、Cockpitの中ではクルーと話せます。1体のクルーを、6つ全部につなぐこともできます。
 
@@ -56,7 +56,7 @@
 
 ### Discordのアイコンを変える
 
-クルーの設定でアイコンを選ぶか、`cockpit crew update <crew> --icon <画像のパス>`を使います。読み取れるPNG・GIF・JPEG・WebPで、30 MB・4,000万画素までです。正方形で10 MB（10,485,760バイト）までなら、動きも含めてDiscordに送ります。それ以外は中央を正方形に切り抜いた静止画になります。Cockpit内と他のチャットでは静止画を使い、動くGIF・WebPは最初のフレームを使います。Discordが画像や変更頻度を制限して拒否した時は、Cockpitと他のチャットのアイコンも変わりません。
+クルーの設定でアイコンを選ぶか、`cockpit crew update <crewId> --icon <画像のパス>`を使います。読み取れるPNG・GIF・JPEG・WebPで、30 MB・4,000万画素までです。正方形で10 MB（10,485,760バイト）までなら、動きも含めてDiscordに送ります。それ以外は中央を正方形に切り抜いた静止画になります。Cockpit内と他のチャットでは静止画を使い、動くGIF・WebPは最初のフレームを使います。Discordが画像や変更頻度を制限して拒否した時は、Cockpitと他のチャットのアイコンも変わりません。
 
 PNG・JPEGは、見た目を保ちつつ安全に処理できるメタデータを除去します。安全に除去できないアイコンは静止画の切り抜きに切り替わり、バナーは元のメタデータが残る場合があります。GIF・WebPのメタデータは残ります。送る前に個人情報が含まれていないか確認してください。アイコンの元ファイルは更新時だけ使い、クルーの設定には保存しません。検査とメタデータの詳細は[クルーのリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew)を参照してください。
 
@@ -64,7 +64,7 @@ PNG・JPEGは、見た目を保ちつつ安全に処理できるメタデータ�
 
 Discordのアカウントがつながっているクルーの設定には「Discord のバナー」が出ます。「画像を選ぶ」でプロフィール上部の画像を付け、「外す」で取り外せます。PNG・GIF・JPEG・WebPで、30 MB・4,000万画素までです。切り抜きや縦横比の変更をせず、動きも含めてファイルを送ります。Cockpit内のプレビューは静止画です。受け付ける画像とアニメーションの表示はDiscord側が決めます。Discordが画像を受け付けなかったり、変更の頻度を制限したりする場合は、表示された理由を確かめてからやり直します。
 
-CLIでは`cockpit crew update <crew> --banner <画像のパス>`、取り外す時は`--banner none`を使います。Discordの接続が必要です。クルー自身のセッションから変える時は、そのセッション自身のクルーのホーム内にある画像に限ります。1回の更新で複数を変えると、アイコン、バナー、残りの設定の順に反映します。後の操作が失敗しても、先に反映した画像は残る場合があります。
+CLIでは`cockpit crew update <crewId> --banner <画像のパス>`、取り外す時は`--banner none`を使います。Discordの接続が必要です。クルー自身のセッションから変える時は、そのセッション自身のクルーのホーム内にある画像に限ります。1回の更新で複数を変えると、アイコン、バナー、残りの設定の順に反映します。後の操作が失敗しても、先に反映した画像は残る場合があります。
 
 ### Discordのフォーラムのタグと投稿を閉じる操作
 

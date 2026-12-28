@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, Chatwork, LINE, or LINE WORKS, and switch an existing Google Chat connection to the new method. All but Discord and Slack require membership.
 
-> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, Google Chat, LINE, or LINE WORKS to talk to it there. Chatwork, Google Chat, LINE, and LINE WORKS require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all six.
 
@@ -56,7 +56,7 @@ Last, the person who will be the owner sends a DM to the Crew from their own Dis
 
 ### Change the Discord icon
 
-Choose an icon in the Crew's settings, or use `cockpit crew update <crew> --icon <image-path>`. PNG, GIF, JPEG, and WebP files must be readable and no larger than 30 MB and 40 megapixels. A square image up to 10 MB (10,485,760 bytes) is sent to Discord with its animation frames; other images use a still square crop of the center. Cockpit and other chats use the still icon, taking the first frame of animated GIF or WebP files. Discord can reject an image or limit changes; a rejected icon leaves Cockpit and other chats unchanged.
+Choose an icon in the Crew's settings, or use `cockpit crew update <crewId> --icon <image-path>`. PNG, GIF, JPEG, and WebP files must be readable and no larger than 30 MB and 40 megapixels. A square image up to 10 MB (10,485,760 bytes) is sent to Discord with its animation frames; other images use a still square crop of the center. Cockpit and other chats use the still icon, taking the first frame of animated GIF or WebP files. Discord can reject an image or limit changes; a rejected icon leaves Cockpit and other chats unchanged.
 
 For PNG and JPEG uploads, Cockpit removes metadata where it can safely do so while preserving appearance. An icon it cannot safely strip falls back to the still crop; a banner can retain its original metadata. GIF and WebP uploads retain their metadata. Check files for private information before sending them. The original icon file is used only for the update and is not stored in Crew settings. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for validation and metadata details.
 
@@ -64,7 +64,7 @@ For PNG and JPEG uploads, Cockpit removes metadata where it can safely do so whi
 
 In the Crew's settings, **Discord banner** appears when it has a Discord account connected. Select **Choose image** to set the cover image at the top of its Discord profile, or **Remove** to remove it. Use a PNG, GIF, JPEG, or WebP up to 30 MB and 40 megapixels. The file is sent without cropping or changing its proportions, preserving animation frames. Cockpit shows a still preview; whether Discord accepts and animates it is controlled by Discord. Discord may reject an image or limit how often it can change; check the displayed reason before retrying.
 
-From the CLI, use `cockpit crew update <crew> --banner <image-path>` or `--banner none`. This requires a Discord connection. When the Crew's own session changes a banner, the file must be inside that session's own Crew home. With several changes in one update, an icon is applied first, then the banner, then the remaining settings; a later failure can leave an earlier image change in place.
+From the CLI, use `cockpit crew update <crewId> --banner <image-path>` or `--banner none`. This requires a Discord connection. When the Crew's own session changes a banner, the file must be inside that session's own Crew home. With several changes in one update, an icon is applied first, then the banner, then the remaining settings; a later failure can leave an earlier image change in place.
 
 ### Tags and closing Discord forum posts
 

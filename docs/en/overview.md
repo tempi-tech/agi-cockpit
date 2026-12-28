@@ -4,7 +4,7 @@
 
 Learn where AGI Cockpit runs AI agents and how the task list and task details connect human decisions with result review.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
 
 AGI Cockpit is a desktop app for handing work to multiple AI agents and supervising their progress, requests for decisions, and results in one place. Creating a task, reviewing its result, sending follow-up instructions, and completing it all stay within the same unit of work.
 
@@ -41,7 +41,7 @@ The [Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-about) chapter expla
 
 1. Open the creation screen and choose **Crew** instead of **Task**. Choose a project or the Crew's own folder and a supported agent. Terminal cannot run a Crew.
 2. Describe its role, or let it ask you. Review the proposed name and role (`CREW.md`) before agreeing to save them.
-3. Talk to it inside Cockpit. Discord, Slack, Chatwork, Google Chat, LINE, and LINE WORKS are optional, and one Crew can connect to all six (Chatwork, Google Chat, LINE, and LINE WORKS are for members); open the Crew's settings to connect it. For Discord, create an application, enter its bot token in Cockpit’s dedicated input screen, invite it to a server, and send it a DM to identify the owner. Cockpit tries to enable **Message Content Intent** automatically; if it cannot, enable it in the Developer Portal, save, and verify again. An agent can request this screen with `cockpit crew connect <crew> --platform discord --secure-input` and receives only the result. Verify the user ID before confirming ownership.
+3. Talk to it inside Cockpit. Discord, Slack, Chatwork, Google Chat, LINE, and LINE WORKS are optional, and one Crew can connect to all six (Chatwork, Google Chat, LINE, and LINE WORKS are for members); open the Crew's settings to connect it. For Discord, create an application, enter its bot token in Cockpit’s dedicated input screen, invite it to a server, and send it a DM to identify the owner. Cockpit tries to enable **Message Content Intent** automatically; if it cannot, enable it in the Developer Portal, save, and verify again. An agent can request this screen with `cockpit crew connect <crewId> --platform discord --secure-input` and receives only the result. Verify the user ID before confirming ownership.
 4. Review the allowed people and places before accepting requests. A new person’s DM or mention waits for approval, with ⏳ on the first request. Approval delivers that request after rechecking permissions, place, and attachment availability; other messages sent while waiting are not delivered. If it cannot be delivered, for example because the Crew is stopped, ask the person to send it again after approval. Use the channel's mention, all-message, or off setting to choose where it listens.
 
 Each turn uses the owner's AI account, including requests from other allowed people. Check that service's terms and tell participants how their messages are used. A careful approval mode can pause replies until the owner answers in Cockpit; **Full access** permits commands and edits without asking. The home folder and Crew CLI restrictions are not a sandbox. Read [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data#crews-access-and-retained-data) before connecting other people.
@@ -50,7 +50,7 @@ Each turn uses the owner's AI account, including requests from other allowed peo
 
 A Discord message can reach a running Crew immediately when its agent supports interrupting the current turn; approval and question waits still hold delivery. New messages retain the least trusted authority of the interrupted turn and the incoming request. Adding a person fetches their Discord display name; check the user ID when deciding access, including for someone who first mentions the Crew in an allowed channel.
 
-The Crew list’s **…** menu supports renaming and opening settings, and the list shows the connected Discord application’s name. Settings remember the last tab opened. From the CLI, `cockpit crew update <crew> --icon <image>` changes its icon; `--project`, `--directory`, or `--home` changes where it works. Changing that location starts a new session carrying the conversation. The owner’s authenticated tasks can inspect and answer the Crew’s approval waits and confirmation Asks, and post as the Crew with `cockpit crew post`. A post is sent immediately as that account; verify the destination and content first. `cockpit crew history <crew> --link <Discord-message-URL>` reads the linked message with nearby conversation when the Crew has access. See the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for exact options and limits.
+The Crew list’s **…** menu supports renaming and opening settings, and the list shows the connected Discord application’s name. Settings remember the last tab opened. From the CLI, `cockpit crew update <crewId> --icon <image>` changes its icon; `--project`, `--directory`, or `--home` changes where it works. Changing that location starts a new session carrying the conversation. The owner’s authenticated tasks can inspect and answer the Crew’s approval waits and confirmation Asks, and post as the Crew with `cockpit crew post`. A post is sent immediately as that account; verify the destination and content first. `cockpit crew history <crew> --link <Discord-message-URL>` reads the linked message with nearby conversation when the Crew has access. See the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for exact options and limits.
 
 A Crew's own session can inspect other Crews' settings, instructions, people, pending requests, and missions during automatic turns too. Strict mode refuses this in turns involving a member. Other Crews' chat history and credentials remain unavailable.
 
@@ -76,7 +76,7 @@ Chatwork Ask DMs show numbered choices. Reply to the Ask message with a number, 
 
 ### Control interruptions and check new messages
 
-In **Interrupting its work**, choose **Everyone** (the default) or **Owners only**. This controls which allowed chat messages and button presses interrupt supported running turns. With Owners only, other people's and Crews' messages wait in the Queue. It does not grant access to new senders. The CLI equivalent is `cockpit crew update <crew> --chat-interrupt everyone|owner`; the Crew can change it only during an owner-started turn.
+In **Interrupting its work**, choose **Everyone** (the default) or **Owners only**. This controls which allowed chat messages and button presses interrupt supported running turns. With Owners only, other people's and Crews' messages wait in the Queue. It does not grant access to new senders. The CLI equivalent is `cockpit crew update <crewId> --chat-interrupt everyone|owner`; the Crew can change it only during an owner-started turn.
 
 Before the Crew's own session posts or replies in a channel or thread, Cockpit checks for unread messages. If it finds any, the post is stopped with `unseen_messages` so the Crew can read them and decide whether to revise, retry, or cancel. DMs and posts sent from the owner's side are excluded. A failed or unauthorized history read allows sending with a warning, so this is not a guarantee that every intervening message was read.
 
@@ -84,7 +84,7 @@ On Discord, mentions whose mass notifications were suppressed appear as ordinary
 
 ### Choose the Crew's chat writing
 
-In the Crew's settings, choose **Chat writing → Readable** (the default) or **Concise**. Readable puts the conclusion first and uses bullets, bold key words, and blank lines; Concise asks for only a brief conclusion. A change applies from the next session. The CLI equivalent is `cockpit crew update <crew> --chat-style readable` or `--chat-style concise`. Only the owner can change this setting.
+In the Crew's settings, choose **Chat writing → Readable** (the default) or **Concise**. Readable puts the conclusion first and uses bullets, bold key words, and blank lines; Concise asks for only a brief conclusion. A change applies from the next session. The CLI equivalent is `cockpit crew update <crewId> --chat-style readable` or `--chat-style concise`. Only the owner can change this setting.
 
 Discord forwards provide the Crew with the forwarded text, source link when available, and attachments. Forwarding does not bypass the existing people and place permissions.
 

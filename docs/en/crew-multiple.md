@@ -4,7 +4,7 @@
 
 Learn the limit on how many Crews you can have, how to split them, how Crews talk to each other, Crews a Crew creates, mentions from tasks, and Crews on other computers.
 
-> Verified with AGI Cockpit 5.7.2 on 2026-12-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-multiple)
 
 You can split Crews by role. Crews can talk to each other both inside Cockpit and in chat.
 
@@ -47,8 +47,8 @@ From the CLI, read or change defaults, set an individual value, or return to the
 
 ```bash
 cockpit crew defaults
-cockpit crew update <crew> --chat-style concise
-cockpit crew update <crew> --reset chat-style
+cockpit crew update <crewId> --chat-style concise
+cockpit crew update <crewId> --reset chat-style
 ```
 
 Reading defaults is available to all callers; changing them from a Crew or child requires a verified owner request. See the [Crew reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew#crew-defaults) for all options and permission checks.

@@ -4,7 +4,7 @@
 
 Learn how to choose who may talk to a Crew, where it responds, and its active hours, how owners differ from others, and how to let in people waiting for approval.
 
-> Verified with AGI Cockpit 5.6.0 on 2026-12-22. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
 
 Messages reach the Crew when both the person and place are allowed, or when an owner has allowed that person’s DMs individually. You set both in the **Connection** tab of the Crew's settings, separately for Discord, Slack, and Chatwork (Chatwork is for members). For the steps to connect a chat, see [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat). Inside Cockpit, owners can always talk to the Crew.
 
@@ -40,6 +40,10 @@ Under **Who can talk**, use **Add**, choose a kind, then pick from **Choose a re
 | **App** | That app or webhook. Anyone who can run it can give the Crew requests |
 
 You can also add everyone in a Discord server (@everyone) or everyone in a Slack workspace. Everyone in a Slack workspace does not include guests and external people. **Anyone, including people who join later, can then give it requests.** If the approval mode is Full access, those requests run commands and edit files on this computer without asking. When you add people broadly, Cockpit confirms with "Add anyway?"
+
+When adding a Discord role (including @everyone), leave **Include apps** off to exclude bots with that role. It starts off for new roles. Roles added before this setting was available still include apps. Select **Apps too** or **No apps** beside a role to change it later.
+
+Excluded bots stay out of **Waiting for approval**. Posts still reach the Crew if you allow the bot individually or through another role. In the CLI, use `--bots exclude` or `--bots include` with `--group <role-id>` on `crew people add` or `crew place people add`.
 
 Requests from other people also run on the owner's AI account. Some AI services forbid letting others use an account, so check each service's terms before adding people.
 

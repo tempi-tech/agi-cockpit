@@ -4,7 +4,7 @@
 
 Learn how Autorun starts a new task or sends an instruction to an existing task or Crew from a one-time, interval, or cron schedule.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/autorun)
 
 Autorun starts a new task or sends an instruction to an existing task or Crew at a specified time, interval, or cron schedule. It does not coordinate several agents inside one run. It is an independent way to start or continue the same kind of work when it is needed.
 
@@ -140,7 +140,7 @@ From the CLI, use `cockpit autorun update <id> --crew-notify failure --agent-typ
 
 ## Clean up finished Crew schedules
 
-In a Crew's **Schedule** settings on Desktop or the PWA, expand **Finished (count)** to review completed one-time schedules, their run times, and failures. **Delete all** asks for confirmation and deletes only finished one-time schedules for that Crew. Upcoming, paused-before-running, recurring, queued, and still-running schedules are excluded. The current state is checked again before deletion.
+In a Crew's **Schedule** settings on Desktop or the PWA, expand **Finished (count)** to review completed one-time schedules, their run times, and failures. **Delete all** asks for confirmation and deletes only finished one-time schedules for that Crew. Upcoming, paused-before-running, recurring, queued, and still-running schedules are excluded. Cockpit rechecks the selected schedules before deleting them. Schedules that finish while the confirmation is open are kept.
 
 Use `cockpit autorun delete --finished-once --target-crew <crew>` for the same scope from the CLI. Omitting `--target-crew` includes all targets and requires `--confirm`. Deletion removes schedule records; preserve any schedule information you need first.
 

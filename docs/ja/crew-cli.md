@@ -4,13 +4,13 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.4.6で2026-12-15に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
 このページは、その裏で使われるコマンドの地図です。クルーの報告や作業の記録に出てきたコマンドが何をするのかを知りたい時に使います。オプションや結果の形は、最後の[詳しく知る](#詳しく知る)から読めます。
 
-`<crew>`には、クルーのIDか名前を入れます。クルーを変更・削除するコマンドには、IDだけを使えます。
+`<crew>`にはクルーのIDか名前を入れます。`crew update`、`crew remove`、接続情報の入力を依頼する`crew connect --secure-input`と`secret request --to crew`では、`cockpit crew list`で調べたIDを`<crewId>`に入れてください。
 
 ## 作る・見る
 
@@ -23,13 +23,13 @@
 | `cockpit crew create --from-task <task-id>` | 今のタスクを、会話を保ったままクルーにする | タスクのメニューの「クルーにする」と同じ |
 | `cockpit crew archive <crew>` | 会話とホームを残したまま、クルーを止めて一覧から片付ける | オーナーだけ |
 | `cockpit crew restore <crew>` | アーカイブしたクルーを一覧に戻し、前の状態で動かす | オーナーだけ |
-| `cockpit crew remove <crew>` | クルーを削除する。会話ログは消え、ホームはゴミ箱へ移る | オーナーだけ |
+| `cockpit crew remove <crewId>` | クルーを削除する。会話ログは消え、ホームはゴミ箱へ移る | オーナーだけ |
 
 ## 設定と動かし方
 
 | コマンド | すること |
 | --- | --- |
-| `cockpit crew update <crew> ...` | 名前、ハーネス、モデル、承認モード、アカウント、定期確認、稼働時間、動く場所、アイコン、プロフィールの説明、チャットの書き方、作業中の割り込みなどを変える |
+| `cockpit crew update <crewId> ...` | 名前、ハーネス、モデル、承認モード、アカウント、定期確認、稼働時間、動く場所、アイコン、プロフィールの説明、チャットの書き方、作業中の割り込みなどを変える |
 | `cockpit crew instructions <crew> --get` | 役割の文（`CREW.md`）を読む。役割を移す前のホームでは`AGENTS.md` |
 | `cockpit crew instructions <crew> --set-stdin` | 役割の文（`CREW.md`）を書き換えて、commitする（12,000字まで）。役割を移す前のホームでは`AGENTS.md` |
 | `cockpit crew start <crew>`・`stop <crew>` | 起動・停止 |
@@ -85,7 +85,7 @@
 | `cockpit crew search` | Discordの過去の発言を、言葉・発言者・期間・場所で探す（[下](#discordの過去の発言を探す)） |
 | `cockpit crew threads` | 読めるスレッドの一覧。Chatworkでは使えない |
 
-Discordのバナーは`cockpit crew update <crew> --banner <画像のパス>`、取り外す時は`--banner none`です。画像の制限と一部だけ反映する場合は[Discordのプロフィールのバナーを変える](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのプロフィールのバナーを変える)を見てください。
+Discordのバナーは`cockpit crew update <crewId> --banner <画像のパス>`、取り外す時は`--banner none`です。画像の制限と一部だけ反映する場合は[Discordのプロフィールのバナーを変える](https://agi-labo.com/tools/cockpit/docs/crew-chat#discordのプロフィールのバナーを変える)を見てください。
 
 Discordのフォーラムでは、新しい投稿にはフォーラムの場所ID、既存の投稿にはその投稿の場所IDを使います。
 
@@ -156,7 +156,7 @@ cockpit crew search <crew> --author discord:123 --place <place-id> --limit 50
 ## セッションと記憶を扱う
 
 ```bash
-cockpit crew update <crew> --sessions places
+cockpit crew update <crewId> --sessions places
 cockpit crew session list --crew <crew>
 cockpit crew session new --crew <crew> --name 調査 --text "調査を始めて"
 cockpit crew session send <session> --crew <crew> --text "続きを進めて"
@@ -194,6 +194,15 @@ cockpit crew notes remove <note-id> --crew <crew>
 ## 別クルーのセッションへ直接送る
 
 ローカルの`session send`は、認証済みのクルーのメイン・ほかのセッション・子タスクから、`crew send`と同じ権限と送信先の検査で送れます。対象セッションは指定したクルーに属する必要があります。存在しなければ`session_not_found`になり、メインには代送しません。受信する`crew_id`と返信先の`session`は、子タスクの親セッションも含め、認証済みの送信元タスクからCockpitが決めます。返信にはそのセッションへの`session send`を使います。返信先IDや本文だけではオーナー権限を得られず、オーナー由来の印は既存の`crew send`の規則に従います。
+
+## 相手のキューにある発言を取り消す
+
+送ったクルーのセッションかその子タスクから、次の順で操作します。別のPCに送った場合は、どちらにも`--host <host>`を付けます。
+
+1. `cockpit crew session withdraw <session> --crew <crew> --list`で、宛先のセッションに残っている自分のクルーの発言を確認します。`crew send`や`crew session send`の結果の`taskId`が`<session>`です。
+2. `withdrawable`が`true`の発言を選び、`--list`を`--item <itemId>`に替えて取り消します。`--all`に替えると、操作が相手に届いた時点で取り消せる発言をすべて取り消します。
+
+取り消せるのは、送信待ちか、送信に失敗して届いていないと分かる発言だけです。送信中、配信済み、届いたか不明な発言や、オーナーが編集中または編集済みの発言は残ります。オーナーが自分で削除する場合は、相手のキューを開きます。
 
 ## 作業中の別クルーへ割り込む
 

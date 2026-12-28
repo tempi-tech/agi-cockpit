@@ -4,7 +4,7 @@
 
 クルーの数の上限、クルーを分ける時の考え方、クルーどうしのやり取り、クルーが作るクルー、タスクからのメンション、ほかのコンピューターのクルーについて説明します。
 
-> AGI Cockpit 5.7.2で2026-12-25に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-multiple)
+> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-multiple)
 
 役割ごとにクルーを分けられます。クルーどうしは、Cockpitの中でもチャットでも話せます。
 
@@ -47,8 +47,8 @@ CLIでは、既定値の確認・変更、個別の値の設定、既定へ戻�
 
 ```bash
 cockpit crew defaults
-cockpit crew update <crew> --chat-style concise
-cockpit crew update <crew> --reset chat-style
+cockpit crew update <crewId> --chat-style concise
+cockpit crew update <crewId> --reset chat-style
 ```
 
 既定値はどの呼び出し元も読めますが、クルーや子タスクから変更するには、確認済みのオーナーの依頼が必要です。全オプションと権限は[Crew Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/crew#crew-defaults)を参照してください。

@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.5.0 on 2026-12-18. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -43,7 +43,7 @@ Sharing presentation does not make it an Ask. It is absent from `cockpit ask lis
 
 ## Crew questions in Discord and Slack DMs
 
-A Crew sends its own and its child tasks' Asks to owners of its Discord or Slack connection through its own app. All owners receive them by default. Choose recipients in Crew settings, or repeat `cockpit crew update <crew> --ask-dm-to <user-id>` for the intended owners. Use `--ask-dm-to all` to restore all owners. An empty chosen list sends to nobody. This is on by default; use `cockpit crew update <crew> --ask-dm off` to disable it. Ask text and supported media leave Cockpit for those owners' DMs. Only the recipient, while still an owner, may answer that DM. Answering or closing anywhere updates the other copies; removing an owner, excluding a recipient, or disabling Ask DMs closes their copies and clears withdrawn question text, choices, and attachments. The recipient selection also applies to new-person approval Asks and secret-input notices. An agent may change recipients only during an owner-started turn.
+A Crew sends its own and its child tasks' Asks to owners of its Discord or Slack connection through its own app. All owners receive them by default. Choose recipients in Crew settings, or repeat `cockpit crew update <crewId> --ask-dm-to <user-id>` for the intended owners. Use `--ask-dm-to all` to restore all owners. An empty chosen list sends to nobody. This is on by default; use `cockpit crew update <crewId> --ask-dm off` to disable it. Ask text and supported media leave Cockpit for those owners' DMs. Only the recipient, while still an owner, may answer that DM. Answering or closing anywhere updates the other copies; removing an owner, excluding a recipient, or disabling Ask DMs closes their copies and clears withdrawn question text, choices, and attachments. The recipient selection also applies to new-person approval Asks and secret-input notices. An agent may change recipients only during an owner-started turn.
 
 For the whole picture of how a Crew asks for decisions, see [Asks and Crews](https://agi-labo.com/en/tools/cockpit/docs/crew-ask).
 
@@ -188,7 +188,7 @@ An update can replace the deadline with either expiry option or remove it with `
 
 ## Clean up Crew Ask DMs
 
-By default, a Crew keeps its answered or closed Discord and Slack Ask DMs with the result and no answer buttons. Set `cockpit crew update <crew> --ask-dm-cleanup delete` to delete their header and question messages after the Ask is answered, closed, or withdrawn; use `keep` to restore the default. Deleted chat messages cannot be recovered, but Cockpit retains the Ask and answer. If deletion fails, remaining messages show the result. A Crew can change this setting only during an owner-started turn.
+By default, a Crew keeps its answered or closed Discord and Slack Ask DMs with the result and no answer buttons. Set `cockpit crew update <crewId> --ask-dm-cleanup delete` to delete their header and question messages after the Ask is answered, closed, or withdrawn; use `keep` to restore the default. Deleted chat messages cannot be recovered, but Cockpit retains the Ask and answer. If deletion fails, remaining messages show the result. A Crew can change this setting only during an owner-started turn.
 
 ## Adjust the Ask window
 

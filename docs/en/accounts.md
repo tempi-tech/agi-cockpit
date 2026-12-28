@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -177,7 +177,7 @@ For Codex, Cockpit can find active history through linked year, month, and day f
 
 ## Choose a Crew account
 
-Use the account picker below a Crew’s composer to choose an account or Auto. The CLI equivalent is `cockpit crew update <crew> --account <name|default|auto>`. A switch requested during a reply takes effect after the turn, preserving the conversation, Queue, and chat connections. When Auto recovers from a usage limit, the Crew continues through its Queue. Changing agents keeps Auto but resets a fixed account to the new agent’s default. If the account cannot be applied, message delivery pauses and `cockpit crew get <crew>` reports the reason in `account.error`. Repeat the account setting to retry.
+Use the account picker below a Crew’s composer to choose an account or Auto. The CLI equivalent is `cockpit crew update <crewId> --account <name|default|auto>`. A switch requested during a reply takes effect after the turn, preserving the conversation, Queue, and chat connections. When Auto recovers from a usage limit, the Crew continues through its Queue. Changing agents keeps Auto but resets a fixed account to the new agent’s default. If the account cannot be applied, message delivery pauses and `cockpit crew get <crew>` reports the reason in `account.error`. Repeat the account setting to retry.
 
 The usage-limit option to continue with another agent checks a model available to the selected account. Crews are offered only supported agents. Switching a Crew’s agent starts a new session without transferring the full previous conversation; a notice at the front of its Queue asks it to check its state and continue. If the check takes more than 20 seconds, the switch is not accepted.
 

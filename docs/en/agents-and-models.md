@@ -4,7 +4,7 @@
 
 Compare ten agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.4.5 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from ten agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -114,6 +114,8 @@ Antigravity Native UI keeps the reasoning level selected for that task after a t
 
 Claude Native UI supplements runtime discovery with built-in candidates that the runtime did not return. The built-in candidates include **Claude Fable 5.1**, with `low`, `medium`, `high`, `xhigh`, `max`, and `ultracode` reasoning levels and `high` as its default. In the picker, **Default** follows later changes to Claude's default, while a named model row fixes the choice to that model. In a task that uses Default, the label becomes **Default (model name)** once Claude Code reports the model it actually used. Until then, and in a new task, it shows only **Default**. Adding a candidate does not change the selected model of an existing task.
 
+In Claude Native UI, **Default** keeps the model Claude Code selected from its settings at startup for follow-up messages. Switching back to **Default** restores that initial model.
+
 Claude's **Ultracode** reasoning level runs Claude Code's ultracode mode: `xhigh` reasoning plus multi-agent workflows on every substantial task, which uses much more of your allowance. The picker offers it on models that support `xhigh` when the installed Claude Code reports ultracode as available, and hides it when dynamic workflows are turned off in Claude Code. Like other Claude reasoning changes, switching an existing task to Ultracode takes effect when its session next starts. To use multi-agent workflows for a single turn instead, include the word `ultracode` in a message you type in Cockpit, as in Claude Code.
 
 For Codex Native UI, **Codex default** leaves the model choice to Codex instead of fixing a Cockpit model ID. It is available in agent settings, new tasks, and Autoruns. When no model is specified, Cockpit uses the default Codex reports for that account. An explicitly chosen model remains fixed. For Autoruns, `--model default` clears the saved model; supported reasoning levels and speed tiers are checked against the default Codex reports.
@@ -214,6 +216,8 @@ Antigravity login is delegated to `agy acp --login`. Cockpit retains macOS profi
 ## Approval modes
 
 `supervised` asks for approval when a tool action requires it, `accept-edits` permits supported editing operations, and `full-access` permits a broader range of actions. Exact support depends on the agent and UI mode.
+
+When Claude asks to read a web page (`WebFetch`), check the host and URL on the Desktop or PWA approval card before deciding.
 
 `auto` (Auto) is available in Native UI for Claude, Codex, Grok Build, and Antigravity. The agent’s own reviewer evaluates commands and edits, allows routine actions, and blocks risky actions or sends them for human approval. It never answers questions or Asks. Other agents reject `auto`. Changes apply immediately for Claude and from the next turn for Codex. Grok Build restarts its idle session while preserving the conversation; changes are rejected while work or a pending request remains. If model, account, or organization restrictions prevent Claude or Codex from using Auto, Cockpit displays the effective mode and posts a chat notice. Grok Build’s runtime mode cannot be read back, so that check does not cover Grok Build. Cockpit never automatically falls back to full access.
 
