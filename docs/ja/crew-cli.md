@@ -46,7 +46,7 @@
 | コマンド | すること |
 | --- | --- |
 | `cockpit crew setup begin <crew> --platform discord` | つなぐ手順を始める。Slackは`--platform slack`、Chatworkは`--platform chatwork` |
-| `cockpit crew connect <crew> --platform discord --secure-input` | オーナーのCockpitにトークンの入力欄を出す。トークンはエージェントに届かない。ChatworkのAPIトークンは`--platform chatwork` |
+| `cockpit crew connect <crewId> --platform discord --secure-input` | オーナーのCockpitにトークンの入力欄を出す。トークンはエージェントに届かない。ChatworkのAPIトークンは`--platform chatwork` |
 | `cockpit crew setup slack <crew>` | Slackのアプリを作る手順を進める |
 | `cockpit crew invite-url <crew>` | Discordのサーバーへの招待リンクを出す |
 | `cockpit crew setup chatwork <crew> --start` | Chatworkの受け取りをAGIラボに用意する（AGIラボ会員） |

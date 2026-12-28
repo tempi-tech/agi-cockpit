@@ -46,7 +46,7 @@ To ask a Crew to do work at set times, use `cockpit autorun`. See [Autorun](http
 | Command | What it does |
 | --- | --- |
 | `cockpit crew setup begin <crew> --platform discord` | Starts the connection steps. For Slack, use `--platform slack`; for Chatwork, `--platform chatwork` |
-| `cockpit crew connect <crew> --platform discord --secure-input` | Shows a token input field in the owner's Cockpit. The token does not reach the agent. For a Chatwork API token, use `--platform chatwork` |
+| `cockpit crew connect <crewId> --platform discord --secure-input` | Shows a token input field in the owner's Cockpit. The token does not reach the agent. For a Chatwork API token, use `--platform chatwork` |
 | `cockpit crew setup slack <crew>` | Goes through the steps to create a Slack app |
 | `cockpit crew invite-url <crew>` | Gives the invite link for a Discord server |
 | `cockpit crew setup chatwork <crew> --start` | Prepares Chatwork receiving at AGI Lab (AGI Lab members) |
