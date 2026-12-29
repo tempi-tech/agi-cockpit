@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -287,6 +287,7 @@ The following words appear in a Crew's reports.
 | `forbidden_from_crew` | An operation only the owner can do | The owner does it in Cockpit |
 | `settings_changed` | The settings changed after the request, and the change now needs the owner's approval. Nothing changed | Asking again requests the owner's approval |
 | `history_not_allowed` | A place it cannot read in that turn | The owner asks |
+| `held_undeliverable` | The message and attachments are still on hold | Check the connection and receiving settings. Retry when active hours cover both the current time and the message time |
 | `approval_mode_not_applied` | The mode could not be changed in the current session | Try again after the turn ends |
 | `text_too_long` | One post would exceed 10 messages. Nothing was sent | Use a summary and an attachment |
 | `unseen_messages` | Before sending, unread messages were found. Nothing was sent | The Crew reads the new messages, then sends again |

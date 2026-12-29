@@ -4,7 +4,7 @@
 
 Learn how to set up the periodic check in which a Crew reviews its own work, how to use Autoruns to give a Crew work at set times, and when to use a Mission instead.
 
-> Verified with AGI Cockpit 5.4.4 on 2026-12-14. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-schedule)
 
 There are two ways to make a Crew act on a schedule. Both are in the **Schedule** tab of the Crew's settings.
 
@@ -126,7 +126,7 @@ For a promise like "Let me know tomorrow at 10:00," the Crew creates a **Once** 
 
 One-time schedules that have already run are grouped under **Finished (count)** at the bottom of the **Schedule** tab. Open it to see each name, the time it ran, and any failed runs.
 
-Pressing **Delete all** asks for confirmation, then deletes only that Crew's finished one-time schedules. Upcoming, paused, and recurring schedules are not deleted.
+Pressing **Delete all** asks for confirmation, then deletes only that Crew's finished one-time schedules. Upcoming, paused, and recurring schedules are not deleted. If you move a finished one-time schedule to a future date or time and leave it paused, **Delete all** keeps it.
 
 ### Common pitfalls
 

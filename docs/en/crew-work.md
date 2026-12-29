@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -113,9 +113,9 @@ A Crew answers most easily when the request says:
 - By when. Include a deadline if there is one
 - Where to reply. You can leave this out if the place you asked is fine
 
-The Crew can also receive attachments, up to 25 MB each. Received attachments are deleted after 7 days. For anything you want to keep, ask it to "keep this in the work record."
+The Crew can also receive attachments, up to 100 MB each. Received attachments are deleted after 7 days. For anything you want to keep, ask it to "keep this in the work record."
 
-If you give it a link to a Discord, Slack, or Chatwork message, the Crew can read that message and the ones around it, as far as it has access.
+If you give it a link to a Discord, Slack, or Chatwork message, the Crew can read that message and the ones around it, as far as it has access. To get an attachment from an earlier Chatwork or Slack message, send the link and ask, “Save the estimate attached to this message.” If the chat service has a lower download limit than 100 MB, that limit applies.
 
 To change or cancel a request, say so in a new message. Editing or deleting the original message after it arrived does not reach the Crew.
 

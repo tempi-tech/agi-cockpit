@@ -4,7 +4,7 @@
 
 クルーに頼んだ時に裏で使われるcockpit crewコマンドを、作る・設定・つなぐ・話せる人と場所・チャットの操作・ミッション・ほかのコンピューターの用途ごとにまとめた地図です。
 
-> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
+> AGI Cockpit 5.7.4で2026-12-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-cli)
 
 クルーを使うのに、コマンドを打つ必要はありません。画面で操作するか、クルーやマスターエージェントに頼めば、エージェントが裏で`cockpit crew`のコマンドを使います。
 
@@ -82,6 +82,7 @@
 | `cockpit crew react` | リアクションを付ける・外す。Chatworkでは使えない |
 | `cockpit crew thread` | スレッドを作る・名前を変える。Discordのフォーラムではタグの読み取り・変更と投稿を閉じる・開き直す操作もできる。Chatworkでは使えない |
 | `cockpit crew history` | 場所の最近の発言や、リンク先の発言を読む |
+| `cockpit crew files [<crew>] --message <message_id>` | Chatwork・Slack・Discordで、`history`で読める発言の添付をこのPCに7日間保存する。1ファイル100MBまで。`--file <name>`で同じ名前のファイルだけを保存する |
 | `cockpit crew search` | Discordの過去の発言を、言葉・発言者・期間・場所で探す（[下](#discordの過去の発言を探す)） |
 | `cockpit crew threads` | 読めるスレッドの一覧。Chatworkでは使えない |
 

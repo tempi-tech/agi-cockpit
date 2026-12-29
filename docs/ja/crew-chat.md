@@ -4,7 +4,7 @@
 
 クルーをDiscord・Slack・Chatwork・LINE・LINE WORKSにつなぐ手順と、Google Chatの既存接続を新方式に切り替える方法です。Chatwork・Google Chat・LINE・LINE WORKSは会員の機能です。
 
-> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
+> AGI Cockpit 5.7.4で2026-12-29に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/crew-chat)
 
 クルーをDiscord・Slack・Chatwork・Google Chat・LINE・LINE WORKSにつなぐと、そこでクルーに話しかけられます。Chatwork・Google Chat・LINE・LINE WORKSはAGIラボの会員の機能です。チャットにつながなくても、Cockpitの中ではクルーと話せます。1体のクルーを、6つ全部につなぐこともできます。
 
@@ -177,7 +177,7 @@ Cockpitは、この段の間はクルーのアカウントに届いた申請を1
 - クルーのアカウントへのDM
 - TOでクルーを宛先にした発言
 - クルーの発言への返信
-- 発言に付いたファイル（1つ25MBまで）
+- 発言に付いたファイル（1つ100MBまで）
 
 TO ALLだけでは、クルーへのメンションになりません。
 

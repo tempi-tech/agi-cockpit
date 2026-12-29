@@ -4,7 +4,7 @@
 
 A map of the cockpit crew commands used behind the scenes when you ask a Crew, by use: creating, settings, connecting, people and places, chat actions, Missions, other computers.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-cli)
 
 You do not need to type commands to use Crews. When you use the screens or ask a Crew or the master agent, the agent uses `cockpit crew` commands behind the scenes.
 
@@ -82,6 +82,7 @@ The Crew itself uses these when it replies in chat.
 | `cockpit crew react` | Adds or removes a reaction. Not available in Chatwork |
 | `cockpit crew thread` | Creates or renames a thread; Discord forum posts also support reading and changing tags, closing, and reopening. Not available in Chatwork |
 | `cockpit crew history` | Reads recent messages in a place, or a linked message |
+| `cockpit crew files [<crew>] --message <message_id>` | Saves attachments from a Chatwork, Slack, or Discord message that `history` can read. Files stay on this computer for 7 days, up to 100 MB each. Use `--file <name>` to save only files with that name |
 | `cockpit crew search` | Searches past Discord messages by words, author, date range, and place ([below](#search-past-discord-messages)) |
 | `cockpit crew threads` | Lists the threads it can read. Not available in Chatwork |
 

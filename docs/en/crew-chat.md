@@ -4,7 +4,7 @@
 
 Connect a Crew to Discord, Slack, Chatwork, LINE, or LINE WORKS, and switch an existing Google Chat connection to the new method. All but Discord and Slack require membership.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-chat)
 
 Connect a Crew to Discord, Slack, Chatwork, Google Chat, LINE, or LINE WORKS to talk to it there. Chatwork, Google Chat, LINE, and LINE WORKS require AGI Lab membership. Even without a chat connection, you can talk to the Crew inside Cockpit. One Crew can be connected to all six.
 
@@ -177,7 +177,7 @@ These messages reach the Crew. As in the other chats, whether they reach it depe
 - DMs to the Crew's account
 - Messages that address the Crew with TO
 - Replies to the Crew's messages
-- Files attached to messages (up to 25 MB each)
+- Files attached to messages (up to 100 MB each)
 
 TO ALL alone does not count as a mention of the Crew.
 

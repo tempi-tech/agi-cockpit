@@ -4,7 +4,7 @@
 
 Learn how to choose who may talk to a Crew, where it responds, and its active hours, how owners differ from others, and how to let in people waiting for approval.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
+> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-people)
 
 Messages reach the Crew when both the person and place are allowed, or when an owner has allowed that person’s DMs individually. You set both in the **Connection** tab of the Crew's settings, separately for Discord, Slack, and Chatwork (Chatwork is for members). For the steps to connect a chat, see [Connect a chat](https://agi-labo.com/en/tools/cockpit/docs/crew-chat). Inside Cockpit, owners can always talk to the Crew.
 
@@ -66,7 +66,9 @@ Press **Allow** under **Waiting for approval** in the **Connection** tab, or cho
 - **On other chat services, and for messages sent in another place, nothing else they sent while waiting reaches it.** If needed, ask them to send it again
 - **Allow lets them talk in DMs and every place the Crew listens to.** To limit them to one channel, do not allow them; add them to **Who can talk only in this channel** for that channel instead
 
-If the Crew is stopped, or an attachment has been deleted and cannot be fetched again, Cockpit only removes the ⏳ and delivers nothing. The later messages are not delivered either. Choosing **Decline** or **Deny** removes the ⏳ and delivers nothing.
+If the Crew is stopped or disconnected, receiving is off in that place, or active hours prevent delivery, approval leaves the settings unchanged. The message and its attachments stay pending with the ⏳. The same applies when you restore a channel. Follow the on-screen instructions and try again once the Crew can receive the message.
+
+If an attachment has been deleted and cannot be fetched again, Cockpit only removes the ⏳ and delivers nothing. The later messages are not delivered either. Choosing **Decline** or **Deny** removes the ⏳ and delivers nothing.
 
 The later messages have known limits.
 
