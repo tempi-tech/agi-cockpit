@@ -4,6 +4,31 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.4 — 2026-12-29
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, improvement, improvement, fix, fix, fix -->
+
+- Added a way for a Crew to get attachments from past Chatwork and Slack messages.
+- Raised the size limit for attachments a Crew can receive from 25 MB to 100 MB per file.
+- Improved the safety of confirmations when you approve messages to a Crew.
+- Fixed background processing not starting in released versions, which could stop Goal updates and leave agent integration settings unwritten.
+- Fixed held messages and their attachments being lost when you approved or restored them while the Crew was stopped, not receiving, or outside its active hours.
+- Fixed finished one-time schedules being removed by the bulk delete after you moved them to a future time and kept them paused.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Crew が、Chatwork と Slack の過去の投稿から添付ファイルを取り出せるようになりました。
+- Crew が受け取れる添付ファイルの上限を、1 つ 25 MB から 100 MB に上げました。
+- Crew の発言を承認する時の確認の安全性を高めました。
+- 配布版で裏の処理が起動せず、Goal の表示が更新されなかったり、エージェントの連携の設定が書き込まれなかったりする不具合を修正しました。
+- Crew が停止中・受信オフ・活動時間外の時に、保留中の発言を承認したり元に戻したりすると、発言と添付が消える不具合を修正しました。
+- 実行し終えた一度きりの予定を未来の日時に変えて止めておくと、「まとめて消す」で消える不具合を修正しました。
+
+</details>
+
 ## v5.7.3 — 2026-12-28
 
 **Type:** patch · **Platforms:** macOS, Linux
