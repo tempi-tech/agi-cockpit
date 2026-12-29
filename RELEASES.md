@@ -11,7 +11,7 @@ English is the primary language for these generated release notes. Download the 
 <!-- changeTypes: improvement, improvement, improvement, fix, fix, fix -->
 
 - Added a way for a Crew to get attachments from past Chatwork and Slack messages.
-- Raised the size limit for attachments a Crew can receive from 25 MB to 100 MB per file.
+- Changed the size limit for attachments a Crew can receive from 25 MB to 100 MB per file.
 - Improved the safety of confirmations when you approve messages to a Crew.
 - Fixed background processing not starting in released versions, which could stop Goal updates and leave agent integration settings unwritten.
 - Fixed held messages and their attachments being lost when you approved or restored them while the Crew was stopped, not receiving, or outside its active hours.
