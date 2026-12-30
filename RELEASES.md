@@ -4,6 +4,37 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.5 — 2026-12-30
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, fix, fix, fix, fix, fix, fix, fix, fix -->
+
+- Changed the Grok Build model list to include Grok 4.7, which is now the default if you have not chosen a model.
+- Reduced cases where Cockpit stopped responding for seconds or longer on Windows, such as after startup.
+- Fixed Ask answers and other queued messages sometimes not reaching a task that had stopped with an error.
+- Fixed messages and attachments sometimes being lost on mobile when the connection dropped during Send now.
+- Fixed tasks created on mobile sometimes going into a different project from the one you chose.
+- Fixed Complete all and Delete all also including child tasks shown under other headings.
+- Fixed the in-app browser from the previous view sometimes staying in the side panel after you switched tasks or Crews.
+- Fixed being unable to choose an account after changing the agent for a single Crew conversation.
+- Fixed the CLI sometimes opening the desktop app on Linux while the headless service was stopped.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Grok Build のモデルの一覧を新しくし、Grok 4.7 を選べるようにしました。まだモデルを選んでいない時の既定も Grok 4.7 になります。
+- Windows で、起動した後などに画面が数秒から数十秒「応答なし」になることがある不具合を軽減しました。
+- エラーで止まったタスクに、Ask の回答などのキューの内容が届かないことがある不具合を修正しました。
+- スマホで「今すぐ送る」の途中に接続が切れると、文と添付が失われることがある不具合を修正しました。
+- スマホで作ったタスクが、選んだものとは別のプロジェクトに入ることがある不具合を修正しました。
+- 「すべて完了」「すべて削除」で、別の見出しにある子タスクまで対象になる不具合を修正しました。
+- タスクや Crew を切り替えた時に、前の画面の内蔵ブラウザーがサイドパネルに残ることがある不具合を修正しました。
+- Crew の会話ごとにエージェントを変えた後、そのエージェントのアカウントを選べない不具合を修正しました。
+- Linux で画面なしのサービスを止めている間に CLI を使うと、画面ありの Cockpit が起動することがある不具合を修正しました。
+
+</details>
+
 ## v5.7.4 — 2026-12-29
 
 **Type:** patch · **Platforms:** macOS, Linux
