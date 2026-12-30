@@ -4,7 +4,7 @@
 
 利用するAIエージェントを確認し、Cockpit skillとcockpitコマンドを準備して、最初のタスクを作れる状態にする手順です。
 
-> AGI Cockpit 5.7.2で2026-12-25に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
+> AGI Cockpit 5.7.5で2026-12-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
 
 この手順を終えると、利用するエージェントとCockpit連携が準備され、最初のタスクを作成できます。初回起動時に自動で開かなかった場合は、画面左下のアプリメニューから「セットアップ」→「初回セットアップ」を開きます。
 
@@ -92,6 +92,8 @@ CLIでは `cockpit settings get app.launchAtLogin` で確認し、`cockpit setti
 ### サービスとして動かし続ける
 
 ログアウトや再起動の後も動かすには、`cockpit setup service install --app /absolute/path/to/AGI-Cockpit.AppImage`で内容を確認し、`--confirm`を追加して適用します。ランチャーは恒久的な場所に置いてください。FUSEがない場合やAppArmorが非特権ユーザー名前空間を制限する場合は、deb版の`/opt/AGI Cockpit/AppRun`を使います。Electronのサンドボックスは無効にしないでください。`cockpit setup service status`で準備状態と最後の終了理由を確認でき、ログは`journalctl --user -u agicockpit.service`で読めます。
+
+この方法でサービスを導入すると、サービスの停止中にローカルのCockpitを必要とするコマンドを実行しても、デスクトップアプリやサービスは自動で起動しません。`service_stopped` が出たら、`systemctl --user start agicockpit.service` で起動し、`cockpit setup service status` で準備ができたことを確認してから、元のコマンドを再実行します。
 
 ログアウト後も動かすにはユーザーのlinger設定が必要です。セットアップが示す`loginctl enable-linger <uid>`に従ってください。Cockpitはlingerを有効にせず、rootでも実行しません。一時的に会員資格を確認できない時は終了コード75となり、systemdが再試行します。起動拒否は78で再試行しないため、表示された規約・鍵・サインインの問題をセットアップで直してください。再試行の間隔とサービスの削除はセットアップのリファレンスを参照してください。
 

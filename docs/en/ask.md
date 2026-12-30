@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -209,6 +209,8 @@ In the PWA **Inbox**, the Ask summary, questions, choices, descriptions, and the
 Until the answer reaches the task, the queue labels it as an Ask and summarizes its selections, free-form input, and attachments first. After delivery, the conversation history also presents the answer first; expand **Question and details** to inspect the original question, responder, and raw payload.
 
 If the task is running, the answer enters the shared Queue as **Answered · waiting to send** and leaves the open Ask list. On Desktop and the PWA, surfaces with interrupt support offer the lightning button, **Interrupt and send this queued message now**, to send the selected answer immediately. Its structured answer, responder, and attachments stay intact, and the remaining queue order is preserved. A pending approval, tool question, or unavailable session shows a reason and leaves the answer queued for automatic delivery.
+
+If the original task stops with an error before it receives your answer, Cockpit tries to resume the task and deliver the queued answer. If an approval or tool question is pending, respond to it first.
 
 Before sending starts, **Edit answer in the Ask** withdraws the queued answer and reopens the Ask with its selections, text, and attachments as a shared draft. **Delete answer** withdraws it and reopens the Ask blank. Neither delivers the old answer. Editing does not reserve the Ask for you: another client can answer it. Reopening closes the old Discord and Slack copies, whose buttons and forms no longer work. Device-connection approvals take effect when answered and cannot be withdrawn. Sending, delivered, and unconfirmed answers cannot be edited, deleted, or interrupted again. See [Task details](https://agi-labo.com/en/tools/cockpit/docs/task-details#follow-up-queue-interrupt-and-resume) for recovery after failed or unconfirmed delivery.
 

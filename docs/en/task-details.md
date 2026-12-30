@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.4.2 on 2026-12-12. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -56,6 +56,8 @@ Before delivery, an ordinary queued message can be edited, sent now, or removed.
 The owner can also edit, remove, or send now messages queued by an agent or Cockpit. These show their sender; saving changed text delivers it as the owner's message and marks it **Edited by the owner**. Attachments remain. Saving unchanged text preserves the sender's authority. While its inline editor is open, the message waits for up to 10 minutes; **Cancel** releases it. Removing it does not notify the sender. Unsent Ask answers have separate Edit and Delete actions described below. Discord, Slack, and Chatwork messages cannot be edited or sent now this way. The CLI operations are owner-only: see [Manage a Queue](https://agi-labo.com/en/tools/cockpit/docs/task-management#manage-a-queue-as-the-owner).
 
 The Queue is shared by Desktop and the PWA, with Ask answers and ordinary messages in registration order. Entries that still need attention, including waiting, delivering, and failed entries, survive closing a view or restarting Cockpit. Once delivery is confirmed and the entry appears in the conversation, it leaves the Queue instead of remaining as a sent item.
+
+If a task stops with an error, Cockpit tries to resume it to deliver queued messages and Ask answers. Delivery waits until you respond to any pending approval request or tool question.
 
 An Ask answer is summarized with its selections, free-form input, and attachments first. Expand it to inspect the full answer together with the question, responder, and raw payload. Before sending starts, **Edit** reopens the Ask with the previous selections, text, and attachments as a draft; **Delete** reopens it blank. The task does not receive the withdrawn answer. See [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) for restrictions.
 

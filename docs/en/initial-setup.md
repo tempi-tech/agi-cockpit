@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.7.2 on 2026-12-25. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -92,6 +92,8 @@ If an older limited setup cannot issue a device code, update to 5.2.4 and retry.
 ### Keep it running as a service
 
 To keep it running after logout or reboot, preview `cockpit setup service install --app /absolute/path/to/AGI-Cockpit.AppImage`, then add `--confirm` to apply it. Keep the launcher at a permanent path. Use `/opt/AGI Cockpit/AppRun` for the deb package, especially without FUSE or where AppArmor restricts unprivileged user namespaces. Do not disable Electron sandboxing. Run `cockpit setup service status` to inspect readiness and the last exit; logs are in `journalctl --user -u agicockpit.service`.
+
+With this service installed, commands that need a local Cockpit instance won’t open the desktop app or start the stopped service. If you see `service_stopped`, run `systemctl --user start agicockpit.service`. Check readiness with `cockpit setup service status`, then retry your command.
 
 The service needs user lingering to run after logout. Follow the `loginctl enable-linger <uid>` command reported by setup; Cockpit does not enable it or run as root. A temporary membership-verification failure exits 75 and is retried by systemd. Refused startup exits 78 and is not retried; fix the reported terms, key, or sign-in problem with setup. See the setup reference for restart timing and service removal.
 

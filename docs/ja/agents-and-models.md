@@ -4,7 +4,7 @@
 
 10種類のエージェント、ネイティブUIとターミナル、モデル、推論レベル、アカウント、承認、再開、使用量の違いを説明します。
 
-> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/agents-and-models)
+> AGI Cockpit 5.7.5で2026-12-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpitでは、同じタスク作成面から10種類のエージェントを選べます。ただし、UIモード、モデル、推論レベル、アカウント、承認、再開などの対応は同一ではありません。表示された設定だけが、そのエージェントと実行面で利用できる現在の選択肢です。
 
@@ -178,6 +178,8 @@ CockpitにはMuse Code用の組み込みモデル一覧がありません。セ�
 Contributorモデルは既定でモデル一覧に表示されません。**設定 → ハーネス → Muse Code → Contributor モデルを表示**、または `cockpit settings set agents.museContributorModelsEnabled true` で表示できます。この設定は選択済みのモデルを変更しません。モデル未指定のネイティブUIは、一覧のcontributor以外の既定モデルで開始します。ネイティブUIでは、Contributorモデルを明示的に選んだときだけ、そのセッションのContributorモードを有効にします。通常モデルとContributorモデルを切り替えるときは、応答後のバックグラウンド確認を含め、Muse Codeの処理が完了するまで待ってください。会話やコードが学習に使われる場合があるため、選択時はMuse Codeの利用条件を確認してください。適用時には会話内に一行のデータ利用通知を表示します。
 
 `cockpit task create --agent-type muse --ui-mode visual --model <id>`と`cockpit task model <id> --model <model-id>`は、Muse Codeの未掲載モデルIDも受け付けます。入力したIDをそのまま渡して会話に通知し、利用できない場合は次のメッセージでMuse Codeのエラーを表示します。未掲載モデルはMuse Codeの既定推論レベルで実行し、`task model`での明示的な`--effort`指定を拒否します。掲載モデルで未対応のレベルを指定すると、そのモデルの既定値を使い、推論レベルのないモデルには指定しません。Muse Codeには速度tier、カスタムシステムプロンプト、Goal、外部セッション取り込みの選択肢はありません。
+
+Grok BuildのネイティブUIでは、モデルをまだ選んでいない場合は **Grok 4.7** が既定です。組み込みの候補には **Grok 4.7 Fast** もあります。アカウントごとに選べるモデルは、モデル一覧で確認してください。
 
 Grok Build CLI 2.xのログイン、使用量表示、モデル一覧、ネイティブUIのタスクに対応しています。2.xでは、モデルごとの推論レベルと既定値をCLIの一覧から取得します。1.xの既定値は従来どおりです。CLIのバージョンやアカウントを変えた後は、現在のアカウントでモデル一覧を再取得してから選んでください。
 

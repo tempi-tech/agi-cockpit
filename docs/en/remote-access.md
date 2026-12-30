@@ -4,7 +4,7 @@
 
 Connect to AGI Cockpit from a browser while away using Cockpit Connect, or Tailscale and HTTPS.
 
-> Verified with AGI Cockpit 5.7.0 on 2026-12-23. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. Cockpit Connect works without Tailscale. You can also choose Tailscale and HTTPS.
 
@@ -130,6 +130,8 @@ While the PWA checks a saved connection during reconnection, it keeps the curren
 
 The PWA is an operating surface for checking progress and decisions from another location. Enable remote access and configure its transport and HTTPS certificate in Desktop. Not every Desktop setting or result view is available in the PWA.
 
+When creating a task in the PWA, choose the project it should belong to. The task stays in the selected project even if several projects share the same folder.
+
 The PWA stores an in-progress message body per task in `sessionStorage`. Switching tasks or reloading the page or an embedded remote-task view in the same browser tab restores the draft. Drafts do not synchronize to another device and are not persistent storage beyond the browser tab session. Sending or clearing a draft removes it, and drafts for tasks that disappear are pruned after the task list has synchronized.
 
 The task panel in task details provides context-dependent tabs for child tasks, HTML Surface, an image opened from the conversation, diff, Cockpit Browser, App Surface, terminal, skills, Fleet, Creative Studio artifacts, and Talk Room. On a wide screen it appears beside the chat; on a narrow screen it remains a bottom sheet. A wider three-column layout can keep the task navigator visible too. Changing width or orientation preserves the open tab, target, drafts, and scroll positions while the presentation switches. Cockpit Browser shows a still image of a host tab inside the task's assigned Browser Identity, refreshes it every ten seconds while visible, and provides four controls that scroll the host page. Scrolling also changes the host-side position, but the PWA does not activate links, type, or submit forms. See [cockpit browser](https://agi-labo.com/en/tools/cockpit/docs/browser#inspect-a-host-tab-from-the-pwa) for scope, limits, and storage boundaries.
@@ -235,6 +237,8 @@ On connection or reconnection, the PWA compares its running screen with the one 
 Unsent text for Crew main sessions, individual sessions, and **New session** is also kept in the same browser tab’s `sessionStorage` and restored after a reload. This retains text; restoration of unsent file attachments is not guaranteed. Drafts do not synchronize to another device or persist beyond the tab session.
 
 The PWA send queue starts collapsed, showing its count and the first item’s preview. Expand its heading to edit, delete, or send individual waiting messages now. Failed or unconfirmed delivery indicators and the control to resume a paused queue remain visible while collapsed. Collapsing does not pause delivery.
+
+If you lose connection after tapping **Send now** in a task’s queue, Cockpit keeps the message and its attachments. Check the conversation and queue after reconnecting. If you see **Delivery unconfirmed**, automatic retries stop to avoid sending the message twice.
 
 ## Reconnection diagnostics
 

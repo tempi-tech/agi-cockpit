@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -251,6 +251,8 @@ Shared notes are stored in Cockpit's data folder, outside the Crew's home. The o
 In a place session or a Cockpit-only session, open the composer’s model menu to choose its harness and model. When starting **New session**, choose them, and the reasoning effort as well, before sending the first message. The effort starts at the Crew's setting and falls back to the model's default when the chosen harness or model cannot use it. The new session starts at the effort shown. Without a separate choice, the session follows the Crew’s settings. The main conversation’s model menu changes the Crew’s settings; other sessions with their own choices keep them.
 
 A model change applies from the next turn. A harness change waits for the current turn to finish and starts a new conversation with shared notes; the full previous context is not carried over. The session keeps the Crew’s account and approval constraints. The menu supports Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit. Muse Code can run a Crew but is not offered as a destination in this switch menu.
+
+If you chose a different harness for just one conversation, wait for the switch to finish. If the harness supports account switching, you can then choose its account in the composer. This changes only that conversation and leaves the Crew’s default account unchanged.
 
 On Desktop, hovering over a multi-session Crew’s row opens its session list beside the row. Select a conversation there to open it. DM rows show the contact’s profile picture when available.
 
