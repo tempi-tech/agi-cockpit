@@ -6,7 +6,7 @@ English is the primary language for these generated release notes. Download the 
 
 ## v5.7.5 — 2026-12-30
 
-**Type:** patch · **Platforms:** macOS
+**Type:** patch · **Platforms:** macOS, Linux
 
 <!-- changeTypes: improvement, fix, fix, fix, fix, fix, fix, fix, fix -->
 
