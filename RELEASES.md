@@ -10,10 +10,10 @@ English is the primary language for these generated release notes. Download the 
 
 <!-- changeTypes: improvement, feature, improvement, improvement, fix, fix, fix, fix, fix, fix, fix -->
 
-- Terminal tasks now show as stopped when their agent ends, and your next message, an Ask answer, or Resume continues the same conversation.
+- Improved how terminal tasks resume. When the agent ends, the task shows as stopped. Your next message, an Ask answer, or Resume continues the same conversation.
 - Added an Ask for the additional-folder trust prompt that appears when a Claude terminal task resumes, so you can also answer it from your phone.
 - Reduced typing delays in the mobile and browser app when you have many tasks.
-- Cockpit without a screen (Linux) now starts again on its own once your membership is active after a failed membership check.
+- Improved recovery after a failed membership check on Linux. Cockpit running without a screen now restarts automatically when your membership is active again.
 - Fixed the browser sign-in page opening each time usage was checked while Claude was signed out.
 - Fixed Send now missing from your queued messages in child tasks and some other tasks in the mobile and browser app.
 - Reduced cases where Cockpit stopped responding for a long time when a task's contents were loaded after very large output.
