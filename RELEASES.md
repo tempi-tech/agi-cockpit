@@ -4,6 +4,41 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.6 — 2026-12-31
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: improvement, feature, improvement, improvement, fix, fix, fix, fix, fix, fix, fix -->
+
+- Terminal tasks now show as stopped when their agent ends, and your next message, an Ask answer, or Resume continues the same conversation.
+- Added an Ask for the additional-folder trust prompt that appears when a Claude terminal task resumes, so you can also answer it from your phone.
+- Reduced typing delays in the mobile and browser app when you have many tasks.
+- Cockpit without a screen (Linux) now starts again on its own once your membership is active after a failed membership check.
+- Fixed the browser sign-in page opening each time usage was checked while Claude was signed out.
+- Fixed Send now missing from your queued messages in child tasks and some other tasks in the mobile and browser app.
+- Reduced cases where Cockpit stopped responding for a long time when a task's contents were loaded after very large output.
+- Fixed parts of a conversation sometimes not being saved during very large bursts of output. Cockpit now shows a warning in the conversation if it cannot save them.
+- Fixed very large Claude conversations sometimes resuming from older content after switching accounts.
+- Fixed the verification link in Antigravity authentication errors not being clickable.
+- Fixed the conversation ID not being passed correctly when resuming Codex in the terminal view on Windows.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- ターミナル表示のタスクで、エージェントが終わると「停止中」になり、次の依頼や Ask の回答、「再開」で同じ会話の続きを始めるようにしました。
+- ターミナル表示の Claude のタスクを再開した時に出る、追加フォルダの信頼の確認に、Ask で答えられるようにしました。スマホからも答えられます。
+- スマホ・ブラウザー版で、タスクが多い時の文字入力の遅れを減らしました。
+- 画面なしの Cockpit（Linux）が、会員の確認で止まった後、会員に戻ると自動で動き出すようにしました。
+- Claude のサインインが切れていると、使用量の確認のたびにブラウザーのサインイン画面が開くことがある不具合を修正しました。
+- スマホ・ブラウザー版で、子タスクなどのキューにある自分の文に「今すぐ送信」が出ない不具合を修正しました。
+- 大量の出力の後にタスクの内容を読み込むと、画面が長く「応答なし」になることがある不具合を軽減しました。
+- 短い間に大量の出力があると、会話の記録の一部が保存されないことがある不具合を修正しました。保存できなかった時は、会話に警告を出します。
+- Claude のアカウントを切り替えた時、会話の記録がとても大きいと、古い内容から再開することがある不具合を修正しました。
+- Antigravity の認証エラーで、確認用のリンクを押せない不具合を修正しました。
+- Windows のターミナル表示で、Codex を再開した時に前の会話の番号が正しく渡らない不具合を修正しました。
+
+</details>
+
 ## v5.7.5 — 2026-12-30
 
 **Type:** patch · **Platforms:** macOS, Linux
