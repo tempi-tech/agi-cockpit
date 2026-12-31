@@ -4,7 +4,7 @@
 
 Connect to AGI Cockpit from a browser while away using Cockpit Connect, or Tailscale and HTTPS.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
+> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/remote-access)
 
 Remote access lets you connect to the computer running AGI Cockpit from a phone, tablet, or another computer. Cockpit Connect works without Tailscale. You can also choose Tailscale and HTTPS.
 
@@ -237,6 +237,8 @@ On connection or reconnection, the PWA compares its running screen with the one 
 Unsent text for Crew main sessions, individual sessions, and **New session** is also kept in the same browser tab’s `sessionStorage` and restored after a reload. This retains text; restoration of unsent file attachments is not guaranteed. Drafts do not synchronize to another device or persist beyond the tab session.
 
 The PWA send queue starts collapsed, showing its count and the first item’s preview. Expand its heading to edit, delete, or send individual waiting messages now. Failed or unconfirmed delivery indicators and the control to resume a paused queue remain visible while collapsed. Collapsing does not pause delivery.
+
+In a child task, you can also expand the queue and tap **Send now** on your own waiting message.
 
 If you lose connection after tapping **Send now** in a task’s queue, Cockpit keeps the message and its attachments. Check the conversation and queue after reconnecting. If you see **Delivery unconfirmed**, automatic retries stop to avoid sending the message twice.
 

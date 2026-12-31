@@ -4,7 +4,7 @@
 
 利用するAIエージェントを確認し、Cockpit skillとcockpitコマンドを準備して、最初のタスクを作れる状態にする手順です。
 
-> AGI Cockpit 5.7.5で2026-12-30に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
+> AGI Cockpit 5.7.6で2026-12-31に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/initial-setup)
 
 この手順を終えると、利用するエージェントとCockpit連携が準備され、最初のタスクを作成できます。初回起動時に自動で開かなかった場合は、画面左下のアプリメニューから「セットアップ」→「初回セットアップ」を開きます。
 
@@ -96,6 +96,8 @@ CLIでは `cockpit settings get app.launchAtLogin` で確認し、`cockpit setti
 この方法でサービスを導入すると、サービスの停止中にローカルのCockpitを必要とするコマンドを実行しても、デスクトップアプリやサービスは自動で起動しません。`service_stopped` が出たら、`systemctl --user start agicockpit.service` で起動し、`cockpit setup service status` で準備ができたことを確認してから、元のコマンドを再実行します。
 
 ログアウト後も動かすにはユーザーのlinger設定が必要です。セットアップが示す`loginctl enable-linger <uid>`に従ってください。Cockpitはlingerを有効にせず、rootでも実行しません。一時的に会員資格を確認できない時は終了コード75となり、systemdが再試行します。起動拒否は78で再試行しないため、表示された規約・鍵・サインインの問題をセットアップで直してください。再試行の間隔とサービスの削除はセットアップのリファレンスを参照してください。
+
+会員資格が切れると、画面なしで動作中のCockpitはタスクを停止し、通常は終了コード75（`membership-required`）で終了します。systemdのユーザーサービスは約30〜50分ごとに会員資格を確認し、有効と確認できると自動でCockpitを起動します。待機中はタスク、クルー、自動実行、リモートアクセスは動きません。`cockpit setup service status`の`waiting.nextCheckAt`で次回の確認予定がわかります。サービスを使わない場合は、自分で`--headless`を付けて起動し直してください。
 
 ヘッドレスのRemote AccessはTailscaleとHTTPSだけに対応し、ConnectとローカルネットワークのHTTPは使えません。明示的に無効にしていなければ、本体の起動後に自動で開始します。TailscaleとHTTPS証明書を準備し、PWAかCLIで操作してください。デスクトップのウィンドウ・通知・音・グローバルショートカット・OSブラウザーでのサインインはありません。Askや承認待ちは遠隔で回答します。ブラウザーが必要なチャット接続手順など、セットアップのリファレンスで未検証とした機能は、実際のヘッドレス機で未検証です。
 

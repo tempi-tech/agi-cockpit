@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -25,9 +25,11 @@ Cockpit confirms the same Goal became active before reporting success. A short n
 - **Interrupt current turn** stops current processing and switches to the instruction you entered.
 - **Resume** reconnects an unfinished task to its saved session after its process stopped, such as after an app restart.
 
+When an agent exits in the terminal UI, the task shows **Stopped: the agent has ended**. Opening the task leaves it stopped. Send your next message, answer an Ask, or select **Resume** to continue the saved conversation.
+
 A Terminal task cannot restore its previous shell process, so resume starts a new shell in the same directory. Native UI for Cursor, Qoder, Grok Build, and Muse Code reconnects to its supported saved conversation.
 
-Tasks without a session yet remain in the task list after restarting Cockpit. Opening a terminal UI agent task that has no saved session starts a new conversation in the same task; a notice makes this explicit. This also applies to `cockpit task resume`. A task marked `startFailed` instead requires `cockpit task retry-start <id>`.
+If Cockpit cannot identify the previous conversation, it starts a new one in the same task. If the agent exited before receiving your first message, select **Resume** and send it again. For a task marked `startFailed`, use `cockpit task retry-start <id>`.
 
 Codex Native UI preserves the task’s automatic-review setting when resuming its conversation. If Codex reports a different effective reviewer, Cockpit reconciles the approval mode and shows a notice; resuming does not silently grant full access.
 
@@ -204,6 +206,8 @@ Use `cockpit pinned-answers list <task-id> --all` to obtain answer IDs, then `pi
 Select **Find in content**, or press Cmd+F on macOS / Ctrl+F on Windows and Linux while the chat is active. Enter literal text to highlight matches and show the match count. Enter moves forward, Shift+Enter moves backward, and Esc closes search. For a long conversation, Cockpit also searches saved history page by page and loads the required range when you move to a match. If it could not read the complete conversation, use the displayed retry action. Search covers conversation content available to that task, not every task or unavailable archived output. This in-content search is a Desktop feature, distinct from PWA task-list search.
 
 ## Inspect errors and tool runs
+
+If you see “Part of this conversation could not be saved.” in the conversation, some content may be missing when you reopen the history. Copy anything you need while it is still visible.
 
 When Cockpit Agent cannot load pending approvals from OpenCode, Desktop and the PWA show a warning. You can still answer approvals already received, but other approvals may be waiting. An empty list does not mean the task is ready for another prompt. If the turn does not continue, stop it and try again.
 

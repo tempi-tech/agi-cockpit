@@ -4,7 +4,7 @@
 
 Check an AI agent, prepare the Cockpit skill and cockpit command, and reach the point where you can create your first task.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
+> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/initial-setup)
 
 By the end of this guide, an agent and the Cockpit integration will be ready for your first task. If the flow did not open on first launch, use the app menu in the lower-left corner and select **Setup** → **First-run setup**.
 
@@ -96,6 +96,8 @@ To keep it running after logout or reboot, preview `cockpit setup service instal
 With this service installed, commands that need a local Cockpit instance won’t open the desktop app or start the stopped service. If you see `service_stopped`, run `systemctl --user start agicockpit.service`. Check readiness with `cockpit setup service status`, then retry your command.
 
 The service needs user lingering to run after logout. Follow the `loginctl enable-linger <uid>` command reported by setup; Cockpit does not enable it or run as root. A temporary membership-verification failure exits 75 and is retried by systemd. Refused startup exits 78 and is not retried; fix the reported terms, key, or sign-in problem with setup. See the setup reference for restart timing and service removal.
+
+If your membership lapses, headless Cockpit stops its tasks and normally exits with code 75 (`membership-required`). The systemd user service checks again about every 30–50 minutes and starts Cockpit automatically once it confirms an active membership. Tasks, Crews, Autoruns, and Remote Access stay off while it waits. Run `cockpit setup service status` and look for `waiting.nextCheckAt` to see when the next check is due. If you run Cockpit without a service manager, start it again yourself with `--headless`.
 
 Headless Remote Access uses Tailscale and HTTPS only; Connect and local-network HTTP are unavailable. It starts automatically after core startup unless explicitly disabled. Prepare Tailscale and its HTTPS certificate, then use the PWA or CLI. There are no desktop windows, notifications, sounds, global shortcuts, or OS-browser sign-ins. Pending Asks and approvals must be answered remotely. Browser-dependent chat setup and other features marked unverified in the setup reference have not been verified on real headless hardware.
 

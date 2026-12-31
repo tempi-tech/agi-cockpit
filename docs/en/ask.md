@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -32,6 +32,15 @@ When the PWA Inbox has multiple cards, the previous and next controls and positi
 | `cockpit display` | Puts information in front of the person | Does not wait for a response or resume the task |
 
 An Ask answer is not itself permission to operate on the OS or an external service. An action that needs permission can still trigger a separate tool approval after the person confirms the direction through Ask.
+
+## Review an additional folder in Claude Code
+
+When you resume Claude Code in the terminal UI, it may ask whether you trust an additional project folder. Check the path in Ask on Desktop or in the PWA **Inbox** on your phone. Claude receives your pending message only after you answer.
+
+- **Trust and add it** lets Claude read, modify, and run files in that folder.
+- **Start without it** continues the conversation without that folder.
+
+If Cockpit cannot read the path or Claude offers no way to start without the folder, no Ask appears. Answer directly in the terminal. You cannot answer this prompt with `cockpit ask answer`.
 
 ## How password input requests differ
 

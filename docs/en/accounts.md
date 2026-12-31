@@ -4,7 +4,7 @@
 
 Register isolated agent accounts and use Auto selection, pinned profiles, live task switching, and usage-limit recovery safely.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
+> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/accounts)
 
 AGI Cockpit account profiles isolate multiple sign-ins for the same agent provider and let tasks, Autoruns, and Fleet runs choose between them. Profiles are supported for Claude, Codex, Antigravity, Cursor, Qoder, and Grok Build.
 
@@ -78,6 +78,8 @@ For Codex, Cockpit retrieves usage and rate limits from the Codex CLI app server
 
 Antigravity sign-in runs the official `agy acp --login`; Agy owns authentication and credential storage. Cockpit does not read, refresh, copy, or reinject its credential contents. Additional profiles are available only on macOS, where Cockpit verifies the profile Keychain is first before launching. Windows and Linux support the default account only because their OS keyring is shared. Existing profiles remain available for explicit rename or removal. Additional-profile login and native Windows/Linux ACP operation remain unverified.
 
+If an Antigravity authentication error includes a verification link, open it and follow the instructions on the page.
+
 For Claude’s default account, when Cockpit can verify the owner of the current credentials, it uses that email address in Settings, usage, task creation, and conversation account displays. When verification is unavailable, it may use the existing account record; the displayed address alone does not prove that the current owner was verified. Check the intended account before use.
 
 ### Credential storage for additional accounts
@@ -99,6 +101,8 @@ Antigravity usage is checked only when the Desktop or PWA Usage panel opens, usi
 An unused Antigravity window reported as 100% remaining without a reset time is still shown, so the five-hour limit can appear alongside the weekly limit before it has been used. No reset countdown appears for that window, and unused windows alone do not confirm sign-in. A partly used window without a reset time or a window with an expired reset time is omitted. When a limit is exhausted, the usage message identifies its model group and window.
 
 Open **Usage** in Desktop to compare the reported allowances for each provider and account. Each quota shows its remaining percentage directly below the ring. Hover over or select a quota to see its account, allowance, reset time, and **Resets in** countdown when a reset time is available. The details also show the data source and last update; use **Refresh usage** to retrieve usage again. Cockpit does not invent a percentage for an unknown quota, authentication error, observation-only status row, or the Cockpit Agent balance display.
+
+When you are signed out of Claude, checking usage does not open a browser sign-in page. Sign back in to the Claude account you want to check.
 
 Claude accounts whose plans have no five-hour window still show the usage windows the provider supplies, including weekly or model-specific limits. The CLI omits `usage.fiveHour` for those accounts. Auto evaluates their available windows rather than treating the missing five-hour window as exhausted.
 
