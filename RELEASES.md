@@ -4,6 +4,53 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.7 — 2027-01-01
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: feature, feature, feature, feature, improvement, improvement, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix, fix -->
+
+- Added an overview that fits your Crew organization chart on one page, and a way to save it as a PNG image.
+- Added automatic continuation, once after startup, for Crew work interrupted when Cockpit quits or updates.
+- Added date and time dividers in conversations where the day changes or 30 minutes or more pass.
+- Added the date and time each queued message was added.
+- Improved additional-folder trust prompts for Claude terminal tasks. You can now answer them with an Ask when creating a task, and folders you already trusted are answered automatically.
+- Improved Connect so it reconnects automatically after it stops with an error.
+- Fixed a case where typing could freeze when you have many Codex conversations.
+- Fixed Cockpit sometimes running out of memory and crashing when opening long Claude conversations with many images.
+- Fixed Antigravity tasks sometimes failing to start because handoff content kept growing each time they were reopened.
+- Fixed Crews retrying endlessly and not receiving messages when handoff content was too long. Cockpit now shows the reason and lets you start a new conversation.
+- Fixed Crews sometimes being unable to continue a request after switching accounts at a usage limit.
+- Fixed some characters being garbled when long Japanese text or HTML was passed to `cockpit ask`.
+- Fixed the file list in the right panel sometimes staying out of date after a refresh on Windows.
+- Fixed asterisks showing around bold text next to Japanese brackets in replies.
+- Fixed tool card titles appearing in English when Cockpit is set to Japanese.
+- Fixed Claude models with dated IDs appearing under hard-to-read names.
+- Fixed notices covering the Save button in Settings.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- クルーの組織図に、全体を 1 枚で見られる「一覧で見る」と、PNG で保存する「画像で保存」を追加しました。
+- Cockpit の終了や更新で途中で切れたクルーの作業を、起動した後に 1 回だけ自動で続けるようにしました。
+- 会話の途中で、日付が変わった所と 30 分以上あいた所に、日時の区切りを表示するようにしました。
+- 送信待ちのメッセージに、送信待ちにした日時を表示するようにしました。
+- ターミナル表示の Claude のタスクを新しく作る時も、追加フォルダの信頼の確認に Ask で答えられるようにしました。前に信頼したフォルダには自動で答えます。
+- Connect がエラーで止まった時に、自動でつなぎ直すようにしました。
+- Codex の会話がたくさんある時に、文字の入力が固まることがある不具合を修正しました。
+- 画像の多い長い Claude の会話を開くと、メモリ不足で Cockpit が落ちることがある不具合を修正しました。
+- Antigravity のタスクを開き直すうちに、引き継ぎの内容が大きくなり続け、始められなくなることがある不具合を修正しました。
+- 引き継ぎの内容が長すぎる時に、クルーが始め直しをくり返し、メッセージが届かない不具合を修正しました。理由を表示し、会話を始め直せるようにしました。
+- 利用上限で別のアカウントに切り替わった後、クルーが依頼の続きを進められないことがある不具合を修正しました。
+- `cockpit ask` に長い日本語の文や HTML を付けると、一部の文字が化ける不具合を修正しました。
+- Windows で、右側のファイル一覧を更新しても古い内容のままになることがある不具合を修正しました。
+- 会話の返事で、かぎかっこなどの太字に「**」がそのまま見える不具合を修正しました。
+- 日本語の画面で、ツールのカードの題が英語のまま出る不具合を修正しました。
+- 日付の付いた Claude のモデルが、読みにくい名前で表示される不具合を修正しました。
+- 設定の画面で、「保存」のボタンに知らせが重なる不具合を修正しました。
+
+</details>
+
 ## v5.7.6 — 2026-12-31
 
 **Type:** patch · **Platforms:** macOS, Linux
