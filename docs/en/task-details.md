@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -53,7 +53,7 @@ In Codex Native UI, undelivered messages received during reconnection stay in th
 
 In Muse Code Native UI on Desktop and the PWA, once Muse Code reports that its reply is complete and only background checks remain, the composer returns to Send and hides the processing indicator. You can send the next message while those checks continue. This does not mean all background work has finished; switching between standard and Contributor models, `/compact`, and `/clear` still require the current work to finish.
 
-Before delivery, an ordinary queued message can be edited, sent now, or removed. **Edit** returns its text and attachments to the composer and removes that entry from the queue; revise it and send it again when ready.
+On Desktop and the PWA, the Queue shows when each message was added. Before delivery, an ordinary queued message can be edited, sent now, or removed. **Edit** returns its text and attachments to the composer and removes that entry from the queue; revise it and send it again when ready.
 
 The owner can also edit, remove, or send now messages queued by an agent or Cockpit. These show their sender; saving changed text delivers it as the owner's message and marks it **Edited by the owner**. Attachments remain. Saving unchanged text preserves the sender's authority. While its inline editor is open, the message waits for up to 10 minutes; **Cancel** releases it. Removing it does not notify the sender. Unsent Ask answers have separate Edit and Delete actions described below. Discord, Slack, and Chatwork messages cannot be edited or sent now this way. The CLI operations are owner-only: see [Manage a Queue](https://agi-labo.com/en/tools/cockpit/docs/task-management#manage-a-queue-as-the-owner).
 
@@ -164,6 +164,8 @@ In a supported Native UI, `/clear` keeps the task but discards its conversation 
 The reset immediately updates every Desktop and PWA view that has the task open. The view that started the reset clears its draft text and attachments; other views keep their drafts. Because the Queue is shared, ordinary messages awaiting delivery or marked as failed are removed from every view. Ask answers and items whose dispatch has started or whose delivery is unconfirmed are not removed by this operation. The conversation shows **Started a new conversation**.
 
 ## Read and quote the conversation
+
+In the native UI on Desktop and the PWA, a date and time divider appears before the next message when the day changes or the conversation has been idle for at least 30 minutes. Time spent running a tool counts as activity.
 
 Turn on **Settings → Display → Expand turn progress by default** to expand progress by default on Desktop and the PWA. It is off by default. You can still expand or collapse each turn individually; that choice overrides the default. The CLI equivalent is:
 

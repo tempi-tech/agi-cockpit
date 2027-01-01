@@ -4,7 +4,7 @@
 
 Learn how a Crew goes from a request to a reply, how it handles messages that arrive while it works, how it hands work to child tasks, and how to stop it or start over.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-work)
 
 A Crew treats a request as one piece of work: it takes the request, works on it itself or hands it to a child task, and returns the result to the person who asked.
 
@@ -91,7 +91,7 @@ If a message from the owner arrives while the Crew is waiting for an approval or
 
 ### Sending a queued message now
 
-Messages you send from the Cockpit message box while the Crew is working wait in the Queue of the Crew's conversation. Each queued message has these buttons, in both Desktop and the PWA.
+The Queue shows when each message was added. Messages you send from the Cockpit message box while the Crew is working wait in the Queue of the Crew's conversation. Each queued message has these buttons, in both Desktop and the PWA.
 
 - **Edit queued message**: lets you revise the text before it arrives
 - **Send now**: stops the current turn and delivers the selected waiting message right away
@@ -104,6 +104,14 @@ If you press **Send now** while an approval or question is waiting, Cockpit asks
 For a Codex Crew, when its conversation is open in another app (the ChatGPT or Codex app, codex in a terminal, and so on), Cockpit cannot resume it. After 3 tries, Cockpit marks the message **Delivery failed** and shows the reason and what to do in the Queue. The messages behind it wait meanwhile, also across a Cockpit restart. Close the other app and press **Retry delivery**, or choose **Mark as handled without resending** or **Remove queued message**. If you cannot close the other app, start the session over. The failed message goes back to its place, but the new conversation does not carry over the old one.
 
 When a chat message from someone or a child task notice is waiting in the Queue, the owner can also edit or remove it. If you edit and save it, it arrives as your message. The sender's name stays. Removing it does not tell the sender.
+
+## Continue work after Cockpit restarts
+
+If quitting, updating, restarting the computer, or a crash interrupts a Crew’s work, Cockpit asks the affected conversation to continue once after startup. This applies to main and individual sessions. Cockpit sends the first request 20 seconds after Crews start, then one every 20 seconds.
+
+Cockpit skips work that was waiting for approval or an answer, that someone stopped, or whose requester it cannot verify. It also skips a stopped Crew, a paused Queue, or a conversation with a newer or queued message. For usage limits and memory guard stops, see [Crew troubleshooting](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble).
+
+This is on by default. To leave interrupted work stopped until the next message, open **Settings → Harnesses → Common** and turn off **Continue Crew work cut off by a Cockpit restart**.
 
 ## How to make a request
 

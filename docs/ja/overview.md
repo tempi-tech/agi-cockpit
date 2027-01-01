@@ -4,7 +4,7 @@
 
 AGI CockpitがどこでAIエージェントを動かし、タスク一覧とタスク詳細を通じて人の判断と成果確認をつなぐのかを説明します。
 
-> AGI Cockpit 5.7.3で2026-12-28に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs)
+> AGI Cockpit 5.7.7で2027-01-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs)
 
 AGI Cockpitは、複数のAIエージェントへ仕事を渡し、進捗、判断要求、成果を一つの場所で監督するデスクトップアプリです。タスクを作るところから、結果を確認し、追加指示を送り、完了にするところまでを同じ作業単位で扱います。
 
@@ -114,7 +114,11 @@ DesktopとPWAの送受信メッセージのカードから元のSlackメッセ�
 
 ### 組織図を確認する
 
-AGIラボ会員は、クルーの「組織」タブで人・Crew・ほかのエージェントの役割、上長、関係をDesktopとPWAから確認できます。組織別・端末別の表示を選び、メンバーを選択して詳細を開けます。画面は閲覧専用です。登録・変更・削除はクルーへ依頼するか、[orgリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/org)のCLIを使います。組織への登録で会話や操作の権限は増えません。保存先と個人情報の制約は[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を確認してください。
+AGIラボ会員は、DesktopとPWAでクルーの「組織」タブを開くと、まず「一覧で見る」で全体を確認できます。上長ごとに配下のメンバーと稼働状況がまとまります。「組織で見る」「端末で見る」に切り替えたり、メンバーを選んで詳細を開いたりできます。
+
+Desktopでは一覧の右上で「画像で保存」を選び、保存先を指定します。組織名、人数、稼働状況、全メンバーが1枚のPNGに収まります。表示後に組織が変わった場合は、最新の一覧を確認してから保存し直してください。PWAでは画像を保存できません。
+
+画面は閲覧専用です。登録・変更・削除はクルーへ依頼するか、[orgリファレンス](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/org)のCLIを使います。組織への登録で会話や操作の権限は増えません。保存先と個人情報の制約は[セキュリティとデータ](https://agi-labo.com/tools/cockpit/docs/security-and-data)を確認してください。
 
 ### Mission（ミッション）
 

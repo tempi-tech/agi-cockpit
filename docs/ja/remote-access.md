@@ -4,7 +4,7 @@
 
 Cockpit Connect、またはTailscaleとHTTPSで、外出先のブラウザーからAGI Cockpitへ接続する手順です。
 
-> AGI Cockpit 5.7.6で2026-12-31に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
+> AGI Cockpit 5.7.7で2027-01-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/remote-access)
 
 リモートアクセスを有効にすると、AGI Cockpitを実行しているコンピューターへ、スマートフォン、タブレット、別のコンピューターのブラウザーから接続できます。Cockpit ConnectならTailscaleなしで接続できます。TailscaleとHTTPSを使う方法も選べます。
 
@@ -31,6 +31,8 @@ Tailscaleが停止中にConnectだけでRemote Accessが始まった場合は、
 ## Cockpit Connectで接続する
 
 v5.6.0から、DesktopのリモートアクセスにCockpit Connectの操作欄を表示します。AGIラボ会員のアカウントでサインインし、Connectをオンにして、表示された固定のHTTPS URLを接続元のブラウザーで開いてください。接続先PCと同じAGIラボアカウントでサインインしてつなぎます。Connectは初期状態ではオフで、リモートアクセスと一緒に開始・停止します。接続先PCでCockpitを動かしておく必要があります。
+
+Connectがエラーで停止した時や、起動時に一時的な通信障害やアクセス制限が発生した時は、自動で再接続を試みます。再試行の間隔は通常15秒から最長5分まで延びます。サービスが待ち時間を指定した場合はその時間を守ります。Connectかリモートアクセスをオフにすると再試行は止まります。登録の競合や台数上限の場合は、画面の案内に従って対処してください。
 
 ConnectのURLには公開インターネットから到達できます。CloudflareがHTTPSを終端するため、端末間のエンドツーエンド暗号化ではありません。秘密の入力とCrewの認証情報の入力にはTailscale HTTPSを使ってください。以前のペアリングコードで作った接続や、更新再起動から引き継いだ接続は、Connectでは再サインインが必要です。
 

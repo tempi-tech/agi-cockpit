@@ -4,7 +4,7 @@
 
 Check and apply AGI Cockpit updates on Windows, macOS, or Linux, then inspect update state and diagnostic logs if an update fails.
 
-> Verified with AGI Cockpit 5.2.5 on 2026-12-04. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/updates)
 
 The update method depends on how AGI Cockpit is distributed. This guide identifies the method for your environment and verifies the result after updating.
 
@@ -35,6 +35,8 @@ cockpit update install --confirm
 ```
 
 A successful `cockpit update install --confirm` restarts AGI Cockpit, terminates every running task, and stops active or queued agent CLI installation/update jobs.
+
+By default, if the update interrupts a Crew’s work, Cockpit asks it to continue once after startup. Work awaiting approval or an answer is excluded. See [how Crews work](https://agi-labo.com/en/tools/cockpit/docs/crew-work) for conditions and settings.
 
 On a packaged macOS build with a downloaded update, select **Install when idle** to start installation when no task or Fleet Run is running and no agent CLI installation/update job is active or queued. The CLI equivalents are:
 

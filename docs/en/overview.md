@@ -4,7 +4,7 @@
 
 Learn where AGI Cockpit runs AI agents and how the task list and task details connect human decisions with result review.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs)
 
 AGI Cockpit is a desktop app for handing work to multiple AI agents and supervising their progress, requests for decisions, and results in one place. Creating a task, reviewing its result, sending follow-up instructions, and completing it all stay within the same unit of work.
 
@@ -114,7 +114,11 @@ Crews can post tables, charts, and cards to the chats they are connected to. Sup
 
 ### View the organization chart
 
-AGI Lab members can open a Crew’s **Organization** tab on Desktop or the PWA to inspect people, Crews, other agents, roles, managers, and links. Choose an organization or device view and select a member to see details. The screen is read only. Ask a Crew to create, change, or delete entries, or use the CLI in the [org reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/org). Registration does not grant conversation or operating permissions. Review storage and personal-data limits in [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
+AGI Lab members can open a Crew’s **Organization** tab on Desktop or the PWA. It opens **As a list**, grouping members and activity counts under each manager. Switch to **By organization** or **By device**, or select a member to see details.
+
+On Desktop, select **Save as image** at the top right of the list and choose a destination. The organization name, headcount, activity counts, and all members fit in a single PNG. If the organization has changed since you opened it, review the latest list and save again. Image export is unavailable in the PWA.
+
+The screen is read only. Ask a Crew to create, change, or delete entries, or use the CLI in the [org reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/org). Registration does not grant conversation or operating permissions. Review storage and personal-data limits in [Security and data](https://agi-labo.com/en/tools/cockpit/docs/security-and-data).
 
 ### Missions
 

@@ -4,7 +4,7 @@
 
 Windows、macOS、LinuxでAGI Cockpitの更新を確認・適用し、失敗した場合に更新状態と診断ログを確認する手順です。
 
-> AGI Cockpit 5.2.5で2026-12-04に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/updates)
+> AGI Cockpit 5.7.7で2027-01-01に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/updates)
 
 AGI Cockpitの更新方法は配布形式によって異なります。この手順では、現在の環境に合う更新方法を確認し、更新後の状態を確かめます。
 
@@ -35,6 +35,8 @@ cockpit update install --confirm
 ```
 
 `cockpit update install --confirm`が成功するとAGI Cockpitが再起動し、実行中のすべてのタスクが終了します。実行中・順番待ちのエージェントCLIのインストール・更新も止まります。
+
+更新でクルーの作業が途切れた場合、既定では次回起動後にCockpitが一度だけ続きを依頼します。承認待ちや回答待ちの作業は対象外です。詳しい条件と設定は[クルーの働き方](https://agi-labo.com/tools/cockpit/docs/crew-work)を確認してください。
 
 macOSパッケージ版では、ダウンロード済みの更新に「停止後に更新」を選ぶと、実行中のタスクとFleet Runがなくなり、エージェントCLIのインストール・更新も実行中・順番待ちでなくなった時点でインストールを開始できます。CLIでは次を使います。
 

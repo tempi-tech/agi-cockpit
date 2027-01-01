@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.7.6 on 2026-12-31. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -35,12 +35,13 @@ An Ask answer is not itself permission to operate on the OS or an external servi
 
 ## Review an additional folder in Claude Code
 
-When you resume Claude Code in the terminal UI, it may ask whether you trust an additional project folder. Check the path in Ask on Desktop or in the PWA **Inbox** on your phone. Claude receives your pending message only after you answer.
+When you create or resume a Claude Code task in the terminal UI, Claude may ask whether you trust additional project folders. Check each path in Ask on Desktop or in the PWA **Inbox**.
 
 - **Trust and add it** lets Claude read, modify, and run files in that folder.
 - **Start without it** continues the conversation without that folder.
+- If you create a task with an initial instruction, the alternative is **Don't start**. Claude exits without receiving that instruction. Resuming the task does not resend it, so send it again if needed.
 
-If Cockpit cannot read the path or Claude offers no way to start without the folder, no Ask appears. Answer directly in the terminal. You cannot answer this prompt with `cockpit ask answer`.
+On resume, Cockpit automatically accepts folders you already allowed for that conversation. Messages sent during the prompt wait in the Queue until Claude can accept input. Answer in the terminal if Cockpit cannot read the prompt or an older Claude Code offers no way to resume without the folder. You cannot answer this prompt with `cockpit ask answer`.
 
 ## How password input requests differ
 

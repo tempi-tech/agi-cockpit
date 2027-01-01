@@ -4,7 +4,7 @@
 
 Understand local execution, external and Ask-relay transmission, approvals, Cockpit Hooks, credentials, attachments, Browser Identities, and Remote Access storage boundaries.
 
-> Verified with AGI Cockpit 5.7.3 on 2026-12-28. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/security-and-data)
 
 AGI Cockpit runs tasks and agent processes on your computer. Features still communicate with external services when required, including the selected AI provider, websites opened in the browser, AGI Lab authentication and membership checks, and anonymous usage events.
 
@@ -53,6 +53,8 @@ Smart routing's on/off state and **Routing policy** are stored in Cockpit's loca
 A project can contain multiple folders. When an agent session starts or resumes, Cockpit passes the project’s other folders to the agent according to that agent’s supported access options. Adding a folder can therefore expand the files the agent can read or write; review the folder list before reconnecting a task. Approval mode and agent-specific restrictions still apply. Muse Code Native UI receives current additional workspace roots on every turn, so project folder changes apply from the next message; its terminal UI receives no extra folders. A Git Worktree replaces only its source folder; other project folders are used in place. See the [project CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/project) for agent-specific behavior.
 
 When Claude Code in the terminal UI asks at startup whether to trust the working folder, Cockpit selects **Yes, I trust this folder** and continues. Do not choose a folder you do not trust as a task's working folder. If Cockpit cannot read the screen with certainty, or you press a key first, it does not answer and the task waits for you.
+
+For additional project folders, [check each path in Ask](https://agi-labo.com/en/tools/cockpit/docs/ask) before granting access when creating or resuming a task. On resume, Cockpit automatically accepts folders already approved for that conversation.
 
 Deleting a project removes its grouping only: tasks and folders remain. A task folder registered in a project is preserved when its task is completed or deleted.
 
@@ -359,7 +361,7 @@ The Desktop main window blocks navigation and redirects to external pages. New-w
 
 A Crew can connect to Discord and Slack at the same time. Slack uses a bot OAuth token and an App-Level token, saved in secure storage after validation. The dedicated secret input screen does not return those tokens to the requesting agent. Conversations, attachments, and Ask notifications are sent to the connected Slack workspace. People, places, and button permissions are checked per connection; pressing a Slack button does not grant owner authority. Posts can notify user groups, `@here`, and `@channel`, with mass notifications suppressed in turns involving members. See the [Crew CLI reference](https://agi-labo.com/en/tools/cockpit/docs/cockpit-cli/reference/crew) for procedures and limits.
 
-Organizations are an AGI Lab member feature. Registered names, roles, relationships, and device names for people, Crews, and other agents are stored in AGI Backend. Device names appear unchanged in the chart. Explain the purpose and storage to people before registering them. Do not enter evaluations, contact details, health information, beliefs, credentials, or secrets. Contact-shaped input checks do not guarantee detection of all personal information. Registered information is not identity-verified; data may be stored outside Japan and can be read by technical operators.
+Organizations are an AGI Lab member feature. Registered names, roles, relationships, and device names for people, Crews, and other agents are stored in AGI Backend. Device names appear in **By organization**, **By device**, and member details. The list and exported PNG omit device names. Before sharing the image, check that you can share member names and relationships. Explain the purpose and storage to people before registering them. Do not enter evaluations, contact details, health information, beliefs, credentials, or secrets. Contact-shaped input checks do not guarantee detection of all personal information. Registered information is not identity-verified; data may be stored outside Japan and can be read by technical operators.
 
 Organization membership and manager relationships do not change Crew permissions or who may talk to a Crew. Desktop and the PWA are read-only. The owner's authenticated tasks can read, write, and inspect history; Crews handling owner-origin requests can read and write. Automatic turns can only read organizations they belong to. Member-origin turns and Crew child tasks are refused. These checks do not isolate processes running as the same OS user, and previously read information can remain in later conversation context. Do not use organizations as access control for confidential information.
 

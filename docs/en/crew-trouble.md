@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.7.4 on 2026-12-29. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -310,6 +310,10 @@ For `destination_confirmation_required`, see [destination checks](https://agi-la
 ## Read why the Queue is waiting
 
 The conversation now shows the cause and the next action when delivery is held. Check whether the Queue is paused, the Crew is stopped, an account cannot be applied, a session cannot restart, or an earlier failed message is holding later ones. Resume a paused Queue first; start a stopped Crew in its settings. For an account hold, choose a usable account in the composer or sign in in desktop account settings. Fix a restart failure before starting a new session.
+
+If the previous conversation is too long or Cockpit cannot read it, Cockpit shows the reason and stops retrying automatically. The failed message and those behind it stay in that session’s Queue across restarts. If the conversation exceeds the selected model’s limit, switch to a model that accepts longer conversations to retry delivery.
+
+To continue without the previous context, select **Start the conversation over** in the Crew’s conversation or settings and confirm. The conversation log, work records, and memory remain available. Waiting messages arrive in order.
 
 When shown, the retry time is the next automatic attempt while delivery is enabled. A cause marked **whole Crew** may belong to another session; inspect Crew settings. For a blocking failed item, open the Queue and choose **Retry delivery** or **Mark as handled without resending** after checking the conversation. Unconfirmed delivery is never automatically resent.
 
