@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: AGI Cockpit version
-      placeholder: 5.7.7
+      placeholder: 5.7.8
     validations:
       required: true
   - type: dropdown

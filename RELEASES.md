@@ -4,6 +4,41 @@
 
 English is the primary language for these generated release notes. Download the latest version from the [official AGI Cockpit page](https://agi-labo.com/en/tools/cockpit).
 
+## v5.7.8 — 2027-01-02
+
+**Type:** patch · **Platforms:** macOS
+
+<!-- changeTypes: feature, feature, feature, feature, feature, improvement, improvement, fix, fix, fix, fix -->
+
+- Added Later for Asks. Choose 1 to 24 hours, or a date and time, and the Ask comes back then.
+- Added an Ask that offers to resume a task or Crew when it stops because of an error or the time limit. You can also resume from your phone.
+- Added links in Ask notifications on Discord, Slack, Google Chat, and Chatwork that open the exact Ask.
+- Added a Discord DM that tells you when a Crew stops partway through a request you sent by DM.
+- Added `cockpit task context`, a CLI command that shows the current size of a task's conversation.
+- Improved Grok Build support so you can choose Grok 5 Beta when it appears in your model list, with Max, High, Medium, or Low reasoning.
+- Reduced the disk space used by conversation copies when you switch Claude accounts on a Mac.
+- Fixed tool activity and results not carrying over when switching from Antigravity to another agent.
+- Fixed a missing-history warning sometimes appearing after switching from Antigravity even when the history was complete.
+- Fixed Antigravity conversation records growing larger than necessary.
+- Fixed the ready notice covering the message box and Send button in the mobile and browser app.
+
+<details>
+<summary>日本語のリリースノート</summary>
+
+- Ask を「あとで」にできるようにしました。1〜24 時間後か、選んだ日時にまた表示します。
+- タスクやクルーがエラーや時間の上限で止まった時に、再開するかを Ask で聞くようにしました。スマホからも再開できます。
+- Discord・Slack・Google Chat・Chatwork に届く Ask の知らせのリンクから、その Ask を直接開けるようにしました。
+- Discord の DM で頼んだクルーが途中で止まった時に、その DM で知らせるようにしました。
+- タスクの今の会話の大きさを CLI の `cockpit task context` で見られるようにしました。
+- Grok Build のモデルの一覧に Grok 5 Beta が出る時に、選んで使えるようにしました。推論は最大・高・中・低から選べます。
+- Mac で Claude のアカウントを切り替えた時に、会話の記録の写しで使うディスクの容量を減らしました。
+- Antigravity から別のエージェントに切り替えると、ツールの実行内容と結果が引き継がれない不具合を修正しました。
+- Antigravity から切り替えた時に、記録が残っていても「欠けています」と表示されることがある不具合を修正しました。
+- Antigravity の会話の記録が必要以上に大きくなる不具合を修正しました。
+- スマホ・ブラウザー版で、準備ができた知らせが入力欄と送信ボタンに重なる不具合を修正しました。
+
+</details>
+
 ## v5.7.7 — 2027-01-01
 
 **Type:** patch · **Platforms:** macOS, Linux
