@@ -44,7 +44,9 @@ The Room can appear in the task's right side panel. A person can write directly 
 
 On Desktop and the PWA, Crew participants use their Crew avatars in the participant list and beside messages. When an avatar is unavailable, Cockpit uses the usual fallback icon.
 
-Each message normally shows its time. On Desktop, hover over a message or move keyboard focus to it to switch to the full sent date and time. In the PWA, tap a message to show the full timestamp and tap elsewhere to return to the normal display.
+On Desktop, each day starts with its date and time, and hovering over a message or moving keyboard focus to it shows when that message was sent. In the PWA, each message shows its time; tap a message to show the full timestamp and tap elsewhere to return to the normal display.
+
+On Desktop, Markdown in messages is rendered. A delivery summary appears below each message you send; select it to see the status of each recipient.
 
 ## Call an agent
 
