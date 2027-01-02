@@ -4,7 +4,7 @@
 
 cockpit taskでタスクを作成・委任し、状態とレポートを確認して、追加指示、再開、完了まで安全に管理する方法を説明します。
 
-> AGI Cockpit 5.4.5で2026-12-14に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
+> AGI Cockpit 5.7.8で2027-01-02に確認済み。 [公式ドキュメントを表示](https://agi-labo.com/tools/cockpit/docs/task-management)
 
 `cockpit task`は、AIエージェントや利用者がCockpitのタスクを作成し、状態を読み、次の指示を送り、結果を回収するためのCLIです。一件の仕事を別タスクへ委任する場合は、このページの流れを使います。依存関係付きの処理をYAMLで再利用する場合は[Fleet](https://agi-labo.com/tools/cockpit/docs/fleet)を選びます。
 
@@ -256,6 +256,12 @@ cockpit task queue <task-id> send-now <item-id>
 編集できるのはエージェントやCockpitから届いたメッセージです。本文を変えるとオーナーのメッセージとして届け、添付と送信元の表示を残し、「オーナーが編集」と表示します。同じ本文の保存では権限を変えません。自分の通常メッセージはアプリで編集してください。送信開始前のAsk回答は`remove`で取り下げ、Askを空欄で開き直せます。CLIの`edit`は`ask_answer_not_editable`を返すため、元の回答を下書きへ戻す場合はアプリの「編集」を使います。送信中・送信済み・送信結果が未確認の回答と端末接続の承認は取り下げられません。Discord・Slack・Chatworkのメッセージは編集・即時送信できません。削除しても送信元には通知しません。
 
 通常のオーナータスクを含むすべてのタスク認証、Crew、その子タスクからの操作は`owner_only`（403）で拒否します。エージェントからキューは操作できません。`--host`も未対応です。承認や質問への回答待ちではCLIの`send-now`は`queue_action_refused`を返すため、先に回答するか、アプリの確認画面で待機を取り消してください。適用条件とエラーは[task Reference](https://agi-labo.com/tools/cockpit/docs/cockpit-cli/reference/task#queue)を参照してください。
+
+## 会話の大きさを確認する
+
+タスク内で `cockpit task context` を実行すると、現在の会話についてエージェントが最後に報告したトークン数（`usedTokens`）、上限（`maxTokens`）、使用率（`usageRatio`、0.5なら50%）、記録時刻（`recordedAt`）を確認できます。別のタスクを調べる時、タスク外から実行する時、または `--host` を使う時は `cockpit task context <id>` と指定します。
+
+クルーの会話はセッションごとに集計し、サブエージェントの使用量は含めません。圧縮後の最初の報告を待っている場合など、値が不明な項目は `null` です。画面上の推定値は使いません。
 
 ## ターンと会話をCLIから管理する
 

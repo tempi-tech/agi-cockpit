@@ -4,7 +4,7 @@
 
 Compare ten agents, native and terminal UI, models, reasoning levels, accounts, approvals, resume behavior, and usage reporting.
 
-> Verified with AGI Cockpit 5.7.5 on 2026-12-30. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
+> Verified with AGI Cockpit 5.7.8 on 2027-01-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/agents-and-models)
 
 AGI Cockpit lets you choose from ten agents on the same task creation surface. Their support for UI modes, models, reasoning levels, accounts, approvals, and resume behavior is not identical. Only settings displayed for the selected agent and execution mode are currently available.
 
@@ -180,6 +180,8 @@ Contributor models are hidden from model menus by default. Enable **Settings →
 `cockpit task create --agent-type muse --ui-mode visual --model <id>` and `cockpit task model <id> --model <model-id>` accept an unlisted Muse Code model ID. Cockpit passes it through and posts a notice; Muse Code reports an error on the next message if it cannot serve it. Unlisted models use Muse Code's default reasoning level and `task model` rejects an explicit `--effort` for them. For a listed model, an unsupported level falls back to that model's default; a model without levels runs without an effort. Muse Code has no service-tier selector, custom system-prompt selector, Goal, or external-session import.
 
 In the Grok Build Native UI, **Grok 4.7** is the default if you haven’t chosen a model. The built-in list also includes **Grok 4.7 Fast**. Check the model list for the options available to your account.
+
+When **Grok 5 Beta** appears in your model list, select it and choose **Max**, **High**, **Medium**, or **Low** reasoning. For a new Grok setup, choose Grok Build. The Cursor option is for the legacy Cursor CLI (`cursor-agent`) and existing plans.
 
 Grok Build CLI 2.x is supported for sign-in, usage display, model discovery, and Native UI tasks. Its model list supplies each model’s supported reasoning levels and default; CLI 1.x keeps its existing defaults. After changing CLI versions or accounts, reload the models for the current account before choosing one.
 

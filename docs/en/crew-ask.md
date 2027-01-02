@@ -4,7 +4,7 @@
 
 How owners answer Crew Asks in Discord, Slack, Chatwork, or Google Chat DMs (the last two for members), choose recipients, and clean up answered DMs.
 
-> Verified with AGI Cockpit 5.2.4 on 2026-12-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
+> Verified with AGI Cockpit 5.7.8 on 2027-01-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-ask)
 
 When a Crew needs a decision, it asks an owner through an Ask. The same goes for Asks from child tasks the Crew hands work to, from the Crew's Autorun tasks, and from Fleets the Crew runs. For how Ask itself works, see [Ask](https://agi-labo.com/en/tools/cockpit/docs/ask).
 
@@ -119,6 +119,12 @@ On Discord and Slack, when **Other channels** is **Off** and the Crew is mention
 - Only owners can answer; the Crew and its child tasks cannot. This differs from approval of a settings change requested by the Crew, which can only be answered in Cockpit
 
 The first message gets ⏳. Cockpit holds up to 10 mentions per channel and checks current permissions before delivering them after approval. **Don't add** for the channel sets it to **Off** and discards the waiting mentions. Closing without answering discards them but allows a new mention to ask again. Explicitly disabled channels do not produce an Ask. This flow does not apply to Chatwork. See [People and places](https://agi-labo.com/en/tools/cockpit/docs/crew-people).
+
+## When work requested in a Discord DM stops
+
+If you asked a Crew to work in a one-to-one Discord DM, it tells you once in that DM if it stops and waits for a message because of a usage limit, the memory guard, an error, an unresponsive agent, or the 12-hour turn limit. This works even with Ask DMs off. The notice gives a short reason and, if work will resume automatically at a usage reset, the expected time. It has no resume button.
+
+There is no notice for a manual stop or an immediate automatic retry that continues the work. If you receive the owner’s usage-limit or memory-guard DM, you receive only that message.
 
 ## Other notices that arrive by DM
 

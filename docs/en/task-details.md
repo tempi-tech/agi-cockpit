@@ -4,7 +4,7 @@
 
 Operate the selected task's project folders, conversation, follow-ups, queue, interruption, resume, account, attachments, and errors.
 
-> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
+> Verified with AGI Cockpit 5.7.8 on 2027-01-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/task-details)
 
 Task details is where you understand a piece of work selected from the [Task list](https://agi-labo.com/en/tools/cockpit/docs/tasks) and return the next instruction or decision. It combines the conversation, progress, confirmation requests, composer, and the task's right-side panels.
 
@@ -101,6 +101,8 @@ A GitHub Copilot task runs with the GitHub account confirmed when it was created
 ## Switch agents with conversation history
 
 In a supported Native UI task, choose another agent's model and send the next message to apply the switch. Claude Code, Codex, Grok Build, Cursor, Qoder, Antigravity, and Cockpit Agent are supported. The preview explains how history will be transferred and any omissions. Choosing a model of the current agent cancels a pending switch. Fleet, Autorun, Master Agent, and terminal UI tasks cannot switch; finish any running turn, approval, or question first.
+
+When you switch from Antigravity, the handoff includes recorded tool calls and results. Missing progress updates alone do not trigger a missing-history warning.
 
 Earlier messages, tool inputs and outputs, file changes, images, and compaction summaries can be sent to the new agent's provider. Thinking and encrypted reasoning are excluded. Some targets receive a single history message, and long histories may have tool output shortened or middle exchanges omitted; review the preview before sending. If a switch fails, the message is not sent, the previous agent stays active, and the pending switch can be retried or canceled.
 
@@ -224,6 +226,10 @@ From the CLI, `cockpit task retry-start <id>` reuses the saved instruction or Te
 When Claude, Codex, Antigravity, Cursor, or Grok Build reports an error that may indicate a service incident, such as a 404, 5xx response, or gateway timeout, the error surface links directly to that provider's status page. Cockpit does not show this link for authentication, usage-limit, quota, rate-limit, or billing errors; follow the on-screen sign-in, account-switching, or wait guidance instead.
 
 When a Claude, Codex, Grok Build, Cursor, or Qoder Native UI turn sends no response for 18 minutes while it is not waiting on an approval, question, background operation, or tool call, Cockpit stops it and reports `runtime_error` with reason `stalled`. The task no longer remains running indefinitely, and the next message restarts its session. Cockpit also stops a single turn at the 12-hour limit and restarts the session on the next message.
+
+When a task or Crew stops after a runtime error, a prolonged lack of response, or a turn time limit and waits for a message, Cockpit asks the owner whether to resume. Only the owner can answer in person. On Desktop or in the PWA **Inbox** on a phone, choose **Resume** to send a continuation instruction along with any text you enter. Choose **Leave it stopped** to close the Ask. You can still resume later by sending a chat message.
+
+Fleet tasks, manual stops, and automatic retries from the Queue do not trigger this Ask. It closes when the task resumes, is completed, or is removed.
 
 Antigravity uses the shared ACP stall limits: 18 minutes without activity while no approval or tool is pending, and a 12-hour turn limit. A timeout stops the session; inspect outstanding work before continuing.
 

@@ -4,7 +4,7 @@
 
 Learn how Ask safely hands a confirmation or decision from an AI agent to a person and resumes the same task after the answer.
 
-> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
+> Verified with AGI Cockpit 5.7.8 on 2027-01-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/ask)
 
 Ask lets an AI agent pause its work and hand a confirmation or decision to a person. Cockpit returns the answer to the original task as a structured event, then resumes that same task from where it stopped.
 
@@ -20,6 +20,18 @@ Ask is more than a notification. The question remains available until it is answ
 The PWA **Inbox** combines Asks, read-only Display notices, and one-time password input requests. An Ask returns an answer to its original task and resumes that task. Closing a Display notice sends nothing and resumes no task. A secure input request is not an Ask; it delivers a password once to the specified browser field, HTTP authentication challenge, or managed task terminal, or saves a Crew connection token through the dedicated Crew flow. All three let you open the originating task while that task is still available.
 
 When the PWA Inbox has multiple cards, the previous and next controls and position appear in the card header. Answer controls and closing actions are inside the card, leaving more room for its content.
+
+## Answer later
+
+Choose the **Later** clock button in the Ask window, the side panel’s Ask tab, or the PWA **Inbox**. Choose 1, 2, 4, 8, or 24 hours from now, or choose **Pick a date and time**, select a future time, and press **Set**. If the Ask has a deadline, choose a time before it.
+
+The task keeps waiting and the deadline stays the same. The Ask drops out of pending counts and badges. You can still answer it under **Later** in the side panel or below the other Asks in the Ask window or Inbox. **Bring back now** returns it without a notification.
+
+At the chosen time, Cockpit notifies you again according to your settings. If the computer was asleep or Cockpit was closed, you get one reminder when Cockpit runs again. Desktop and the PWA share the reminder time, which survives a restart.
+
+## Open an Ask from a chat notification
+
+When Remote Access is available, follow the link in a Discord, Slack, Google Chat, or Chatwork Ask notification. After the usual authentication and pairing checks, the PWA selects that Ask in the Inbox. On the computer that issued it, choose **Open in AGI Cockpit** to see it in the Ask window. Opening the link sends no answer. If the Ask is missing, check the Inbox after it syncs. Someone may already have answered or closed it.
 
 ## How Ask differs from other confirmations
 
@@ -101,7 +113,7 @@ Desktop opens a clicked Ask URL in the system browser without navigating the Ask
 
 Desktop and PWA Ask surfaces include a button that opens the task that created the question. Navigating there does not answer or close the Ask. The button is unavailable after the source task has been deleted.
 
-In the PWA task list, a question bubble labelled **Waiting for an Ask answer** identifies a task with an unanswered Ask. It follows the open Ask itself rather than an ordinary task question state, and disappears after the Ask is answered or closed. The task row still opens task details; answer the Ask directly in the task chat or from **Inbox** in the PWA. The chat shows the full question and answer form, including choices, free text, attachments, and explanations; answering or closing it updates the other Ask surfaces.
+In the PWA task list, a question bubble labelled **Waiting for an Ask answer** identifies a task with an unanswered Ask outside **Later**. It follows the open Ask itself rather than an ordinary task question state, and disappears after the Ask is answered or closed. The task row still opens task details; answer the Ask directly in the task chat or from **Inbox** in the PWA. The chat shows the full question and answer form, including choices, free text, attachments, and explanations; answering or closing it updates the other Ask surfaces.
 
 When switching to another Ask in the PWA, the question starts at the top and the media strip starts at its left edge. An update to the same Ask does not reset your reading position. Attachments still being processed for the previous Ask do not enter the new answer.
 

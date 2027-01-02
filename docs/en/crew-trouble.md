@@ -4,7 +4,7 @@
 
 What to check when a Crew does not reply, "typing" stays, it stops for approval, cannot connect, or stops at a usage limit or the memory guard, and what common errors mean.
 
-> Verified with AGI Cockpit 5.7.7 on 2027-01-01. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
+> Verified with AGI Cockpit 5.7.8 on 2027-01-02. [View the official documentation](https://agi-labo.com/en/tools/cockpit/docs/crew-trouble)
 
 First, open the Crew's conversation in Cockpit. Most reasons appear there.
 
@@ -201,6 +201,10 @@ Chatwork has no threads or reactions. When the Crew says "Chatwork has no thread
 For messages sent while the Discord connection was down for a long time, Cockpit fetches them after reconnecting, as long as Cockpit was running. It goes back up to 24 hours and delivers up to 20 messages at a time. If some could not be delivered, the Crew's conversation shows **Some messages from while the chat was disconnected did not reach the Crew**.
 
 In Chatwork, messages that have waited for a minute or more arrive once after Cockpit runs. The same is true while Cockpit was closed. Messages older than the newest 100 in a room do not arrive. When notices are lost at AGI Lab, Cockpit reads again up to 20 rooms that were active recently (going back up to 24 hours), and the owner gets a DM saying "(count) Chatwork notices did not arrive, so recent messages were read again. Some may not have been recovered."
+
+## Stopped after an error or timeout
+
+The owner can review the reason on Desktop or in the PWA **Inbox** on a phone and choose **Resume** in the Ask. Add instructions if needed. The [stop notice](https://agi-labo.com/en/tools/cockpit/docs/crew-ask#when-work-requested-in-a-discord-dm-stops) sent to the person who requested the work on Discord has no resume button.
 
 ## Stopped at a usage limit
 
