@@ -46,6 +46,8 @@ On Desktop and the PWA, Crew participants use their Crew avatars in the particip
 
 On Desktop, each day starts with its date and time, and hovering over a message or moving keyboard focus to it shows when that message was sent. In the PWA, each message shows its time; tap a message to show the full timestamp and tap elsewhere to return to the normal display.
 
+Typing `@` in the Desktop message field suggests the participants and "Everyone". An `@display name` in a message is shown in color.
+
 On Desktop, Markdown in messages is rendered. A delivery summary appears below each message you send; select it to see the status of each recipient.
 
 ## Call an agent
